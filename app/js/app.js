@@ -1844,7 +1844,7 @@ ${GeneradorActas.TIPOS.map(tipo => `
       return `
 <div class="chat-burbuja bot">
   <div class="bot-avatar-fila">
-    <span class="bot-avatar" style="margin-bottom:0;">⚖️ Abogado LOPNNA</span>
+    <span class="bot-avatar" style="margin-bottom:0;">🛡️ Acompañante Escolar</span>
     ${modoEtiqueta}
   </div>
   ${urgente}
@@ -1856,7 +1856,7 @@ ${GeneradorActas.TIPOS.map(tipo => `
     }).join('');
 
     const htmlPensando = chatPensando
-      ? `<div class="chat-burbuja bot"><div class="bot-avatar-fila"><span class="bot-avatar" style="margin-bottom:0;">⚖️ Abogado LOPNNA</span></div><div class="chat-escribiendo"><span class="typing-dots"><span></span><span></span><span></span></span> Analizando tu consulta...</div></div>`
+      ? `<div class="chat-burbuja bot"><div class="bot-avatar-fila"><span class="bot-avatar" style="margin-bottom:0;">🛡️ Acompañante Escolar</span></div><div class="chat-escribiendo"><span class="typing-dots"><span></span><span></span><span></span></span> Analizando tu consulta...</div></div>`
       : '';
 
     container.innerHTML = htmlMensajes + htmlPensando;

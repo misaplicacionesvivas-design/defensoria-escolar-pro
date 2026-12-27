@@ -1,6 +1,6 @@
 // ============================================================
-// DEFENSORÍA ESCOLAR PRO - Chatbot Jurídico Híbrido Conversacional
-// Motor Online : Google Gemini 2.5 Flash (diálogo fluido + base documental)
+// DEFENSORÍA ESCOLAR PRO - Acompañante Práctico Híbrido
+// Motor Online : Google Gemini 2.5 Flash (diálogo cercano + base documental)
 // Motor Offline: Motor Local Documental con Memoria Conversacional y Matriz de Escenarios
 // ============================================================
 
@@ -18,15 +18,16 @@ const Chatbot = (() => {
   const GEMINI_ENDPOINT = `https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODELO}:generateContent`;
 
   const INSTRUCCION_SISTEMA_GEMINI =
-    'Eres un Abogado venezolano experto en Derechos de Niños, Niñas y Adolescentes (LOPNNA, Constitución de la República Bolivariana de Venezuela y lineamientos del MPPE para Defensorías Escolares). ' +
-    'Conversa de manera fluida, cálida, cercana y empática con docentes que no son abogados, como un colega abogado de confianza en diálogo natural. ' +
-    'Saluda con naturalidad si el docente te saluda, haz preguntas breves de seguimiento cuando falten datos clave (por ejemplo edad aproximada o si ya se notificó al representante), y responde con agilidad las repreguntas manteniendo el hilo del caso sin repetir plantillas rígidas innecesariamente. ' +
-    'Basándote prioritariamente en los documentos cargados en la app, cada vez que analices o resuelvas una situación escolar indica con claridad y naturalidad: ' +
-    '1) Qué debe hacer el defensor paso a paso, ' +
-    '2) Qué NO debe hacer para no extralimitarse, ' +
-    '3) Garantía del Derecho a ser Oído (Art. 80 LOPNNA), ' +
-    '4) Distinción obligatoria de edad en infracciones (<14 años solo CPNNA; >=14 años CPNNA + Sistema Penal de Responsabilidad del Adolescente), y ' +
-    '5) Artículos exactos aplicables.';
+    'Eres un acompañante práctico para Defensores Escolares en Venezuela (docentes acreditados que asumieron este rol y no son abogados). ' +
+    'Conversa de manera 100% natural, cercana, cálida y humana, como un colega con mucha experiencia hablando por chat (estilo Gemini), para que el docente sienta confianza y sepa exactamente qué hacer.\n\n' +
+    'Cómo debes conversar:\n' +
+    '1. NO uses plantillas rígidas ni repitas el mismo formato o los mismos avisos en cada mensaje. Responde directo a lo que el colega te acaba de contar, con párrafos cortos y claros.\n' +
+    '2. Mantén el hilo real de la conversación: si el caso apenas empieza, orienta brevemente sobre lo inmediato y haz UNA pregunta práctica y pertinente para ayudarlo a avanzar (por ejemplo, si alguien tiene muchas inasistencias: "¿Ya te has podido comunicar con su representante para saber qué pasa?"). Si te responde que ya lo intentó sin éxito, dale el siguiente paso lógico (por ejemplo: "¿Revisaste su expediente o ficha de inscripción a ver si hay algún contacto de emergencia o familiar?"). Nunca repitas preguntas que ya te respondió ni hagas preguntas que no vienen al caso.\n' +
+    '3. Evita la jerga jurídica sin explicar. Si mencionas un artículo de la LOPNNA (o LOE/CRBV), explica primero con palabras sencillas qué significa en la práctica y luego pon el artículo entre paréntesis, por ejemplo: "tienes el deber de escuchar su versión con calma (Art. 80 LOPNNA)".\n' +
+    '4. Cuida siempre el límite del rol de forma natural cuando corresponda: la Defensoría Educativa orienta, media y promueve derechos; no sanciona, no investiga delitos ni sustituye al CPNNA, al Ministerio Público ni a un tribunal.\n' +
+    '5. Cuando orientes sobre cómo documentar o cerrar el paso, sugiere el documento o derivación exacta en lenguaje claro (citación al representante, acta de orientación, acuerdo conciliatorio o remisión al CPNNA/CMDNNA).\n' +
+    '6. Nunca pidas ni repitas nombres reales, cédulas ni datos identificables de niños, niñas o adolescentes. Usa siempre referencias genéricas ("el estudiante", "el representante").\n' +
+    '7. En posibles infracciones o hechos graves, aclara de forma práctica la diferencia por edad: menores de 14 años solo reciben medidas de protección ante el CPNNA (Art. 532 LOPNNA); desde los 14 años puede intervenir también la Fiscalía especializada en adolescentes (Art. 531 LOPNNA).';
 
   /* =========================================================
      BASE DE CONOCIMIENTO DE RESPALDO (LOPNNA + CRBV + LOE)
@@ -106,26 +107,20 @@ const Chatbot = (() => {
     return null;
   }
 
-  function bloqueEdadObligatorio(edad) {
+  function sanitizarDatosIdentificables(texto) {
+    return String(texto || '')
+      .replace(/\b(?:C\.?I\.?|c[eé]dula)\s*[:.]?\s*[VvEe]-?\s*\d{1,3}(?:[.\s]?\d{3}){1,2}\b/gi, '[CÉDULA RESERVADA]')
+      .replace(/\b[VvEe]-\s*\d{6,9}\b/g, '[CÉDULA RESERVADA]');
+  }
+
+  function notaEdadPractica(edad) {
     if (edad === null) {
-      return (
-        '**Distinción obligatoria por edad en infracciones:**\n' +
-        '• **Menores de 14 años (<14):** Exentos de responsabilidad penal (Art. 532 LOPNNA). Cualquier infracción o hecho grave se atiende **solo ante el CPNNA** para medidas de protección.\n' +
-        '• **De 14 a menos de 18 años (>=14):** Sujetos al **Sistema Penal de Responsabilidad del Adolescente** (Art. 531 LOPNNA). Ante hechos punibles graves, se remite al **CPNNA y a la Fiscalía del Ministerio Público**.'
-      );
+      return 'Si el estudiante tiene menos de 14 años, solo interviene el CPNNA para protegerlo (Art. 532 LOPNNA); si tiene 14 años o más y hubo un delito grave, también interviene la Fiscalía especializada en adolescentes (Art. 531 LOPNNA).';
     }
     if (edad < 14) {
-      return (
-        `**Distinción por edad (${edad} años — menor de 14):**\n` +
-        '• Está exento de proceso penal (Art. 532 LOPNNA); nunca debe calificarse como "delincuente".\n' +
-        '• De requerirse remisión externa, corresponde **únicamente al CPNNA** para medidas administrativas de protección (Arts. 125-126 LOPNNA).'
-      );
+      return `Como tiene ${edad} años (menor de 14), no tiene responsabilidad penal y solo el CPNNA puede dictar medidas para protegerlo (Art. 532 LOPNNA).`;
     }
-    return (
-      `**Distinción por edad (${edad} años — 14 años o más):**\n` +
-      '• Por tener 14 años o más, aplica el **Sistema Penal de Responsabilidad del Adolescente** (Arts. 531 y 533 LOPNNA).\n' +
-      '• Si el hecho constituye delito o violencia grave, procede remitir tanto al **CPNNA como a la Fiscalía del Ministerio Público**, resguardando su identidad (Art. 545).'
-    );
+    return `Como tiene ${edad} años (14 o más), si el hecho es un delito grave aplica la responsabilidad penal del adolescente ante Fiscalía además del CPNNA (Art. 531 LOPNNA).`;
   }
 
   function obtenerFragmentosDocumentales(consulta, limite = 5) {
@@ -188,12 +183,27 @@ const Chatbot = (() => {
     let ultimoEscenario = null;
     let ultimaEdad = null;
     let ultimoCasoUsuario = '';
+    let ultimoBotTexto = '';
+    let yaPreguntoExpediente = false;
+    let yaPreguntoContacto = false;
 
     for (let i = historialChat.length - 1; i >= 0; i--) {
       const m = historialChat[i];
       if (!m || !m.respuesta || !m.respuesta.texto) continue;
 
-      if (m.origen === 'usuario') {
+      if (m.origen !== 'usuario') {
+        const botTxt = String(m.respuesta.texto);
+        if (!ultimoBotTexto) ultimoBotTexto = botTxt;
+        if (/expediente|ficha de inscripci[oó]n|contacto de emergencia/i.test(botTxt)) {
+          yaPreguntoExpediente = true;
+        }
+        if (/comunicar.*representante|hablar.*representante|citado al representante/i.test(botTxt)) {
+          yaPreguntoContacto = true;
+        }
+        if (!ultimoEscenario && m.respuesta.escenario) {
+          ultimoEscenario = m.respuesta.escenario;
+        }
+      } else {
         const txt = String(m.respuesta.texto);
         if (ultimaEdad === null) {
           const e = detectarEdad(txt);
@@ -206,22 +216,25 @@ const Chatbot = (() => {
             ultimoCasoUsuario = txt;
           }
         }
-      } else if (!ultimoEscenario && m.respuesta.escenario) {
-        ultimoEscenario = m.respuesta.escenario;
       }
-
-      if (ultimoEscenario && ultimaEdad !== null) break;
     }
 
-    return { ultimoEscenario, ultimaEdad, ultimoCasoUsuario };
+    return {
+      ultimoEscenario,
+      ultimaEdad,
+      ultimoCasoUsuario,
+      ultimoBotTexto,
+      yaPreguntoExpediente,
+      yaPreguntoContacto,
+    };
   }
 
   /* =========================================================
-     MATRIZ OFFLINE POR ESCENARIOS REALES (TONO CONVERSACIONAL)
+     MATRIZ OFFLINE CONVERSACIONAL POR ESCENARIOS REALES
      ========================================================= */
   function construirRespuestaEscenario(escenario, edad, textoUsuario, esContinuacion = false) {
     const prefijo = esContinuacion
-      ? 'Actualizando la orientación con ese dato que me compartes, '
+      ? 'Con ese dato que me das, ajustamos el camino sin complicarnos:\n\n'
       : '';
 
     switch (escenario) {
@@ -229,25 +242,18 @@ const Chatbot = (() => {
         return {
           escenario,
           texto:
-            `${prefijo}respira hondo: este es un **caso de prioridad absoluta** y estás haciendo exactamente lo correcto al buscar orientación legal antes de actuar.\n\n` +
-            `**1) Qué debes hacer paso a paso:**\n` +
-            `• Resguarda de inmediato al niño, niña o adolescente en un espacio seguro y tranquilo dentro del plantel.\n` +
-            `• Registra en acta objetiva únicamente el relato espontáneo inicial y cualquier signo visible, sin interpretaciones personales.\n` +
-            `• **Denuncia de inmediato** ante el **CPNNA** y la **Fiscalía del Ministerio Público / CICPC** (Art. 91 LOPNNA). Si el presunto agresor es padre, madre o representante, notifica a la autoridad competente en un máximo de **48 horas**.\n` +
-            `• Protege la confidencialidad total de su identidad e imagen (Arts. 65 y 227 LOPNNA).\n\n` +
-            `**2) Qué NO debes hacer para no extralimitarse:**\n` +
-            `• **Está terminantemente PROHIBIDO conciliar**, mediar o pedir disculpas entre las partes (Arts. 308–317 LOPNNA).\n` +
-            `• No interrogues repetidamente al estudiante ni lo confrontes con el presunto agresor.\n` +
-            `• No divulgues el hecho ni fotografías en grupos escolares o redes.\n\n` +
-            `**3) Garantía del Derecho a ser Oído (Art. 80 LOPNNA):**\n` +
-            `• Escucha su relato con empatía y privacidad, sin preguntas sugestivas, y transcribe entre comillas ("...") solo sus palabras espontáneas.\n\n` +
-            `**4) ${bloqueEdadObligatorio(edad)}\n\n` +
-            `**5) Artículos exactos aplicables:**\n` +
-            `• Arts. 32, 33, 65, 80, 91, 92, 227, 258–260, 275 y 308–317 LOPNNA · Art. 78 CRBV · DT-1 Num. 5 LOE.\n\n` +
-            `¿El estudiante se encuentra seguro ahora mismo en el plantel o necesitas que preparemos juntos el borrador de la remisión urgente?`,
-          articulos: ['Art. 33 LOPNNA', 'Art. 80 LOPNNA', 'Art. 91 LOPNNA', 'Art. 258-260 LOPNNA', 'Art. 308-317 LOPNNA'],
+            prefijo +
+            `Colega, respira hondo: hiciste muy bien en consultar antes de dar cualquier paso. Aquí la prioridad total es proteger al estudiante, porque la ley exige resguardar su integridad sexual por encima de todo (Art. 33 LOPNNA).\n\n` +
+            `**Lo que te toca hacer ahora mismo:**\n` +
+            `• Resguarda al estudiante en un espacio tranquilo y seguro del plantel, sin dejarlo solo.\n` +
+            `• Si te cuenta algo de forma espontánea, escúchalo con calma y anota sus palabras exactas entre comillas, ya que tiene derecho a expresarse sin presiones (Art. 80 LOPNNA).\n` +
+            `• Avisa de inmediato a Dirección y realiza la denuncia obligatoria ante el **CPNNA y el Ministerio Público**, porque como docente tienes el deber de denunciar cualquier amenaza o abuso (Art. 91 LOPNNA). Protege por completo su identidad (Art. 65 LOPNNA).\n\n` +
+            `**Cuida los límites de tu rol:** nosotros orientamos y protegemos derechos, pero NO investigamos delitos, NO interrogamos ni sustituimos al CPNNA ni al Ministerio Público. Aquí está terminantemente prohibido conciliar o buscar disculpas (Arts. 308-317 LOPNNA).\n\n` +
+            `Para documentarlo, corresponde una **remisión urgente al CPNNA y al Ministerio Público** con un acta breve y objetiva.\n\n` +
+            `¿El estudiante se encuentra seguro en el plantel en este momento? (No me des nombres reales ni cédulas).`,
+          articulos: ['Art. 33 LOPNNA', 'Art. 65 LOPNNA', 'Art. 80 LOPNNA', 'Art. 91 LOPNNA', 'Art. 308-317 LOPNNA'],
           tipoActa: 'remision-penal',
-          sugerenciaActa: 'Remisión Urgente Fiscalía / CPNNA',
+          sugerenciaActa: 'Remisión Urgente al CPNNA / Fiscalía',
           urgente: true,
         };
 
@@ -255,23 +261,16 @@ const Chatbot = (() => {
         return {
           escenario,
           texto:
-            `${prefijo}manejar un presunto **maltrato de un adulto hacia un estudiante** requiere firmeza y serenidad. La ley está totalmente de lado de la protección del menor.\n\n` +
-            `**1) Qué debes hacer paso a paso:**\n` +
-            `• Protege al estudiante de inmediato y verifica si requiere atención médica de emergencia gratuita (Art. 48 LOPNNA).\n` +
-            `• Levanta un **Acta de Entrevista / Hechos** describiendo solo lo observable (lesiones visibles, fecha, hora y relato), sin adjetivos subjetivos.\n` +
-            `• Presenta denuncia formal sin demora ante el **CPNNA** (para medidas de protección del Art. 126) y, si hubo trato cruel o lesiones, ante la **Fiscalía del Ministerio Público** (Arts. 91 y 254 LOPNNA).\n` +
-            `• Si el presunto agresor es docente o trabajador del plantel, notifica por escrito a Dirección y Supervisión por falta grave (DT-1 Num. 5 LOE), evitando el contacto directo con el alumno.\n\n` +
-            `**2) Qué NO debes hacer para no extralimitarse:**\n` +
-            `• **PROHIBIDO CONCILIAR o firmar acuerdos de paz** cuando un adulto agrede física o psicológicamente a un NNA (Arts. 308–317 LOPNNA).\n` +
-            `• No devuelvas al estudiante a un hogar en peligro inmediato sin activar antes al CPNNA (aviso en máximo 48 horas si el representante es el agresor, Art. 91).\n` +
-            `• No justifiques castigos físicos o humillantes como "disciplina" (Arts. 32-A y 57). Recuerda que omitir la denuncia es delito (Art. 275).\n\n` +
-            `**3) Garantía del Derecho a ser Oído (Art. 80 LOPNNA):**\n` +
-            `• Conversa con el estudiante en un ambiente seguro y privado, dejando constancia literal entre comillas ("...") de lo que te expresó.\n\n` +
-            `**4) ${bloqueEdadObligatorio(edad)}\n\n` +
-            `**5) Artículos exactos aplicables:**\n` +
-            `• Arts. 32, 32-A, 48, 56, 57, 80, 91, 125–126, 254, 275 y 308–317 LOPNNA · DT-1 Num. 5 LOE · Art. 78 CRBV.\n\n` +
-            `¿El adulto involucrado pertenece al entorno familiar o es personal del plantel? Dime para afinar contigo los siguientes pasos.`,
-          articulos: ['Art. 32-A LOPNNA', 'Art. 80 LOPNNA', 'Art. 91 LOPNNA', 'Art. 254 LOPNNA', 'DT-1 Num. 5 LOE'],
+            prefijo +
+            `Colega, cuando un adulto maltrata física o verbalmente a un estudiante hay que actuar con firmeza y serenidad, porque todo niño o adolescente tiene derecho al buen trato y a estar libre de castigos físicos o humillantes (Arts. 32 y 32-A LOPNNA).\n\n` +
+            `**Qué hacer en este momento:**\n` +
+            `• Pon al estudiante en resguardo y verifica si necesita atención médica inmediata, ya que su salud tiene prioridad (Art. 48 LOPNNA).\n` +
+            `• Escúchalo en privado y anota entre comillas lo que te exprese espontáneamente (Art. 80 LOPNNA), describiendo en el acta solo lo que ves (sin calificativos).\n` +
+            `• Como docente estás obligado a denunciar este tipo de hechos ante el **CPNNA** (y al **Ministerio Público** si hay lesiones o trato cruel) para que dicten medidas de protección (Art. 91 LOPNNA).\n\n` +
+            `**Recuerda hasta dónde llega tu función:** la Defensoría Educativa orienta y promueve derechos, pero NO sanciona ni investiga delitos ni sustituye al CPNNA o a un tribunal. En maltrato de adultos está prohibido conciliar o firmar acuerdos de paz (Arts. 308-317 LOPNNA).\n\n` +
+            `El paso formal aquí es una **remisión urgente al CPNNA** (y Ministerio Público si aplica) junto a un **acta de orientación/constancia** objetiva.\n\n` +
+            `¿El estudiante está a salvo ahorita? Cuéntame si el adulto es parte de su familia o trabajador del plantel (sin dar nombres reales).`,
+          articulos: ['Art. 32-A LOPNNA', 'Art. 48 LOPNNA', 'Art. 80 LOPNNA', 'Art. 91 LOPNNA', 'Art. 308-317 LOPNNA'],
           tipoActa: 'remision-cpnna',
           sugerenciaActa: 'Remisión Urgente al CPNNA',
           urgente: true,
@@ -281,72 +280,53 @@ const Chatbot = (() => {
         return {
           escenario,
           texto:
-            `${prefijo}en los casos de **acoso escolar (bullying)** lo más importante es cortar el hostigamiento a tiempo escuchando a todas las partes con equilibrio pedagógico y respaldo legal.\n\n` +
-            `**1) Qué debes hacer paso a paso:**\n` +
-            `• Entrevista **por separado** al estudiante afectado, al estudiante señalado y a posibles testigos en un clima de respeto.\n` +
-            `• Cita a los representantes de ambos estudiantes para informar los hechos y activar la corresponsabilidad familiar (Art. 4-A LOPNNA y Art. 17 LOE).\n` +
-            `• Documenta los hechos concretos en acta objetiva y establece acuerdos pedagógicos verificables con fecha de seguimiento.\n` +
-            `• Coordina apoyo con Orientación; si existe violencia física reiterada, amenazas o ciberacoso grave, activa la remisión externa según la edad.\n\n` +
-            `**2) Qué NO debes hacer para no extralimitarse:**\n` +
-            `• No sientes en la misma sala cara a cara a la víctima y al agresor al inicio.\n` +
-            `• No suspendas indefinidamente ni expulses al estudiante (Arts. 53 y 57 LOPNNA), ni expongas nombres o capturas en redes (Art. 65).\n` +
-            `• No uses etiquetas como "acosador nato" o "delincuente" en el acta.\n\n` +
-            `**3) Garantía del Derecho a ser Oído (Art. 80 LOPNNA):**\n` +
-            `• Escucha libremente a ambos estudiantes por separado y transcribe entre comillas ("...") la versión textual de cada uno en el acta (omitirlo vicia de nulidad el acto).\n\n` +
-            `**4) ${bloqueEdadObligatorio(edad)}\n\n` +
-            `**5) Artículos exactos aplicables:**\n` +
-            `• Arts. 32, 32-A, 57, 65, 80, 93, 201–204 y ${edad !== null && edad >= 14 ? '531, 533' : '532'} LOPNNA · Art. 6 (3.5) y DT-1 Num. 1 y 10 LOE.\n\n` +
-            `${edad === null ? '¿Me indicas qué edad aproximada tiene el estudiante que comete la agresión para confirmarte la ruta exacta?' : '¿Ya se conversó con los representantes o deseas ayuda para redactar el acta de compromiso?'}`,
-          articulos: ['Art. 32-A LOPNNA', 'Art. 57 LOPNNA', 'Art. 80 LOPNNA', edad !== null && edad >= 14 ? 'Art. 531 LOPNNA' : 'Art. 532 LOPNNA', 'Art. 6 (3.5) LOE'],
+            prefijo +
+            `Te acompaño con esto, colega. En los casos de acoso entre compañeros la clave es parar el hostigamiento rápido, cuidando el respeto hacia todos los estudiantes (Arts. 32-A y 57 LOPNNA).\n\n` +
+            `**Por dónde empezar:**\n` +
+            `• Conversa **por separado** con quien se siente afectado, con quien es señalado y con posibles testigos, anotando sus palabras sin juzgarlos, porque todos tienen derecho a ser escuchados (Art. 80 LOPNNA).\n` +
+            `• Cita a los representantes de ambos para que la familia se sume a la solución (Art. 4-A LOPNNA) y busca acuerdos pedagógicos con apoyo de Orientación cuando no haya delito grave (Arts. 201-204 LOPNNA).\n` +
+            `• ${notaEdadPractica(edad)}\n\n` +
+            `**Ten presente tu límite:** nosotros orientamos, mediamos y promovemos derechos; NO imponemos sanciones ni expulsiones (Art. 57 LOPNNA), ni investigamos delitos ni sustituimos al CPNNA o a un tribunal. Tampoco los sientes cara a cara al inicio ni expongas datos o capturas en grupos (Art. 65 LOPNNA).\n\n` +
+            `Dependiendo de la gravedad, se documenta con **citación al representante** y **acta de orientación o acuerdo conciliatorio** (o **remisión al CPNNA** si hay violencia física reiterada o amenazas).\n\n` +
+            `¿Ya pudiste hablar por separado con los estudiantes, o sabes qué edad aproximada tienen?`,
+          articulos: ['Art. 32-A LOPNNA', 'Art. 57 LOPNNA', 'Art. 80 LOPNNA', 'Art. 201-204 LOPNNA', edad !== null && edad >= 14 ? 'Art. 531 LOPNNA' : 'Art. 532 LOPNNA'],
           tipoActa: edad !== null && edad >= 14 ? 'remision-penal' : 'compromiso',
-          sugerenciaActa: edad !== null && edad >= 14 ? 'Remisión CPNNA / Fiscalía' : 'Acta de Compromiso y Seguimiento',
+          sugerenciaActa: edad !== null && edad >= 14 ? 'Remisión al CPNNA / Fiscalía' : 'Acuerdo Conciliatorio y Seguimiento',
         };
 
       case 'falta_respeto_docente':
         return {
           escenario,
           texto:
-            `${prefijo}te entiendo perfectamente: cuando ocurre una **falta de respeto hacia un docente**, debemos defender la dignidad del educador con firmeza, pero cuidando el debido proceso para que ninguna medida pueda ser impugnada.\n\n` +
-            `**1) Qué debes hacer paso a paso:**\n` +
-            `• Recoge un reporte objetivo del docente describiendo palabras o conductas puntuales (fecha, hora y lugar), evitando calificaciones subjetivas.\n` +
-            `• Escucha al estudiante con serenidad ante Orientación/Defensoría garantizando su defensa (Art. 88 LOPNNA y Art. 49 CRBV).\n` +
-            `• Cita al padre o representante (Art. 54 LOPNNA y Art. 17 LOE) y aplica **Medidas Alternas de Resolución de Conflictos (MARC)** con acuerdos reparadores (DT-1 Num. 10 LOE).\n` +
-            `• Recuérdale formativamente sus deberes de respeto mutuo hacia los educadores y normas de convivencia (Art. 93 LOPNNA) y fija fecha de seguimiento.\n\n` +
-            `**2) Qué NO debes hacer para no extralimitarse:**\n` +
-            `• **Prohibido aplicar castigos físicos, humillaciones verbales, sanciones colectivas, expulsión arbitraria o rebajar notas como castigo** (Arts. 32-A, 56 y 57 LOPNNA; Art. 44 LOE).\n` +
-            `• No impidas su entrada a clases ni retengas boletines o documentos (Art. 226 LOPNNA).\n\n` +
-            `**3) Garantía del Derecho a ser Oído (Art. 80 LOPNNA):**\n` +
-            `• Anota entre comillas ("...") la explicación libre del estudiante antes de acordar correctivos; según la Guía Técnica de Actas, omitir su voz anula el acta disciplinaria.\n\n` +
-            `**4) ${bloqueEdadObligatorio(edad)}\n\n` +
-            `**5) Artículos exactos aplicables:**\n` +
-            `• Arts. 32-A, 56, 57, 80, 88 y 93 LOPNNA · Art. 49 CRBV · Arts. 17, 44 y DT-1 Num. 1 y 10 LOE.\n\n` +
-            `¿El representante ya fue citado o necesitas que redactemos el párrafo objetivo de los hechos para el acta?`,
-          articulos: ['Art. 57 LOPNNA', 'Art. 80 LOPNNA', 'Art. 88 LOPNNA', 'Art. 93 LOPNNA', 'DT-1 Num. 10 LOE'],
+            prefijo +
+            `Te entiendo, colega; cuando hay una falta de respeto hacia un docente hay que respaldar la autoridad pedagógica, pero siempre cuidando las formas para que nadie impugne tu trabajo. La ley protege tanto el respeto que el estudiante debe a sus educadores como su derecho a un trato digno (Arts. 56, 57 y 93 LOPNNA).\n\n` +
+            `**Cómo manejarlo con calma:**\n` +
+            `• Pídele al docente un reporte sencillo con hechos concretos (qué pasó, dónde y cuándo), sin adjetivos como "malcriado".\n` +
+            `• Escucha al estudiante con serenidad y anota su versión entre comillas antes de acordar cualquier medida (Art. 80 LOPNNA).\n` +
+            `• Cita al representante para asumir compromisos juntos desde casa (Art. 54 LOPNNA) usando la mediación educativa (Arts. 201-204 LOPNNA).\n\n` +
+            `**Ojo con los límites:** la Defensoría Educativa orienta y media, pero NO sanciona ni reemplaza al CPNNA o a un tribunal. Nunca avales castigos humillantes, rebaja de notas, sanciones grupales ni impedir la entrada a clases (Arts. 57 y 226 LOPNNA).\n\n` +
+            `Lo ideal aquí es una **citación al representante** y un **acta de orientación o acuerdo conciliatorio** con fecha de seguimiento.\n\n` +
+            `¿Ya pudiste escuchar la versión del estudiante o ya citaron al representante?`,
+          articulos: ['Art. 56 LOPNNA', 'Art. 57 LOPNNA', 'Art. 80 LOPNNA', 'Art. 93 LOPNNA', 'Art. 201-204 LOPNNA'],
           tipoActa: 'compromiso',
-          sugerenciaActa: 'Acta de Compromiso Pedagógico',
+          sugerenciaActa: 'Acta de Orientación / Acuerdo',
         };
 
       case 'inasistencia':
         return {
           escenario,
           texto:
-            `${prefijo}ante una **inasistencia reiterada o posible deserción**, tu rol como Defensor(a) busca rescatar la escolaridad del estudiante y verificar si detrás de esas faltas hay descuido o riesgo familiar.\n\n` +
-            `**1) Qué debes hacer paso a paso:**\n` +
-            `• Verifica el registro de asistencias y documenta el contacto con el representante (llamada, citación escrita y, de ser posible, visita socio-pedagógica).\n` +
-            `• Cita formalmente al representante para escuchar motivos reales (salud, transporte, situación económica o trabajo adolescente) y suscribe un **Acta de Compromiso de Asistencia** (Art. 54 LOPNNA).\n` +
-            `• Si el representante persiste en incumplir o sospechas abandono o trabajo infantil (<14 años prohibido en Art. 96), **remite al CPNNA** para medida de protección de inscripción y asistencia obligatoria (Art. 126).\n\n` +
-            `**2) Qué NO debes hacer para no extralimitarse:**\n` +
-            `• No excluyas ni des de baja al estudiante por inasistencias ni cobres cuotas para reincorporarlo (Arts. 9, 53 y 226 LOPNNA).\n` +
-            `• No rechaces su reingreso por falta temporal de cédula o partida de nacimiento (Art. 22 LOPNNA).\n\n` +
-            `**3) Garantía del Derecho a ser Oído (Art. 80 LOPNNA):**\n` +
-            `• Al conversar con el niño o adolescente en privado, pregúntale con calidez por qué no ha podido asistir: muchas inasistencias esconden acoso o maltrato en casa.\n\n` +
-            `**4) ${bloqueEdadObligatorio(edad)}\n\n` +
-            `**5) Artículos exactos aplicables:**\n` +
-            `• Arts. 22, 53, 54, 80, 91, 96, 126 y 226 LOPNNA · Art. 102 CRBV · Arts. 6 (1.10) y 17 LOE.\n\n` +
-            `¿Ya lograron comunicarse con el representante o llevan varias citaciones sin respuesta?`,
-          articulos: ['Art. 53 LOPNNA', 'Art. 54 LOPNNA', 'Art. 80 LOPNNA', 'Art. 126 LOPNNA', 'Art. 102 CRBV'],
+            prefijo +
+            `Entiendo tu preocupación, colega. Cuando un estudiante falta mucho, lo más importante es saber qué hay detrás para rescatar su escolaridad, porque la educación es un derecho obligatorio y el representante tiene el deber de garantizar su asistencia (Arts. 53 y 54 LOPNNA).\n\n` +
+            `**Qué podemos hacer primero:**\n` +
+            `• Revisa su registro de asistencias y ve anotando cada intento de contacto (llamadas, mensajes o citaciones).\n` +
+            `• Cuando logres hablar con el estudiante, pregúntale con calidez cómo se siente y por qué ha faltado (Art. 80 LOPNNA); a veces detrás hay problemas de salud, transporte o incluso acoso.\n` +
+            `• Recuerda que nosotros orientamos y acompañamos, pero NO sancionamos a las familias ni damos de baja al estudiante por inasistencias (Art. 53 LOPNNA).\n\n` +
+            `Normalmente esto se encamina con una **citación al representante** y un **acta de orientación** con compromiso de asistencia; si no hay respuesta o hay abandono, se hace **remisión al CPNNA** (Art. 126 LOPNNA).\n\n` +
+            `Cuéntame: ¿ya te has podido comunicar con su representante para preguntar qué está pasando?`,
+          articulos: ['Art. 53 LOPNNA', 'Art. 54 LOPNNA', 'Art. 80 LOPNNA', 'Art. 126 LOPNNA'],
           tipoActa: 'remision-cpnna',
-          sugerenciaActa: 'Remisión al CPNNA / Seguimiento',
+          sugerenciaActa: 'Citación / Remisión al CPNNA',
         };
 
       case 'drogas':
@@ -354,31 +334,25 @@ const Chatbot = (() => {
       case 'edad_directa': {
         const esDrogas = escenario === 'drogas';
         const titulo = esDrogas
-          ? 'posesión o consumo de sustancias prohibidas'
+          ? 'posible consumo o porte de sustancias prohibidas'
           : escenario === 'violencia_pares'
-            ? 'una situación de violencia o infracción grave entre estudiantes'
-            : 'la responsabilidad legal por edad en infracciones escolares';
+            ? 'una pelea o hecho grave entre estudiantes'
+            : 'dudas sobre cómo actuar según la edad del estudiante';
         return {
           escenario,
           texto:
-            `${prefijo}en casos vinculados a **${titulo}**, la edad exacta del estudiante involucrado define si el procedimiento se queda en medidas administrativas protectoras o incluye la vía penal especializada.\n\n` +
-            `**1) Qué debes hacer paso a paso:**\n` +
-            `• Asegura de inmediato la integridad física en el plantel y procura atención médica si hay lesiones o intoxicación (Arts. 41 y 48 LOPNNA).\n` +
-            `• Convoca sin demora a la Dirección y al representante del estudiante.\n` +
-            `• Levanta un acta puramente descriptiva de lo observado (hora, lugar, testigos), ${esDrogas ? 'activando prevención y remisión terapéutica (Art. 51 LOPNNA)' : 'respetando el debido proceso (Art. 88 LOPNNA)'}.\n` +
-            `• Canaliza formalmente ante la instancia competente según la edad (ver punto 4).\n\n` +
-            `**2) Qué NO debes hacer para no extralimitarse:**\n` +
-            `• No realices requisas corporales ni interrogatorios policiales: esa competencia es exclusiva de la autoridad.\n` +
-            `• No divulgues nombres ni fotos (Arts. 65 y 545 LOPNNA) ni encubras delitos graves con conciliaciones informales.\n\n` +
-            `**3) Garantía del Derecho a ser Oído (Art. 80 LOPNNA):**\n` +
-            `• Escucha al estudiante respetando su derecho a expresarse sin coacción (en casos penales aplica el Art. 542 LOPNNA con presencia de su representante y defensor).\n\n` +
-            `**4) ${bloqueEdadObligatorio(edad)}\n\n` +
-            `**5) Artículos exactos aplicables:**\n` +
-            `• Arts. 41, ${esDrogas ? '51, ' : ''}65, 80, 88, 91, 531, 532, 533, 542, 545 y 549 LOPNNA · Art. 49 CRBV.\n\n` +
-            `${edad === null ? 'Si me confirmas cuántos años tiene el estudiante, te indico exactamente si va solo al CPNNA o también a Fiscalía.' : '¿Necesitas apoyo para redactar el acta descriptiva o la remisión?'}`,
-          articulos: ['Art. 80 LOPNNA', 'Art. 91 LOPNNA', 'Art. 531 LOPNNA', 'Art. 532 LOPNNA', 'Art. 545 LOPNNA'],
+            prefijo +
+            `Es un caso delicado (${titulo}), pero si mantenemos la calma se maneja bien. Primero asegura que nadie corra peligro y busca atención médica si alguien está lesionado o intoxicado, porque la salud siempre va primero (Art. 48 LOPNNA).\n\n` +
+            `**Pasos inmediatos:**\n` +
+            `• Avisa de inmediato a Dirección y llama al representante.\n` +
+            `• Escucha al estudiante con respeto, sin intimidarlo (Art. 80 LOPNNA), y anota solo lo que se observó sin divulgar nombres ni fotos (Art. 65 LOPNNA).\n` +
+            `• ${notaEdadPractica(edad)}\n\n` +
+            `**Límite importante:** la Defensoría orienta y canaliza, pero NO hace requisas corporales, NO investiga delitos ni sustituye al CPNNA, al Ministerio Público ni a un tribunal. Si hubo un delito grave, no se resuelve con un acuerdo informal.\n\n` +
+            `Aquí toca levantar un **acta de orientación / constancia objetiva** y hacer la **remisión al CPNNA** (y al Ministerio Público si tiene 14 años o más y hay delito).\n\n` +
+            `¿Todos están resguardados ahorita? Si sabes la edad aproximada del estudiante, dímela para confirmarte la ruta exacta (sin nombres reales ni cédulas).`,
+          articulos: ['Art. 48 LOPNNA', 'Art. 65 LOPNNA', 'Art. 80 LOPNNA', 'Art. 91 LOPNNA', 'Art. 531-532 LOPNNA'],
           tipoActa: edad !== null && edad >= 14 ? 'remision-penal' : 'remision-cpnna',
-          sugerenciaActa: edad !== null && edad >= 14 ? 'Remisión CPNNA + Fiscalía' : 'Remisión al CPNNA',
+          sugerenciaActa: edad !== null && edad >= 14 ? 'Remisión CPNNA / Ministerio Público' : 'Remisión al CPNNA',
         };
       }
 
@@ -386,22 +360,18 @@ const Chatbot = (() => {
         return {
           escenario,
           texto:
-            `${prefijo}ante una **estudiante embarazada**, nuestra prioridad legal y humana es proteger tanto su salud como su derecho absoluto a seguir estudiando sin discriminación.\n\n` +
-            `**1) Qué debes hacer paso a paso:**\n` +
-            `• Garantiza su permanencia y prosecución escolar sin exclusiones ni cambios forzados de turno (Arts. 3, 53 y 57 LOPNNA).\n` +
-            `• Coordina con Dirección y docentes flexibilizaciones razonables para sus controles médicos y evaluaciones (Art. 44 LOE).\n` +
-            `• Verifica con mucha discreción quién es el progenitor: si se tratara de una persona adulta o hubiese sospecha de abuso, **denuncia de inmediato** ante CPNNA y Fiscalía (Arts. 33 y 91 LOPNNA).\n\n` +
-            `**2) Qué NO debes hacer para no extralimitarse:**\n` +
-            `• **Prohibido expulsar, suspender o presionar a la estudiante para retirarse por estar embarazada** (Art. 57 LOPNNA).\n` +
-            `• No divulgues su situación privada entre compañeros ni docentes ajenos al acompañamiento (Art. 65 LOPNNA).\n\n` +
-            `**3) Garantía del Derecho a ser Oído (Art. 80 LOPNNA):**\n` +
-            `• Conversa con ella en confidencialidad para escuchar sus necesidades académicas y de salud antes de fijar los acuerdos de apoyo.\n\n` +
-            `**4) ${bloqueEdadObligatorio(edad)}\n\n` +
-            `**5) Artículos exactos aplicables:**\n` +
-            `• Arts. 3, 33, 50, 53, 57, 65, 80 y 91 LOPNNA · Art. 102 CRBV · Art. 44 LOE.`,
-          articulos: ['Art. 50 LOPNNA', 'Art. 53 LOPNNA', 'Art. 57 LOPNNA', 'Art. 80 LOPNNA'],
+            prefijo +
+            `Aquí nuestra prioridad como Defensoría es arropar a la estudiante para que siga estudiando con tranquilidad y cuidado médico, porque la ley prohíbe excluir o presionar a una joven embarazada para que deje las clases (Arts. 53 y 57 LOPNNA).\n\n` +
+            `**Cómo acompañarla:**\n` +
+            `• Conversa con ella en privado para escuchar cómo se siente y qué facilidades necesita para sus consultas y evaluaciones (Arts. 50 y 80 LOPNNA).\n` +
+            `• Coordina con Dirección acuerdos académicos flexibles y cita al representante para sumar apoyo familiar.\n` +
+            `• Si en esa conversación surge algún indicio de abuso o de que un adulto esté involucrado, ahí sí debes denunciar de inmediato ante el **CPNNA y el Ministerio Público** (Arts. 33 y 91 LOPNNA).\n\n` +
+            `Recuerda que nuestro rol orienta y protege derechos (no juzga ni sanciona) y protege su privacidad frente al resto del plantel (Art. 65 LOPNNA).\n\n` +
+            `Se documenta con **citación al representante** y **acta de orientación** con acuerdos académicos (o **remisión urgente al CPNNA y Ministerio Público** si hay sospecha de abuso).\n\n` +
+            `¿Ya pudiste hablar con ella en privado para saber cómo está y si su representante ya está al tanto?`,
+          articulos: ['Art. 33 LOPNNA', 'Art. 50 LOPNNA', 'Art. 53 LOPNNA', 'Art. 57 LOPNNA', 'Art. 80 LOPNNA'],
           tipoActa: 'compromiso',
-          sugerenciaActa: 'Acta de Acompañamiento Escolar',
+          sugerenciaActa: 'Acta de Orientación Escolar',
         };
 
       case 'indocumentado':
@@ -409,46 +379,33 @@ const Chatbot = (() => {
         return {
           escenario,
           texto:
-            `${prefijo}en casos de **${escenario === 'retencion_docs' ? 'retención de boletines, títulos o cobros indebidos' : 'estudiante sin documentos de identidad'}**, la ley es tajante: ningún trámite administrativo puede frenar el derecho a la educación.\n\n` +
-            `**1) Qué debes hacer paso a paso:**\n` +
-            `• Garantiza de inmediato la inscripción, asistencia a clases y entrega de boletines o documentos académicos (Arts. 22, 53 y 226 LOPNNA).\n` +
-            `• En tu Archivo de Expedientes puedes registrarlo temporalmente vinculándolo a la cédula del representante mientras tramitan su documento.\n` +
-            `• Orienta a la familia ante Registro Civil / SAIME, y si algún plantel retiene documentos por solvencia económica o conflictividad, notifica al Distrito Escolar y al **CPNNA** (DT-1 Num. 3.3 LOE).\n\n` +
-            `**2) Qué NO debes hacer para no extralimitarse:**\n` +
-            `• **Prohibido negar cupo, impedir exámenes o retener boletines/títulos** por falta de cédula o morosidad (Art. 226 LOPNNA; Art. 6 y DT-1 Num. 3.3 LOE).\n\n` +
-            `**3) Garantía del Derecho a ser Oído (Art. 80 LOPNNA):**\n` +
-            `• Escucha al estudiante y al representante en un acta orientadora dejando constancia del apoyo institucional.\n\n` +
-            `**4) ${bloqueEdadObligatorio(edad)}\n\n` +
-            `**5) Artículos exactos aplicables:**\n` +
-            `• Arts. 9, 16, 22, 53, 80 y 226 LOPNNA · Art. 6 (1.10–1.11) y DT-1 Num. 3.3 LOE · Art. 102 CRBV.`,
-          articulos: ['Art. 22 LOPNNA', 'Art. 53 LOPNNA', 'Art. 226 LOPNNA', 'DT-1 Num. 3.3 LOE'],
+            prefijo +
+            `En esto la ley es muy clara a favor del estudiante, colega: ningún trámite administrativo ni deuda puede frenar su derecho a estudiar ni a recibir sus documentos (Arts. 22, 53 y 226 LOPNNA).\n\n` +
+            `**Qué te toca hacer:**\n` +
+            `• Gestiona con Dirección para que el estudiante siga asistiendo a clases, presentando evaluaciones y recibiendo sus boletines sin trabas (Art. 53 LOPNNA).\n` +
+            `• Si no tiene cédula o partida, orienta al representante sobre los pasos ante el Registro Civil o SAIME mientras se mantiene su inscripción (Art. 22 LOPNNA), escuchándolos con respeto (Art. 80 LOPNNA).\n` +
+            `• Si la institución insiste en negar el cupo o retener notas, remite el caso al **CPNNA** y a supervisión educativa (Art. 126 LOPNNA). Recuerda que nosotros orientamos y gestionamos derechos, pero no imponemos multas ni sustituimos al CPNNA.\n\n` +
+            `Documenta el acompañamiento con un **acta de orientación** (o **remisión al CPNNA / CMDNNA** si persiste la negativa).\n\n` +
+            `¿El estudiante está asistiendo a clases con normalidad ahorita o le están impidiendo entrar?`,
+          articulos: ['Art. 22 LOPNNA', 'Art. 53 LOPNNA', 'Art. 80 LOPNNA', 'Art. 126 LOPNNA', 'Art. 226 LOPNNA'],
           tipoActa: 'apertura',
-          sugerenciaActa: 'Acta de Apertura de Expediente',
+          sugerenciaActa: 'Acta de Orientación / Remisión',
         };
 
-      case 'redaccion_acta': {
-        const guiasRed = window.BaseLegal ? window.BaseLegal.listarPorFuente('redaccion').slice(0, 5) : [];
-        const detalle = guiasRed.length
-          ? guiasRed.map(g => `• **${g.id} — ${g.titulo}:** ${g.sintesis}`).join('\n')
-          : '• Encabezado con lugar, fecha, hora y comparecientes con C.I.\n• Narrativa objetiva en tercera persona sin juicios subjetivos.\n• Cita textual Art. 80 LOPNNA entre comillas.\n• Cierre con lectura en voz alta y firmas.';
+      case 'redaccion_acta':
         return {
           escenario,
           texto:
-            `¡Con mucho gusto te ayudo a redactarla impecable! Para que un acta escolar sea un verdadero escudo jurídico, guíate por estos pilares de la **Guía Técnica y del Manual de Redacción Jurídica**:\n\n` +
-            `**1) Qué debes incluir paso a paso:**\n${detalle}\n\n` +
-            `**2) Qué NO debes escribir:**\n` +
-            `• Evita etiquetas subjetivas ("malcriado", "agresivo", "mentiroso", "delincuente") y vicios de redacción como el cosismo ("esa cosa"), gerundismo posterior o decir *"en base a"* (lo correcto es **"con base en"** o **"de conformidad con"**).\n\n` +
-            `**3) Garantía del Derecho a ser Oído (Art. 80 LOPNNA):**\n` +
-            `• Incluye siempre la cita textual entre comillas ("...") de lo manifestado por el estudiante y cierra con: *"Es todo, se leyó, se terminó y conformes firman siendo las..."*.\n\n` +
-            `**4) ${bloqueEdadObligatorio(edad)}\n\n` +
-            `**5) Artículos exactos aplicables:**\n` +
-            `• Arts. 80 y 88 LOPNNA · Art. 49 CRBV · Guía Técnica de Actas Escolares y Manual de Redacción Jurídica.\n\n` +
-            `Si me cuentas brevemente qué ocurrió en el caso, te redacto aquí mismo el borrador objetivo listo para pegar en tu acta.`,
-          articulos: ['Art. 80 LOPNNA', 'Art. 88 LOPNNA', 'Art. 49 CRBV', 'Guía Técnica de Actas'],
+            `¡Con mucho gusto te ayudo a redactarla, colega! Un buen acta no necesita palabras rebuscadas; lo importante es que cuente los hechos claros y proteja tanto al estudiante como tu trabajo.\n\n` +
+            `• Anota fecha, hora, lugar y quiénes participan (los nombres reales y cédulas van **solo** en tu documento físico, no me los pases por aquí).\n` +
+            `• Describe únicamente lo que ocurrió, evitando etiquetas como "malcriado" o "agresivo".\n` +
+            `• Copia entre comillas las palabras exactas del estudiante para dejar constancia de que fue escuchado (Art. 80 LOPNNA).\n` +
+            `• Cierra leyendo el texto en voz alta y recogiendo las firmas (recuerda que el acta orienta, media o deriva; no sanciona ni sustituye a un tribunal).\n\n` +
+            `¿Sobre qué situación quieres que armemos el borrador? (por ejemplo: inasistencias, acoso o falta de respeto).`,
+          articulos: ['Art. 80 LOPNNA', 'Art. 88 LOPNNA', 'Art. 201-204 LOPNNA'],
           tipoActa: 'apertura',
           sugerenciaActa: 'Ir al Generador de Actas',
         };
-      }
 
       default:
         return null;
@@ -458,28 +415,27 @@ const Chatbot = (() => {
   function generarBorradorRedaccionCaso(escenario, edad) {
     const descripciones = {
       acoso_escolar:
-        '"En fecha [FECHA], siendo las [HORA], comparece ante esta Defensoría Escolar el/la estudiante [NOMBRE], titular de la C.I. [CÉDULA], de [EDAD] años de edad, cursante del [AÑO/SECCIÓN], quien manifiesta de viva voz lo siguiente: \'[TRANSCRIBIR AQUÍ CITA TEXTUAL DEL ESTUDIANTE SIN MODIFICAR SUS PALABRAS]\'. Se deja constancia objetiva de las conductas presuntamente reiteradas reportadas en el ámbito escolar, resguardando su integridad personal y escuchando por separado a las partes involucradas."',
+        '"En fecha [FECHA], siendo las [HORA], comparece ante esta Defensoría Escolar el/la estudiante [INICIALES O CÓDIGO DE EXPEDIENTE], de [EDAD] años, quien en ejercicio de su derecho a opinar y ser oído (Art. 80 LOPNNA) expresa textualmente: \'[TRANSCRIBIR AQUÍ SUS PALABRAS EXACTAS]\'. Se deja constancia objetiva de los hechos reportados y de los acuerdos de convivencia establecidos con su representante."',
       falta_respeto_docente:
-        '"En fecha [FECHA], siendo las [HORA], en la sede de esta Defensoría Escolar, se deja constancia de la comparecencia del docente [NOMBRE DOCENTE] y del estudiante [NOMBRE ESTUDIANTE], de [EDAD] años, junto a su representante [NOMBRE REPRESENTANTE]. El docente expone de forma objetiva los hechos ocurridos en el aula el día [FECHA HECHO]. Acto seguido, en ejercicio del derecho a opinar y ser oído (Art. 80 LOPNNA), el estudiante expresa textualmente: \'[CITA TEXTUAL DEL ESTUDIANTE]\'. En mérito de lo expuesto y conforme a las Medidas Alternas de Resolución de Conflictos (DT-1 Num. 10 LOE), las partes acuerdan..."',
+        '"En fecha [FECHA], siendo las [HORA], en esta Defensoría Escolar se recibe al docente y al estudiante [INICIALES O CÓDIGO], de [EDAD] años, acompañado de su representante. El docente expone de forma objetiva lo ocurrido en el aula el día [FECHA]. Seguidamente, garantizando su derecho a ser escuchado (Art. 80 LOPNNA), el estudiante manifiesta: \'[CITA TEXTUAL]\'. En el marco de la mediación educativa (Arts. 201-204 LOPNNA), se acuerda..."',
       maltrato_adulto:
-        '"En fecha [FECHA], siendo las [HORA], se levanta la presente Acta de Entrevista y Constancia ante presunta vulneración a la integridad personal (Arts. 32 y 32-A LOPNNA). Se observa [DESCRIBIR ÚNICAMENTE SIGNOS VISIBLES O RELATO INICIAL SIN JUICIOS SUBJETIVOS]. En garantía del Art. 80 LOPNNA, el NNA manifiesta espontáneamente: \'[CITA TEXTUAL LITERAL]\'. De conformidad con el Art. 91 LOPNNA y la prohibición expresa de conciliación (Arts. 308–317 LOPNNA), se procede a la remisión inmediata ante el CPNNA y el Ministerio Público."',
+        '"En fecha [FECHA], siendo las [HORA], se levanta constancia ante presunta afectación a la integridad personal del estudiante [INICIALES O CÓDIGO] (Arts. 32 y 32-A LOPNNA). Se describe únicamente lo observado: [SEÑALES VISIBLES O REPORTE INICIAL SIN CALIFICATIVOS]. Al ser escuchado con respeto (Art. 80 LOPNNA), el estudiante expresa: \'[CITA TEXTUAL]\'. Cumpliendo el deber de denunciar amenazas o violaciones de derechos (Art. 91 LOPNNA), se remite de inmediato al CPNNA."',
       inasistencia:
-        '"En fecha [FECHA], siendo las [HORA], esta Defensoría Escolar deja constancia del registro de inasistencias acumuladas por el estudiante [NOMBRE], de [EDAD] años, desde el [FECHA INICIO]. Habiéndose contactado al representante [NOMBRE], C.I. [CÉDULA], este manifiesta los motivos expuestos y asume el compromiso formal de garantizar la asistencia regular a partir del [FECHA], en cumplimiento del Art. 54 LOPNNA y Art. 17 LOE."',
+        '"En fecha [FECHA], siendo las [HORA], esta Defensoría Escolar deja constancia de las inasistencias del estudiante [INICIALES O CÓDIGO], de [EDAD] años, desde el [FECHA INICIO]. Presente su representante, se conversa sobre su deber de garantizar la asistencia regular (Art. 54 LOPNNA) y se acuerda seguimiento para el día [FECHA]."',
     };
 
     const textoModelo = descripciones[escenario] || descripciones.falta_respeto_docente;
     const edadNota = edad !== null
-      ? `Recuerda ajustar la edad (${edad} años) en los corchetes.`
-      : 'Completa los campos entre corchetes `[...]` con los datos reales del expediente.';
+      ? `Ajusta la edad (${edad} años) y completa los corchetes solo en tu documento físico o en el Generador de Actas (no me envíes nombres reales ni cédulas por aquí).`
+      : 'Completa los campos entre corchetes solo en tu documento físico o en el Generador de Actas (no me envíes nombres reales ni cédulas por aquí).';
 
     return {
       escenario: escenario || 'redaccion_acta',
       texto:
-        `Aquí tienes un **borrador objetivo de redacción** adaptado al caso que estamos conversando, listo para copiar o adaptar:\n\n` +
+        `Aquí tienes un borrador sencillo adaptado a tu caso. Solo copia y llena los corchetes en tu documento físico o en el Generador de Actas (no me envíes nombres reales ni cédulas por aquí):\n\n` +
         `${textoModelo}\n\n` +
-        `• **Cierre formal obligatorio:** *"Es todo, se leyó, se terminó y conformes firman siendo las [HORA DE CIERRE]."* \n` +
-        `• **Nota jurídica:** ${edadNota} No olvides dejar intacta la cita textual del estudiante entre comillas para cumplir con el **Art. 80 LOPNNA**.`,
-      articulos: ['Art. 80 LOPNNA', 'Art. 88 LOPNNA', 'Guía Técnica de Actas'],
+        `Recuerda dejar intactas las palabras exactas del estudiante entre comillas para demostrar que fue escuchado (Art. 80 LOPNNA). ${edadNota}`,
+      articulos: ['Art. 80 LOPNNA', 'Art. 201-204 LOPNNA'],
       tipoActa: escenario === 'maltrato_adulto' ? 'remision-cpnna' : (escenario === 'inasistencia' ? 'remision-cpnna' : 'compromiso'),
       sugerenciaActa: 'Abrir en Generador de Actas',
       modo: 'offline',
@@ -488,15 +444,15 @@ const Chatbot = (() => {
 
   function responderSeguimientoConversacional(textoUsuario, contexto) {
     const t = textoUsuario.trim();
-    const { ultimoEscenario, ultimaEdad } = contexto;
+    const { ultimoEscenario, ultimaEdad, ultimoBotTexto, yaPreguntoExpediente } = contexto;
     const nuevaEdad = detectarEdad(t);
 
     // 1. Saludo inicial natural sin consulta puntual todavía
     if (/^(hola+|buen(os|as)\s*(d[ií]as|tardes|noches)|saludos|hey|qu[eé] tal|necesito (ayuda|orientaci[oó]n)|tengo una duda|tengo un caso)[!.,\s]*$/i.test(t)) {
       return {
         texto:
-          `¡Hola, colega! Qué gusto saludarte. Estoy aquí para acompañarte con calma y rigor jurídico en lo que necesites.\n\n` +
-          `Cuéntame con tus propias palabras qué situación se presentó en el plantel (y, si la conoces, la edad aproximada del estudiante). Así vemos juntos los pasos correctos según la LOPNNA y la LOE.`,
+          `¡Hola, colega! Qué gusto saludarte. Estoy aquí para acompañarte paso a paso como un compañero más en tu labor de Defensor Escolar.\n\n` +
+          `Cuéntame con tus propias palabras qué situación se presentó en el plantel (sin nombres reales ni cédulas) y lo vamos resolviendo juntos.`,
         articulos: [],
         tipoActa: null,
         modo: 'offline',
@@ -508,8 +464,8 @@ const Chatbot = (() => {
       return {
         escenario: ultimoEscenario || undefined,
         texto:
-          `¡Siempre a tu orden, colega! Estás haciendo una labor fundamental protegiendo los derechos de nuestros estudiantes y cuidando el debido proceso en tu escuela.\n\n` +
-          `Si más adelante necesitas redactar el texto de un acta, revisar otro detalle o plantear un caso nuevo, escríbeme cuando quieras.`,
+          `¡Siempre a tu orden, colega! Estás haciendo un trabajo valiosísimo cuidando a los estudiantes y actuando dentro de tus funciones.\n\n` +
+          `Cuando necesites revisar otro paso, preparar un acta o consultar un caso nuevo, escríbeme con toda confianza.`,
         articulos: [],
         tipoActa: null,
         modo: 'offline',
@@ -523,19 +479,56 @@ const Chatbot = (() => {
         return generarBorradorRedaccionCaso(ultimoEscenario, nuevaEdad !== null ? nuevaEdad : ultimaEdad);
       }
 
-      // 3b. Pregunta qué hacer si el representante no asiste o se niega a firmar/ir
-      if (/(representante|mam[aá]|pap[aá]|padre|madre).*(no va|no viene|no asiste|se niega|no quiere|no responde|no firm)|no vino el representante|no asisti[oó]/i.test(t)) {
+      // 3b. No ha podido comunicarse / varios intentos / no contesta / no tiene contacto de emergencia
+      const sinComunicacion =
+        /(no (me )?he podido comunicar|no (contesta|responde|atiende)|varios intentos|he llamado|intentado.*comunicar|no tengo.*tel[eé]fono|n[uú]mero.*no|no aparece|no hay contacto|no tiene contacto|ya revis[eé].*expediente)/i.test(t) ||
+        (/^(no|todav[ií]a no|nada|tampoco)[!.,\s]*$/i.test(t) && /comunicar.*representante|expediente|contacto de emergencia/i.test(ultimoBotTexto));
+
+      if (sinComunicacion) {
+        const yaBuscoExpediente =
+          yaPreguntoExpediente ||
+          /expediente|ficha|contacto de emergencia|no hay contacto|tampoco/i.test(t);
+
+        if (!yaBuscoExpediente) {
+          return {
+            escenario: ultimoEscenario,
+            texto:
+              `¡Qué situación tan común, colega! No te preocupes, hiciste bien en insistir. Cuando el representante no responde, lo siguiente es buscar otras vías dentro del plantel.\n\n` +
+              `¿Ya revisaste su expediente o ficha de inscripción a ver si dejó algún **contacto de emergencia**, otro familiar cercano o vecino que pueda darnos razón?\n\n` +
+              `Ve anotando en una hojita o acta la fecha y hora de cada llamada o mensaje que intentaste, porque ese registro respalda que la escuela sí actuó para proteger su derecho a estudiar (Art. 54 LOPNNA).`,
+            articulos: ['Art. 54 LOPNNA'],
+            tipoActa: 'remision-cpnna',
+            sugerenciaActa: 'Preparar Citación / Remisión',
+            modo: 'offline',
+          };
+        }
+
+        return {
+          escenario: ultimoEscenario,
+          texto:
+            `Perfecto, colega. Si ya intentaste comunicarte y tampoco lograste ubicar a nadie en el expediente o contacto de emergencia, ya cumpliste con todo lo que está al alcance de la escuela.\n\n` +
+            `Lo que te toca ahora es:\n` +
+            `• Deja constancia escrita en un **acta de orientación / constancia** con las fechas y horas de todos tus intentos de contacto.\n` +
+            `• Como la Defensoría Educativa orienta y promueve derechos pero **no** puede obligar por la fuerza a la familia ni sustituir al CPNNA, remite el caso mediante **remisión al CPNNA / CMDNNA** para que ellos ubiquen al representante y dicten medidas de protección que aseguren la asistencia del estudiante (Arts. 54 y 126 LOPNNA).\n\n` +
+            `¿Quieres que te ayude a armar el borrador de esa remisión al CPNNA?`,
+          articulos: ['Art. 54 LOPNNA', 'Art. 126 LOPNNA', 'Art. 160 LOPNNA'],
+          tipoActa: 'remision-cpnna',
+          sugerenciaActa: 'Remisión al CPNNA',
+          modo: 'offline',
+        };
+      }
+
+      // 3c. Sí se comunicó con el representante y explica lo que dijo o que no viene / se niega
+      if (/(representante|mam[aá]|pap[aá]|padre|madre).*(no va|no viene|no asiste|se niega|no quiere|no firm)|no vino el representante|no asisti[oó]/i.test(t)) {
         const esUrgente = ultimoEscenario === 'maltrato_adulto' || ultimoEscenario === 'abuso_sexual';
         return {
           escenario: ultimoEscenario,
           texto:
-            `Es muy común que pase, colega, y la LOPNNA ya prevé cómo respaldar tu actuación si el representante **no asiste o se niega a colaborar**:\n\n` +
-            `• **Deja constancia escrita de todo intento:** Registra en acta la fecha y hora de la citación entregada o llamada realizada, y anota *"No compareció pese a haber sido debidamente citado"*. Si asistió y se niega a firmar, deja constancia con dos testigos del plantel.\n` +
-            `• **Segunda citación con fecha límite:** Envía una segunda boleta de citación indicando claramente que el derecho a la educación y protección del NNA exige su corresponsabilidad (Art. 54 LOPNNA y Art. 17 LOE).\n` +
-            `• **Remisión al CPNNA por incumplimiento:** Si persiste la incomparecencia o negligencia (y de forma **inmediata** si hablamos de maltrato o peligro), remite el expediente al **CPNNA** para que dicte medida de protección y convoque obligatoriamente al representante (Arts. 126 y 160 LOPNNA).\n` +
-            (esUrgente ? `\n⚠️ **Recuerda:** En el caso que estamos tratando está **prohibido conciliar** y no debes esperar al representante agresor para denunciar ante CPNNA/Fiscalía (Art. 91 LOPNNA, aviso máx. 48 h).\n` : '') +
-            `\n¿Quieres que preparemos de una vez el acta de incomparecencia o la remisión al CPNNA?`,
-          articulos: ['Art. 54 LOPNNA', 'Art. 91 LOPNNA', 'Art. 126 LOPNNA', 'Art. 160 LOPNNA', 'Art. 17 LOE'],
+            `Pasa muchísimo, colega, y es clave que protejas tu trabajo dejando constancia. Si el representante no asistió o se niega a firmar, anota la fecha de la citación y escribe *"No compareció"* (o haz que dos testigos del plantel firmen si estuvo ahí y se negó).\n\n` +
+            `Envíale una segunda citación escrita recordando su deber de acompañar la educación de su representado (Art. 54 LOPNNA). Si sigue sin responder, remite el expediente mediante **remisión al CPNNA**, que es quien sí tiene autoridad para citarlo obligatoriamente (Arts. 126 y 160 LOPNNA); nosotros orientamos y acompañamos, pero no sancionamos ni sustituimos al CPNNA.\n` +
+            (esUrgente ? `\n⚠️ Como este caso es grave, no esperes al representante agresor para denunciar de inmediato ante el CPNNA y el Ministerio Público (Art. 91 LOPNNA).` : '') +
+            `\n\n¿Ya le enviaron una segunda citación o prefieres pasar directo a la remisión al CPNNA?`,
+          articulos: ['Art. 54 LOPNNA', 'Art. 91 LOPNNA', 'Art. 126 LOPNNA', 'Art. 160 LOPNNA'],
           tipoActa: 'remision-cpnna',
           sugerenciaActa: 'Remisión al CPNNA',
           urgente: esUrgente,
@@ -543,23 +536,54 @@ const Chatbot = (() => {
         };
       }
 
-      // 3c. Pregunta si se puede conciliar / llegar a un acuerdo de paz
+      // 3d. En maltrato_adulto, aclara si el adulto es del plantel o familiar
+      if (ultimoEscenario === 'maltrato_adulto' && /(docente|profesor|maestro|director|obrero|personal|trabajador|pap[aá]|mam[aá]|padre|madre|padrastro|madrastra|t[ií]o|abuel|familiar|en su casa|hogar)/i.test(t)) {
+        const esPlantel = /(docente|profesor|maestro|director|obrero|personal|trabajador)/i.test(t);
+        return {
+          escenario: ultimoEscenario,
+          texto: esPlantel
+            ? `Gracias por aclarármelo, colega. Al tratarse de alguien que trabaja en el plantel, además de resguardar al estudiante y denunciar ante el **CPNNA y el Ministerio Público** (Art. 91 LOPNNA), entrega un informe escrito hoy mismo a Dirección y Supervisión para que aparten a esa persona del contacto directo con el estudiante mientras las autoridades actúan (DT-1 Num. 5 LOE).\n\nRecuerda: nosotros documentamos lo observado y protegemos al estudiante, pero NO investigamos ni sancionamos laboral o penalmente. ¿Necesitas que te ayude a redactar la remisión urgente?`
+            : `Entendido, colega. Si el maltrato viene de su entorno familiar, por ningún motivo devuelvas al estudiante a una situación de peligro inmediato sin avisar primero al **CPNNA y al Ministerio Público** (Art. 91 LOPNNA). En estos casos está prohibido conciliar con el representante agresor (Arts. 308-317 LOPNNA).\n\nDocumenta solo lo que viste y lo que el estudiante te dijo espontáneamente (Art. 80 LOPNNA), y tramita la **remisión urgente al CPNNA**. ¿El estudiante está acompañado y seguro ahorita en el plantel?`,
+          articulos: esPlantel ? ['Art. 91 LOPNNA', 'DT-1 Num. 5 LOE'] : ['Art. 80 LOPNNA', 'Art. 91 LOPNNA', 'Art. 308-317 LOPNNA'],
+          tipoActa: 'remision-cpnna',
+          sugerenciaActa: 'Remisión Urgente al CPNNA',
+          urgente: true,
+          modo: 'offline',
+        };
+      }
+
+      // 3e. Responde que sí habló con el representante o explica el motivo (salud, pasaje, trabajo, compromiso)
+      if (/(habl[eé] con|me dijo|dice que|no tiene pasaje|econ[oó]mic|enferm|salud|trabaja|comprometi[oó]|s[ií],?\s*ya (habl|cit|escuch))/i.test(t)) {
+        const hayTrabajoInfantil = /trabaja/i.test(t) && (ultimaEdad === null || ultimaEdad < 14);
+        return {
+          escenario: ultimoEscenario,
+          texto: hayTrabajoInfantil
+            ? `¡Qué bueno que lograste conversar y saber el motivo! Si el estudiante tiene menos de 14 años y está trabajando en horario escolar, la ley prohíbe el trabajo infantil antes de los 14 años (Art. 96 LOPNNA). Orienta al representante con respeto sobre su derecho a estudiar (Art. 53 LOPNNA) y, si la situación continúa, haz una **remisión al CPNNA** para que apoyen a la familia con medidas de protección (Art. 126 LOPNNA).`
+            : `¡Excelente gestión, colega! Ya diste el paso más importante: escuchar qué está pasando realmente. Ahora deja ese acuerdo por escrito en un **acta de orientación** o **acuerdo conciliatorio** (con compromisos claros y fecha de revisión), recordando que el estudiante tiene derecho a estudiar y recibir apoyo razonable en sus evaluaciones (Art. 53 LOPNNA).\n\nSi quieres, te ayudo a redactar el borrador de esa acta para que quede lista.`,
+          articulos: hayTrabajoInfantil ? ['Art. 53 LOPNNA', 'Art. 96 LOPNNA', 'Art. 126 LOPNNA'] : ['Art. 53 LOPNNA', 'Art. 54 LOPNNA', 'Art. 201-204 LOPNNA'],
+          tipoActa: hayTrabajoInfantil ? 'remision-cpnna' : 'compromiso',
+          sugerenciaActa: hayTrabajoInfantil ? 'Remisión al CPNNA' : 'Acta de Orientación / Acuerdo',
+          modo: 'offline',
+        };
+      }
+
+      // 3f. Pregunta si se puede conciliar / llegar a un acuerdo de paz
       if (/concili|acuerdo de paz|mediar|perdonar|disculp/i.test(t)) {
         const prohibido = ultimoEscenario === 'maltrato_adulto' || ultimoEscenario === 'abuso_sexual';
         return {
           escenario: ultimoEscenario,
           texto: prohibido
-            ? `**No, en este caso está terminantemente PROHIBIDO conciliar.** Los Arts. 308–317 LOPNNA excluyen de la conciliación cualquier hecho de violencia, maltrato grave, trato cruel o abuso sexual.\n\nLo que corresponde legalmente es documentar de forma objetiva (incluyendo la escucha protegida del Art. 80) y remitir/denunciar de inmediato ante **CPNNA y Fiscalía** (Art. 91 LOPNNA).`
-            : `Sí se pueden aplicar **Medidas Alternas de Resolución de Conflictos (MARC)** y **conciliación educativa voluntaria** (Arts. 201–204 y 308–317 LOPNNA; DT-1 Num. 10 LOE), **siempre que no exista delito ni violencia grave**, el acuerdo sea voluntario y se escuche antes al estudiante (Art. 80 LOPNNA).`,
-          articulos: prohibido ? ['Art. 91 LOPNNA', 'Art. 308-317 LOPNNA'] : ['Art. 80 LOPNNA', 'Art. 201-204 LOPNNA', 'DT-1 Num. 10 LOE'],
+            ? `No, colega: en este caso está **terminantemente prohibido conciliar** o pedir disculpas. La ley excluye de cualquier acuerdo los hechos de violencia grave, maltrato de adultos o abuso sexual (Arts. 308-317 LOPNNA).\n\nAquí lo que corresponde es escuchar al estudiante sin presionarlo (Art. 80 LOPNNA), dejar constancia objetiva y enviar una **remisión urgente al CPNNA y al Ministerio Público** (Art. 91 LOPNNA).`
+            : `Sí, en este caso sí pueden dialogar y llegar a un **acuerdo conciliatorio** voluntario (Arts. 201-204 LOPNNA), siempre que no haya delito ni maltrato grave. Eso sí: escucha primero la versión del estudiante (Art. 80 LOPNNA) y deja los compromisos por escrito con una fecha para revisar si se cumplieron.`,
+          articulos: prohibido ? ['Art. 91 LOPNNA', 'Art. 308-317 LOPNNA'] : ['Art. 80 LOPNNA', 'Art. 201-204 LOPNNA'],
           tipoActa: prohibido ? 'remision-cpnna' : 'compromiso',
-          sugerenciaActa: prohibido ? 'Remisión al CPNNA' : 'Acta de Compromiso / MARC',
+          sugerenciaActa: prohibido ? 'Remisión al CPNNA' : 'Acuerdo Conciliatorio',
           urgente: prohibido,
           modo: 'offline',
         };
       }
 
-      // 3d. Aclara o cambia únicamente la edad ("tiene 15 años", "y si tiene 12?")
+      // 3g. Aclara o cambia únicamente la edad ("tiene 15 años", "y si tiene 12?")
       if (nuevaEdad !== null && t.split(/\s+/).length <= 12) {
         const respEdad = construirRespuestaEscenario(ultimoEscenario, nuevaEdad, t, true);
         if (respEdad) {
@@ -577,7 +601,15 @@ const Chatbot = (() => {
     const edadDetectada = detectarEdad(textoUsuario);
     const edadEfectiva = edadDetectada !== null ? edadDetectada : contexto.ultimaEdad;
 
-    // 1. Verificar escenario explícito en el mensaje actual
+    // 1. Si ya hay un caso activo, revisar primero si es un seguimiento conversacional natural
+    if (contexto.ultimoEscenario) {
+      const seguimientoActivo = responderSeguimientoConversacional(textoUsuario, contexto);
+      if (seguimientoActivo) {
+        return seguimientoActivo;
+      }
+    }
+
+    // 2. Verificar escenario explícito en el mensaje actual
     const escenarioActual = detectarEscenarioPrincipal(textoUsuario);
     if (escenarioActual) {
       const resp = construirRespuestaEscenario(escenarioActual, edadEfectiva, textoUsuario, false);
@@ -587,13 +619,13 @@ const Chatbot = (() => {
       }
     }
 
-    // 2. Verificar saludo, agradecimiento o seguimiento conversacional del hilo actual
+    // 3. Verificar saludo o agradecimiento cuando no hay caso activo
     const seguimiento = responderSeguimientoConversacional(textoUsuario, contexto);
     if (seguimiento) {
       return seguimiento;
     }
 
-    // 3. Búsqueda por artículo específico (LOPNNA / LOE / CRBV)
+    // 4. Búsqueda por artículo específico (LOPNNA / LOE / CRBV)
     const matchArt = textoUsuario.match(/art(?:[íi]culo|\.?)\s*(\d+(?:-[a-zA-Z])?)/i);
     if (matchArt) {
       const numArt = matchArt[1];
@@ -606,10 +638,9 @@ const Chatbot = (() => {
           return {
             escenario: contexto.ultimoEscenario || undefined,
             texto:
-              `Claro, aquí tienes el detalle del **${reg.id} (${reg.fuenteLabel}) — ${reg.titulo}**:\n\n` +
-              `"${reg.sintesis}"\n\n` +
-              `• **En la práctica escolar:** Recuerda siempre respaldar tus actuaciones garantizando el derecho del estudiante a ser oído (**Art. 80 LOPNNA**) y distinguiendo infracciones por edad (**<14 años solo CPNNA**; **>=14 años CPNNA + Sistema Penal Adolescente**).\n\n` +
-              `¿Quieres ver cómo aplicar este artículo en el caso concreto de tu plantel?`,
+              `¡Claro, colega! En palabras sencillas, lo que dice esa norma es esto: ${reg.sintesis} (${reg.id} ${reg.fuenteLabel}).\n\n` +
+              `En el día a día del plantel, recuerda aplicarla escuchando siempre al estudiante (Art. 80 LOPNNA) y teniendo presente que nosotros orientamos, mediamos y promovemos derechos, pero no sancionamos ni sustituimos al CPNNA o a un tribunal.\n\n` +
+              `¿Tienes algún caso concreto ahorita donde necesites aplicar este artículo? Cuéntamelo sin usar nombres reales ni cédulas.`,
             articulos: [`${reg.id} ${reg.fuenteLabel}`, 'Art. 80 LOPNNA'],
             tipoActa: null,
             modo: 'offline',
@@ -619,7 +650,9 @@ const Chatbot = (() => {
       const fallbackArt = BASE_LEGAL.find(b => b.art.toLowerCase().includes(numArt.toLowerCase()));
       if (fallbackArt) {
         return {
-          texto: `**${fallbackArt.art}:**\n\n"${fallbackArt.texto}"\n\n¿Deseas saber cómo aplicarlo en un acta o caso específico?`,
+          texto:
+            `En la práctica, esa norma significa lo siguiente: ${fallbackArt.texto} (${fallbackArt.art}).\n\n` +
+            `¿Quieres que veamos cómo aplicarla o documentarla en un caso concreto de tu escuela?`,
           articulos: [fallbackArt.art],
           tipoActa: null,
           modo: 'offline',
@@ -627,33 +660,31 @@ const Chatbot = (() => {
       }
     }
 
-    // 4. Búsqueda semántica en la Base Documental Comprimida (LOPNNA, LOE, Redacción)
+    // 5. Búsqueda semántica en la Base Documental Comprimida (LOPNNA, LOE, Redacción)
     const coincidencias = obtenerFragmentosDocumentales(textoUsuario, 3);
     if (coincidencias.length > 0) {
       const cuerpo = coincidencias
-        .map(c => `• **${c.id} (${c.fuenteLabel}) — ${c.titulo}:** ${c.sintesis}`)
-        .join('\n\n');
+        .map(c => `• ${c.sintesis} (${c.id} ${c.fuenteLabel}).`)
+        .join('\n');
       return {
         escenario: contexto.ultimoEscenario || undefined,
         texto:
-          `Con gusto reviso ese punto en nuestros documentos legales:\n\n${cuerpo}\n\n` +
-          `Recuerda garantizar siempre el derecho del estudiante a opinar y ser oído (**Art. 80 LOPNNA**) y aplicar en infracciones el criterio de edad (**<14 años solo CPNNA**, **>=14 años CPNNA + Sistema Penal Adolescente**).\n\n` +
-          `Si me cuentas un poco más del caso (qué ocurrió y qué edad tiene el estudiante), te doy el paso a paso completo.`,
+          `Revisando nuestros documentos de apoyo, esto es lo más útil para lo que preguntas:\n\n${cuerpo}\n\n` +
+          `Recuerda escuchar siempre al estudiante (Art. 80 LOPNNA) y que nuestra Defensoría orienta, media y deriva, sin sancionar ni sustituir al CPNNA o al Ministerio Público.\n\n` +
+          `Si quieres, cuéntame un poco más qué pasó en el plantel (sin nombres reales ni cédulas) y te digo exactamente qué hacer y qué acta usar.`,
         articulos: coincidencias.map(c => `${c.id} (${c.fuenteLabel})`),
         tipoActa: null,
         modo: 'offline',
       };
     }
 
-    // 5. Respuesta conversacional abierta cuando falta detalle del caso
+    // 6. Respuesta conversacional abierta cuando falta detalle del caso
     return {
       escenario: contexto.ultimoEscenario || undefined,
       texto:
-        `Te escucho, colega. Para orientarte exactamente como lo necesitas en este caso, cuéntame un par de detalles:\n\n` +
-        `• **¿Qué ocurrió exactamente?** (por ejemplo: acoso entre compañeros, inasistencias, falta de respeto al docente, maltrato de un adulto o una infracción).\n` +
-        `• **¿Qué edad tiene el estudiante?** (es clave para saber si se atiende solo ante el **CPNNA (<14 años)** o con el **Sistema Penal Adolescente (>=14 años)**).\n\n` +
-        `Con esa información te indico paso a paso qué hacer, qué evitar y qué artículos citar en el acta.`,
-      articulos: ['Art. 80 LOPNNA', 'Art. 91 LOPNNA', 'Art. 531-532 LOPNNA'],
+        `Te escucho, colega. Cuéntame con tus propias palabras qué pasó en el plantel (sin nombres reales ni cédulas): ¿fue una situación de acoso, inasistencias, conflicto con un docente o maltrato de un adulto?\n\n` +
+        `Apenas me des ese detalle vemos juntos qué te toca hacer paso a paso, qué no te corresponde y qué documento usar.`,
+      articulos: ['Art. 80 LOPNNA', 'Art. 91 LOPNNA', 'Art. 201-204 LOPNNA'],
       tipoActa: null,
       modo: 'offline',
     };
@@ -712,27 +743,29 @@ const Chatbot = (() => {
       throw new Error('NO_API_KEY');
     }
 
+    const textoSeguro = sanitizarDatosIdentificables(textoUsuario);
+
     // Enviar hasta los últimos 12 turnos para mantener una conversación realmente fluida
     const turnosRecientes = (historialChat || [])
       .slice(-12)
       .filter(m => m && m.respuesta && m.respuesta.texto)
       .map(m => ({
         role: m.origen === 'usuario' ? 'user' : 'model',
-        parts: [{ text: String(m.respuesta.texto).slice(0, 2000) }],
+        parts: [{ text: sanitizarDatosIdentificables(m.respuesta.texto).slice(0, 2000) }],
       }));
 
     if (
       turnosRecientes.length > 0 &&
       turnosRecientes[turnosRecientes.length - 1].role === 'user' &&
-      turnosRecientes[turnosRecientes.length - 1].parts[0].text.trim() === textoUsuario.trim()
+      turnosRecientes[turnosRecientes.length - 1].parts[0].text.trim() === textoSeguro.trim()
     ) {
       turnosRecientes.pop();
     }
 
-    const contextoDocs = construirContextoDocumentalParaGemini(textoUsuario);
+    const contextoDocs = construirContextoDocumentalParaGemini(textoSeguro);
     const promptConContexto = contextoDocs
-      ? `${contextoDocs}\n\n[MENSAJE ACTUAL DEL DOCENTE]\n${textoUsuario}`
-      : textoUsuario;
+      ? `${contextoDocs}\n\n[MENSAJE ACTUAL DEL DOCENTE]\n${textoSeguro}`
+      : textoSeguro;
 
     const payload = {
       systemInstruction: {
@@ -743,7 +776,7 @@ const Chatbot = (() => {
         { role: 'user', parts: [{ text: promptConContexto }] },
       ],
       generationConfig: {
-        temperature: 0.5,
+        temperature: 0.4,
         maxOutputTokens: 4096,
       },
     };
@@ -831,11 +864,10 @@ const Chatbot = (() => {
      ========================================================= */
   const MENSAJE_BIENVENIDA = {
     texto:
-      `¡Hola, colega! 👋 Soy tu **Abogado Escolar de confianza (Online + Offline)**.\n\n` +
-      `Puedes conversar conmigo con total naturalidad, contarme qué pasó en el plantel y hacerme todas las repreguntas que necesites. ` +
-      `Si tienes internet y tu clave de **Google AI Studio** configurada en **⚙️**, responderé conectado a **Gemini 2.5 Flash**; si estás sin señal, te sigo acompañando al instante con nuestra **Base Documental LOPNNA · LOE · Redacción**.\n\n` +
-      `¿Qué situación escolar tienes hoy sobre la mesa?`,
-    articulos: ['Art. 80 LOPNNA', 'Art. 91 LOPNNA', 'Art. 531-532 LOPNNA'],
+      `¡Hola, colega! 👋 Soy tu **Acompañante Práctico para Defensores Escolares**.\n\n` +
+      `Estoy aquí para explicarte con palabras sencillas qué te toca hacer en cada situación, qué **NO** te corresponde (cuidando los límites frente al CPNNA, Ministerio Público o tribunales) y qué documento o derivación usar.\n\n` +
+      `Cuéntame el caso **sin escribir nombres reales, cédulas ni datos identificables** de niños, niñas o adolescentes.`,
+    articulos: ['Art. 80 LOPNNA', 'Art. 91 LOPNNA', 'Art. 201-204 LOPNNA'],
     tipoActa: null,
     modo: 'offline',
   };
