@@ -1,0 +1,123 @@
+{
+  "metadatos": {
+    "archivo_origen": "MODELOS DE ACTA DE REMISION A SISTEMA PENITENCIARIO ADOLESCENTE.pdf",
+    "titulo": "Acta de Actuación Inicial y Remisión al Sistema Penal de Responsabilidad del Adolescente (SPRA)",
+    "pais": "República Bolivariana de Venezuela",
+    "ministerio": "Ministerio del Poder Popular para la Educación",
+    "total_paginas": 3,
+    "idioma": "es"
+  },
+  "estructura_documento": {
+    "encabezado_institucional": {
+      "logotipo": "",
+      "pais": "REPÚBLICA BOLIVARIANA DE VENEZUELA",
+      "ministerio": "MINISTERIO DEL PODER POPULAR PARA LA EDUCACIÓN",
+      "institucion": "",
+      "estado_municipio": "",
+      "codigo_dea": "",
+      "rif": "",
+      "direccion_plantel": ""
+    },
+    "identificacion_acta": {
+      "numero_acta": "",
+      "anio": "",
+      "ciudad": "",
+      "dia": "",
+      "mes": "",
+      "anio_redaccion": "",
+      "hora": "",
+      "periodo_horario": "a.m./p.m.",
+      "sede_institucional": "",
+      "ubicacion": ""
+    },
+    "secciones": {
+      "I_DATOS_AUTORIDAD_INSTITUCIONAL": {
+        "director_autoridad": {
+          "nombre": "",
+          "ci": ""
+        },
+        "coordinador_convivencia": {
+          "nombre": "",
+          "ci": ""
+        }
+      },
+      "II_IDENTIFICACION_ADOLESCENTE_INVOLUCRADO": {
+        "nombres_apellidos_completos": "",
+        "cedula_identidad": "",
+        "edad_anios": "",
+        "nota_edad": "Verificación de rango comprendido entre 14 y 17 años",
+        "fecha_nacimiento": "",
+        "grado_anio_seccion": "",
+        "representante_legal_acompaniante": {
+          "nombre": "",
+          "ci": "",
+          "telefono": ""
+        }
+      },
+      "III_DESCRIPCION_FACTUAL_Y_OBJETIVA_HECHOS": {
+        "nota_orientadora": "Registro objetivo del evento acontecido en el plantel, con precisión matemática de hora, lugar y elementos observados",
+        "descripcion_hechos": ""
+      },
+      "IV_GARANTIA_CONSTITUCIONAL_DEBIDO_PROCESO_Y_DERECHO_SER_OIDO": {
+        "base_legal": [
+          "Art. 49 CRBV (Debido proceso)",
+          "Art. 80 LOPNNA (Derecho a ser oído)"
+        ],
+        "exposicion_adolescente": ""
+      },
+      "V_ACTUACIONES_INSTITUCIONALES_PREVENTIVAS_Y_PROTOCOLO_REMISION": {
+        "marco_legal": "LOPNNA - Sección de Responsabilidad Penal del Adolescente",
+        "actuaciones": [
+          "1. Se procedió a la notificación inmediata del representante legal.",
+          "2. Se realiza la llamada institucional y notificación a la Fiscalía de Protección / Fiscalía con Competencia en Sistema Penal de Responsabilidad del Adolescente del Ministerio Público del Estado / Organismo Policial Competente.",
+          "3. Se acuerda la remisión inmediata del informe técnico y copia del acta institucional a la autoridad fiscal / judicial competente."
+        ],
+        "estado_notificacion_fiscalia": ""
+      },
+      "VI_CIERRE_FORMAL_ACTO": {
+        "texto_cierre": "Es todo, se leyó a los presentes, se terminó la sesión de actuación y conformes firman a las (hora) horas del día de su emisión.",
+        "hora_cierre": ""
+      }
+    },
+    "firmas_participantes": [
+      {
+        "rol": "DIRECCIÓN DEL PLANTEL",
+        "nombre": "",
+        "ci": "",
+        "firma_y_sello": ""
+      },
+      {
+        "rol": "COORDINADOR DE CONVIVENCIA",
+        "nombre": "",
+        "ci": "",
+        "firma": ""
+      },
+      {
+        "rol": "REPRESENTANTE LEGAL",
+        "nombre": "",
+        "ci": "",
+        "firma": ""
+      },
+      {
+        "rol": "ADOLESCENTE (De ser procedente)",
+        "nombre": "",
+        "ci": "",
+        "firma": ""
+      }
+    ]
+  },
+  "contenido_por_pagina": [
+    {
+      "pagina": 1,
+      "texto_extraido": "REPÚBLICA BOLIVARIANA DE VENEZUELA \nMINISTERIO DEL PODER POPULAR PARA LA EDUCACIÓN \n*INSTITUCIÓN* \n*ESTADO- MUNICIPIO* \nCÓDIGO DEA: (                               )RIF: (                                              ) \nDIRECCIÓN DEL PLANTEL: (                                                            )            \n \nLogotipo  \nACTA DE ACTUACIÓN INICIAL Y REMISIÓN AL SISTEMA PENAL DE RESPONSABILIDAD DEL \nADOLESCENTE (SPRA) \nACTA N° ____ / [AÑO] \n \nEn la ciudad de ____________________, a los _____ días del mes de __________________ del año \n________, siendo las ______:______ (a.m./p.m.), reunidos en la sede institucional de \n_______________________________________________________, ubicada en \n______________________________________________________________________, ante el equipo \ndirectivo y docente que suscribe. \n \nI. DATOS DE LA AUTORIDAD INSTITUCIONAL QUE LEVANTA EL ACTA: \n- Director(a) / Autoridad: ______________________________________________________, C.I. N°: \n_______________. \n- Coordinador(a) de Convivencia: ________________________________________________, C.I. N°: \n_______________. \n \nII. IDENTIFICACIÓN DEL ADOLESCENTE INVOLUCRADO: \n- Nombres y Apellidos Completos: ________________________________________________ \n- Cédula de Identidad N°: ________________________ Fecha de Nacimiento: ___/___/______ \n- Edad: ____ años (Verificación de rango comprendido entre 14 y 17 años). \n- Grado / Año y Sección: ________________________ \n- Representante Legal / Acompañante: ____________________________________________ \n- C.I. del Representante: ________________________ Teléfono: _____________________ \n \nIII. DESCRIPCIÓN FACTUAL Y OBJETIVA DE LOS HECHOS: \n(Registro objetivo del evento acontecido en el plantel, con precisión matemática de hora, lugar y \nelementos observados): \n________________________________________________________________________________ \n________________________________________________________________________________"
+    },
+    {
+      "pagina": 2,
+      "texto_extraido": "REPÚBLICA BOLIVARIANA DE VENEZUELA \nMINISTERIO DEL PODER POPULAR PARA LA EDUCACIÓN \n*INSTITUCIÓN* \n*ESTADO- MUNICIPIO* \nCÓDIGO DEA: (                               )RIF: (                                              ) \nDIRECCIÓN DEL PLANTEL: (                                                            )            \n \nLogotipo  \n________________________________________________________________________________ \n \nIV. GARANTÍA CONSTITUCIONAL DEL DEBIDO PROCESO Y DERECHO A SER OÍDO (ART. 49 \nCRBV Y ART. 80 LOPNNA): \nEstando presente el estudiante, acompañado de su representante legal y/o profesional institucional, se \nle informa sobre las garantías del debido proceso. El adolescente expone libremente lo siguiente: \n\"_______________________________________________________________________________ \n________________________________________________________________________________ \n_______________________________________________________________________________\" \n \nV. ACTUACIONES INSTITUCIONALES PREVENTIVAS Y PROTOCOLO DE REMISIÓN: \nEn resguardo de la integridad física de todos los integrantes de la comunidad educativa y en estricto \ncumplimiento del marco legal vigente (LOPNNA - Sección de Responsabilidad Penal del Adolescente): \n \n1. Se procedió a la notificación inmediata del representante legal. \n2. Se realiza la llamada institucional y notificación a la Fiscalía de Protección / Fiscalía con \nCompetencia en Sistema Penal de Responsabilidad del Adolescente del Ministerio Público del Estado \n__________________________ / Organismo Policial Competente. \n3. Se acuerda la remisión inmediata del informe técnico y copia del acta institucional a la autoridad \nfiscal / judicial competente. \n \nVI. CIERRE FORMAL DEL ACTO: \nEs todo, se leyó a los presentes, se terminó la sesión de actuación y conformes firman a las \n______:______ horas del día de su emisión. \n \n___________________________________           ___________________________________ \nFIRMA Y C.I. DIRECCIÓN DEL PLANTEL             FIRMA Y C.I. COORDINADOR DE CONVIVENCIA \nNombre: ___________________________           Nombre: ___________________________ \nC.I.: _____________________________           C.I.: _____________________________"
+    },
+    {
+      "pagina": 3,
+      "texto_extraido": "REPÚBLICA BOLIVARIANA DE VENEZUELA \nMINISTERIO DEL PODER POPULAR PARA LA EDUCACIÓN \n*INSTITUCIÓN* \n*ESTADO- MUNICIPIO* \nCÓDIGO DEA: (                               )RIF: (                                              ) \nDIRECCIÓN DEL PLANTEL: (                                                            )            \n \nLogotipo  \n \n___________________________________           ___________________________________ \nFIRMA DEL REPRESENTANTE LEGAL                  FIRMA DEL ADOLESCENTE (De ser procedente) \nNombre: ___________________________           Nombre: ___________________________ \nC.I.: _____________________________           C.I.: __________________________"
+    }
+  ]
+}

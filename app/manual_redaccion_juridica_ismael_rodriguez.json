@@ -1,0 +1,774 @@
+{
+  "metadatos": {
+    "archivo_origen": "REDACCIÓN JURIDICA_compressed_compressed.pdf",
+    "titulo": "Manual de Redacción Jurídica",
+    "autor": "Ismael Rodríguez Campos",
+    "editorial": "Editorial Trillas, S. A. de C. V.",
+    "edicion": "2a ed., junio 2018",
+    "lugar_publicacion": "México, Ciudad de México",
+    "isbn": "978-607-17-3435-8",
+    "total_paginas_pdf": 152,
+    "idioma": "es"
+  },
+  "indice_contenido": [
+    {
+      "seccion": "Presentación",
+      "pagina_libro": 5
+    },
+    {
+      "capitulo": 1,
+      "titulo": "Conceptos generales",
+      "pagina_libro": 9,
+      "subtemas": [
+        "Ambiente y equipo",
+        "Partes de una oración (artículo, sustantivo, verbo, adjetivo, adverbio, preposición, conjunción, pronombre, participio, interjección)"
+      ]
+    },
+    {
+      "capitulo": 2,
+      "titulo": "La redacción y la redacción jurídica",
+      "pagina_libro": 15,
+      "subtemas": [
+        "Concepto de redacción",
+        "Concepto de jurídico",
+        "Concepto de redacción jurídica",
+        "¿Por qué redacción jurídica?",
+        "La redacción entre los juristas",
+        "Redacción y gramática",
+        "Recomendaciones para redactar bien",
+        "Factores internos del redactor",
+        "Eficacia en la redacción"
+      ]
+    },
+    {
+      "capitulo": 3,
+      "titulo": "La buena redacción jurídica",
+      "pagina_libro": 23,
+      "subtemas": [
+        "Cualidades de la buena redacción (exactitud, originalidad, concisión, claridad, corrección, variedad, sencillez, elegancia, respeto a la autoridad, fundamentación y motivación)",
+        "Estructura de un escrito jurídico (interna y externa)",
+        "Crítica a las denominadas estructuras interna y externa",
+        "Construcción activa y pasiva. Atenuación de términos"
+      ]
+    },
+    {
+      "capitulo": 4,
+      "titulo": "El estilo en la escritura",
+      "pagina_libro": 35,
+      "subtemas": [
+        "Concepto de estilo",
+        "La adquisición del estilo",
+        "Características del buen estilo (claridad, concisión, sencillez, naturalidad)",
+        "Tipos de estilos",
+        "Los distintos estilos y el jurídico",
+        "El perfeccionamiento del estilo"
+      ]
+    },
+    {
+      "capitulo": 5,
+      "titulo": "Lenguaje jurídico",
+      "pagina_libro": 45,
+      "subtemas": [
+        "Conceptos diversos (lenguaje, lengua, idioma, dialecto, vocabulario, jerga, argot)",
+        "Funciones del lenguaje jurídico (legislación, ciencia, judicatura, abogacía)",
+        "Clasificación del lenguaje jurídico",
+        "Lenguaje formal, formalizado, coloquial y vulgar",
+        "Lenguajes especializados"
+      ]
+    },
+    {
+      "capitulo": 6,
+      "titulo": "Errores y vicios del lenguaje",
+      "pagina_libro": 53,
+      "subtemas": [
+        "Anfibología",
+        "Anglicismo",
+        "Arcaísmo",
+        "Barbarismo",
+        "Blablismo",
+        "Cacofonía",
+        "Cosismo",
+        "Gerundismo",
+        "Hiato",
+        "Ignorantismo",
+        "Impropiedad",
+        "Muletillas",
+        "Neologismo",
+        "Pleonasmo",
+        "Queísmo",
+        "Solecismo",
+        "Tautología",
+        "Telecismos",
+        "Ultracorrección",
+        "Vulgarismo"
+      ]
+    },
+    {
+      "capitulo": 7,
+      "titulo": "La corrección del razonamiento",
+      "pagina_libro": 59,
+      "subtemas": [
+        "Concepto de interpretación",
+        "Concepto de argumentación",
+        "Estrategias para mejorar la argumentación",
+        "Algunas consideraciones sobre el párrafo",
+        "Tipos de párrafos",
+        "Los conectores lógicos del lenguaje",
+        "Los vicios importantes de la argumentación",
+        "Falacias y sofismas"
+      ]
+    },
+    {
+      "capitulo": 8,
+      "titulo": "Los escritos jurídicos",
+      "pagina_libro": 71,
+      "subtemas": [
+        "Los sujetos del juicio",
+        "Las demandas y promociones de las partes",
+        "Elementos de las promociones",
+        "Las resoluciones y sentencias definitivas"
+      ]
+    },
+    {
+      "capitulo": 9,
+      "titulo": "Ortografía básica",
+      "pagina_libro": 83,
+      "subtemas": [
+        "Introducción y concepto de ortografía",
+        "Acentuación (reglas, palabras sin acento, acento diacrítico, ambivalentes)",
+        "Signos de puntuación",
+        "Uso de algunas letras (b, v, c, s, r)"
+      ]
+    },
+    {
+      "capitulo": 10,
+      "titulo": "Algunos formatos jurídicos",
+      "pagina_libro": 107,
+      "subtemas": [
+        "Contrato de arrendamiento",
+        "Contrato privado de promesa de compraventa",
+        "Carta poder",
+        "Contrato de comisión mercantil",
+        "Contrato de prestación de servicios profesionales"
+      ]
+    },
+    {
+      "seccion": "Glosario",
+      "pagina_libro": 119
+    },
+    {
+      "seccion": "Bibliografía",
+      "pagina_libro": 149
+    }
+  ],
+  "contenido_por_pagina": [
+    {
+      "pagina_pdf": 1,
+      "texto_extraido": ""
+    },
+    {
+      "pagina_pdf": 2,
+      "texto_extraido": ""
+    },
+    {
+      "pagina_pdf": 3,
+      "texto_extraido": ""
+    },
+    {
+      "pagina_pdf": 4,
+      "texto_extraido": ""
+    },
+    {
+      "pagina_pdf": 5,
+      "texto_extraido": ""
+    },
+    {
+      "pagina_pdf": 6,
+      "texto_extraido": ""
+    },
+    {
+      "pagina_pdf": 7,
+      "texto_extraido": ""
+    },
+    {
+      "pagina_pdf": 8,
+      "texto_extraido": ""
+    },
+    {
+      "pagina_pdf": 9,
+      "texto_extraido": ""
+    },
+    {
+      "pagina_pdf": 10,
+      "texto_extraido": ""
+    },
+    {
+      "pagina_pdf": 11,
+      "texto_extraido": ""
+    },
+    {
+      "pagina_pdf": 12,
+      "texto_extraido": ""
+    },
+    {
+      "pagina_pdf": 13,
+      "texto_extraido": ""
+    },
+    {
+      "pagina_pdf": 14,
+      "texto_extraido": ""
+    },
+    {
+      "pagina_pdf": 15,
+      "texto_extraido": ""
+    },
+    {
+      "pagina_pdf": 16,
+      "texto_extraido": ""
+    },
+    {
+      "pagina_pdf": 17,
+      "texto_extraido": ""
+    },
+    {
+      "pagina_pdf": 18,
+      "texto_extraido": ""
+    },
+    {
+      "pagina_pdf": 19,
+      "texto_extraido": ""
+    },
+    {
+      "pagina_pdf": 20,
+      "texto_extraido": ""
+    },
+    {
+      "pagina_pdf": 21,
+      "texto_extraido": ""
+    },
+    {
+      "pagina_pdf": 22,
+      "texto_extraido": ""
+    },
+    {
+      "pagina_pdf": 23,
+      "texto_extraido": ""
+    },
+    {
+      "pagina_pdf": 24,
+      "texto_extraido": ""
+    },
+    {
+      "pagina_pdf": 25,
+      "texto_extraido": ""
+    },
+    {
+      "pagina_pdf": 26,
+      "texto_extraido": ""
+    },
+    {
+      "pagina_pdf": 27,
+      "texto_extraido": ""
+    },
+    {
+      "pagina_pdf": 28,
+      "texto_extraido": ""
+    },
+    {
+      "pagina_pdf": 29,
+      "texto_extraido": ""
+    },
+    {
+      "pagina_pdf": 30,
+      "texto_extraido": ""
+    },
+    {
+      "pagina_pdf": 31,
+      "texto_extraido": ""
+    },
+    {
+      "pagina_pdf": 32,
+      "texto_extraido": ""
+    },
+    {
+      "pagina_pdf": 33,
+      "texto_extraido": ""
+    },
+    {
+      "pagina_pdf": 34,
+      "texto_extraido": ""
+    },
+    {
+      "pagina_pdf": 35,
+      "texto_extraido": ""
+    },
+    {
+      "pagina_pdf": 36,
+      "texto_extraido": ""
+    },
+    {
+      "pagina_pdf": 37,
+      "texto_extraido": ""
+    },
+    {
+      "pagina_pdf": 38,
+      "texto_extraido": ""
+    },
+    {
+      "pagina_pdf": 39,
+      "texto_extraido": ""
+    },
+    {
+      "pagina_pdf": 40,
+      "texto_extraido": ""
+    },
+    {
+      "pagina_pdf": 41,
+      "texto_extraido": ""
+    },
+    {
+      "pagina_pdf": 42,
+      "texto_extraido": ""
+    },
+    {
+      "pagina_pdf": 43,
+      "texto_extraido": ""
+    },
+    {
+      "pagina_pdf": 44,
+      "texto_extraido": ""
+    },
+    {
+      "pagina_pdf": 45,
+      "texto_extraido": ""
+    },
+    {
+      "pagina_pdf": 46,
+      "texto_extraido": ""
+    },
+    {
+      "pagina_pdf": 47,
+      "texto_extraido": ""
+    },
+    {
+      "pagina_pdf": 48,
+      "texto_extraido": ""
+    },
+    {
+      "pagina_pdf": 49,
+      "texto_extraido": ""
+    },
+    {
+      "pagina_pdf": 50,
+      "texto_extraido": ""
+    },
+    {
+      "pagina_pdf": 51,
+      "texto_extraido": ""
+    },
+    {
+      "pagina_pdf": 52,
+      "texto_extraido": ""
+    },
+    {
+      "pagina_pdf": 53,
+      "texto_extraido": ""
+    },
+    {
+      "pagina_pdf": 54,
+      "texto_extraido": ""
+    },
+    {
+      "pagina_pdf": 55,
+      "texto_extraido": ""
+    },
+    {
+      "pagina_pdf": 56,
+      "texto_extraido": ""
+    },
+    {
+      "pagina_pdf": 57,
+      "texto_extraido": ""
+    },
+    {
+      "pagina_pdf": 58,
+      "texto_extraido": ""
+    },
+    {
+      "pagina_pdf": 59,
+      "texto_extraido": ""
+    },
+    {
+      "pagina_pdf": 60,
+      "texto_extraido": ""
+    },
+    {
+      "pagina_pdf": 61,
+      "texto_extraido": ""
+    },
+    {
+      "pagina_pdf": 62,
+      "texto_extraido": ""
+    },
+    {
+      "pagina_pdf": 63,
+      "texto_extraido": ""
+    },
+    {
+      "pagina_pdf": 64,
+      "texto_extraido": ""
+    },
+    {
+      "pagina_pdf": 65,
+      "texto_extraido": ""
+    },
+    {
+      "pagina_pdf": 66,
+      "texto_extraido": ""
+    },
+    {
+      "pagina_pdf": 67,
+      "texto_extraido": ""
+    },
+    {
+      "pagina_pdf": 68,
+      "texto_extraido": ""
+    },
+    {
+      "pagina_pdf": 69,
+      "texto_extraido": ""
+    },
+    {
+      "pagina_pdf": 70,
+      "texto_extraido": ""
+    },
+    {
+      "pagina_pdf": 71,
+      "texto_extraido": ""
+    },
+    {
+      "pagina_pdf": 72,
+      "texto_extraido": ""
+    },
+    {
+      "pagina_pdf": 73,
+      "texto_extraido": ""
+    },
+    {
+      "pagina_pdf": 74,
+      "texto_extraido": ""
+    },
+    {
+      "pagina_pdf": 75,
+      "texto_extraido": ""
+    },
+    {
+      "pagina_pdf": 76,
+      "texto_extraido": ""
+    },
+    {
+      "pagina_pdf": 77,
+      "texto_extraido": ""
+    },
+    {
+      "pagina_pdf": 78,
+      "texto_extraido": ""
+    },
+    {
+      "pagina_pdf": 79,
+      "texto_extraido": ""
+    },
+    {
+      "pagina_pdf": 80,
+      "texto_extraido": ""
+    },
+    {
+      "pagina_pdf": 81,
+      "texto_extraido": ""
+    },
+    {
+      "pagina_pdf": 82,
+      "texto_extraido": ""
+    },
+    {
+      "pagina_pdf": 83,
+      "texto_extraido": ""
+    },
+    {
+      "pagina_pdf": 84,
+      "texto_extraido": ""
+    },
+    {
+      "pagina_pdf": 85,
+      "texto_extraido": ""
+    },
+    {
+      "pagina_pdf": 86,
+      "texto_extraido": ""
+    },
+    {
+      "pagina_pdf": 87,
+      "texto_extraido": ""
+    },
+    {
+      "pagina_pdf": 88,
+      "texto_extraido": ""
+    },
+    {
+      "pagina_pdf": 89,
+      "texto_extraido": ""
+    },
+    {
+      "pagina_pdf": 90,
+      "texto_extraido": ""
+    },
+    {
+      "pagina_pdf": 91,
+      "texto_extraido": ""
+    },
+    {
+      "pagina_pdf": 92,
+      "texto_extraido": ""
+    },
+    {
+      "pagina_pdf": 93,
+      "texto_extraido": ""
+    },
+    {
+      "pagina_pdf": 94,
+      "texto_extraido": ""
+    },
+    {
+      "pagina_pdf": 95,
+      "texto_extraido": ""
+    },
+    {
+      "pagina_pdf": 96,
+      "texto_extraido": ""
+    },
+    {
+      "pagina_pdf": 97,
+      "texto_extraido": ""
+    },
+    {
+      "pagina_pdf": 98,
+      "texto_extraido": ""
+    },
+    {
+      "pagina_pdf": 99,
+      "texto_extraido": ""
+    },
+    {
+      "pagina_pdf": 100,
+      "texto_extraido": ""
+    },
+    {
+      "pagina_pdf": 101,
+      "texto_extraido": ""
+    },
+    {
+      "pagina_pdf": 102,
+      "texto_extraido": ""
+    },
+    {
+      "pagina_pdf": 103,
+      "texto_extraido": ""
+    },
+    {
+      "pagina_pdf": 104,
+      "texto_extraido": ""
+    },
+    {
+      "pagina_pdf": 105,
+      "texto_extraido": ""
+    },
+    {
+      "pagina_pdf": 106,
+      "texto_extraido": ""
+    },
+    {
+      "pagina_pdf": 107,
+      "texto_extraido": ""
+    },
+    {
+      "pagina_pdf": 108,
+      "texto_extraido": ""
+    },
+    {
+      "pagina_pdf": 109,
+      "texto_extraido": ""
+    },
+    {
+      "pagina_pdf": 110,
+      "texto_extraido": ""
+    },
+    {
+      "pagina_pdf": 111,
+      "texto_extraido": ""
+    },
+    {
+      "pagina_pdf": 112,
+      "texto_extraido": ""
+    },
+    {
+      "pagina_pdf": 113,
+      "texto_extraido": ""
+    },
+    {
+      "pagina_pdf": 114,
+      "texto_extraido": ""
+    },
+    {
+      "pagina_pdf": 115,
+      "texto_extraido": ""
+    },
+    {
+      "pagina_pdf": 116,
+      "texto_extraido": ""
+    },
+    {
+      "pagina_pdf": 117,
+      "texto_extraido": ""
+    },
+    {
+      "pagina_pdf": 118,
+      "texto_extraido": ""
+    },
+    {
+      "pagina_pdf": 119,
+      "texto_extraido": ""
+    },
+    {
+      "pagina_pdf": 120,
+      "texto_extraido": ""
+    },
+    {
+      "pagina_pdf": 121,
+      "texto_extraido": ""
+    },
+    {
+      "pagina_pdf": 122,
+      "texto_extraido": ""
+    },
+    {
+      "pagina_pdf": 123,
+      "texto_extraido": ""
+    },
+    {
+      "pagina_pdf": 124,
+      "texto_extraido": ""
+    },
+    {
+      "pagina_pdf": 125,
+      "texto_extraido": ""
+    },
+    {
+      "pagina_pdf": 126,
+      "texto_extraido": ""
+    },
+    {
+      "pagina_pdf": 127,
+      "texto_extraido": ""
+    },
+    {
+      "pagina_pdf": 128,
+      "texto_extraido": ""
+    },
+    {
+      "pagina_pdf": 129,
+      "texto_extraido": ""
+    },
+    {
+      "pagina_pdf": 130,
+      "texto_extraido": ""
+    },
+    {
+      "pagina_pdf": 131,
+      "texto_extraido": ""
+    },
+    {
+      "pagina_pdf": 132,
+      "texto_extraido": ""
+    },
+    {
+      "pagina_pdf": 133,
+      "texto_extraido": ""
+    },
+    {
+      "pagina_pdf": 134,
+      "texto_extraido": ""
+    },
+    {
+      "pagina_pdf": 135,
+      "texto_extraido": ""
+    },
+    {
+      "pagina_pdf": 136,
+      "texto_extraido": ""
+    },
+    {
+      "pagina_pdf": 137,
+      "texto_extraido": ""
+    },
+    {
+      "pagina_pdf": 138,
+      "texto_extraido": ""
+    },
+    {
+      "pagina_pdf": 139,
+      "texto_extraido": ""
+    },
+    {
+      "pagina_pdf": 140,
+      "texto_extraido": ""
+    },
+    {
+      "pagina_pdf": 141,
+      "texto_extraido": ""
+    },
+    {
+      "pagina_pdf": 142,
+      "texto_extraido": ""
+    },
+    {
+      "pagina_pdf": 143,
+      "texto_extraido": ""
+    },
+    {
+      "pagina_pdf": 144,
+      "texto_extraido": ""
+    },
+    {
+      "pagina_pdf": 145,
+      "texto_extraido": ""
+    },
+    {
+      "pagina_pdf": 146,
+      "texto_extraido": ""
+    },
+    {
+      "pagina_pdf": 147,
+      "texto_extraido": ""
+    },
+    {
+      "pagina_pdf": 148,
+      "texto_extraido": ""
+    },
+    {
+      "pagina_pdf": 149,
+      "texto_extraido": ""
+    },
+    {
+      "pagina_pdf": 150,
+      "texto_extraido": ""
+    },
+    {
+      "pagina_pdf": 151,
+      "texto_extraido": ""
+    },
+    {
+      "pagina_pdf": 152,
+      "texto_extraido": ""
+    }
+  ]
+}

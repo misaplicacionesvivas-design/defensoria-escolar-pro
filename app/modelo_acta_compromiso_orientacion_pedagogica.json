@@ -1,0 +1,130 @@
+{
+  "metadatos": {
+    "archivo_origen": "MODELO ACTA DE COMPROMISO Y ORIENTACION PEDAGOGICA.pdf",
+    "titulo": "Acta de Compromiso y Orientación Pedagógica",
+    "pais": "República Bolivariana de Venezuela",
+    "ministerio": "Ministerio del Poder Popular para la Educación",
+    "total_paginas": 3,
+    "idioma": "es"
+  },
+  "estructura_documento": {
+    "encabezado_institucional": {
+      "logotipo": "",
+      "pais": "REPÚBLICA BOLIVARIANA DE VENEZUELA",
+      "ministerio": "MINISTERIO DEL PODER POPULAR PARA LA EDUCACIÓN",
+      "institucion": "",
+      "estado_municipio": "",
+      "codigo_dea": "",
+      "rif": "",
+      "direccion_plantel": ""
+    },
+    "identificacion_acta": {
+      "numero_acta": "",
+      "fecha_en_letras": "",
+      "hora_en_letras": "",
+      "institucion_educativa": "",
+      "ubicacion": ""
+    },
+    "presentes": [
+      {
+        "numero": 1,
+        "nombre": "",
+        "ci": "",
+        "condicion_rol": ""
+      },
+      {
+        "numero": 2,
+        "nombre": "",
+        "ci": "",
+        "condicion_rol": ""
+      },
+      {
+        "numero": 3,
+        "nombre": "",
+        "ci": "",
+        "condicion_rol": "Representante Legal / Responsable del estudiante"
+      },
+      {
+        "numero": 4,
+        "tipo": "Estudiante",
+        "nombre": "",
+        "ci_ce": "",
+        "edad": "",
+        "anio_grado": "",
+        "seccion": ""
+      }
+    ],
+    "clausulas": {
+      "PRIMERO": {
+        "titulo": "DESCRIPCIÓN OBJETIVA DE LOS HECHOS",
+        "fecha_situacion": "",
+        "hora_situacion": "",
+        "descripcion_hechos": "",
+        "nota_orientadora": "Describir exclusivamente hechos comprobables, evitando adjetivos calificativos o juicios de valor subjetivos."
+      },
+      "SEGUNDO": {
+        "titulo": "GARANTÍA DEL DERECHO A SER OÍDO - ART. 80 LOPNNA Y ART. 49 CRBV",
+        "base_legal": [
+          "Art. 49 CRBV (Debido proceso)",
+          "Art. 80 LOPNNA (Derecho a ser oído y opinar)"
+        ],
+        "declaracion_estudiante": "",
+        "exposicion_representante_legal": ""
+      },
+      "TERCERO": {
+        "titulo": "ORIENTACIÓN PEDAGÓGICA Y MEDIOS ALTERNOS DE RESOLUCIÓN DE CONFLICTOS",
+        "descripcion": "La institución educativa brinda la orientación formativa correspondiente, promoviendo la autorregulación, la empatía y la resolución pacífica de desacuerdos.",
+        "acuerdos": {
+          "1_compromiso_estudiante": "",
+          "2_compromiso_representante_legal": "",
+          "3_plan_seguimiento_institucional": ""
+        }
+      },
+      "CUARTO": {
+        "titulo": "CIERRE FORMAL Y LECTURA",
+        "texto_cierre": "Es todo, se leyó la presente acta en voz alta ante los asistentes, se terminó y conformes firman siendo las (hora de cierre) del mismo día de su apertura.",
+        "hora_cierre": ""
+      }
+    },
+    "firmas_participantes": [
+      {
+        "rol": "DOCENTE / ORIENTADOR",
+        "nombre": "",
+        "ci": "",
+        "firma": ""
+      },
+      {
+        "rol": "REPRESENTANTE LEGAL",
+        "nombre": "",
+        "ci": "",
+        "firma": ""
+      },
+      {
+        "rol": "ESTUDIANTE (Si aplica por edad)",
+        "nombre": "",
+        "ci": "",
+        "firma": ""
+      },
+      {
+        "rol": "DIRECTIVO / COORDINACIÓN",
+        "nombre": "",
+        "ci": "",
+        "firma_y_sello": ""
+      }
+    ]
+  },
+  "contenido_por_pagina": [
+    {
+      "pagina": 1,
+      "texto_extraido": "REPÚBLICA BOLIVARIANA DE VENEZUELA \nMINISTERIO DEL PODER POPULAR PARA LA EDUCACIÓN \n*INSTITUCIÓN* \n*ESTADO- MUNICIPIO* \nCÓDIGO DEA: (                               )RIF: (                                              ) \nDIRECCIÓN DEL PLANTEL: (                                                            )            \n \nLogotipo  \n \nACTA DE COMPROMISO Y ORIENTACIÓN PEDAGÓGICA N° ____ \n \nEn el día de hoy, ____________ (fecha en letras), siendo las ______:______ (hora en letras), reunidos \nen las instalaciones de la institución educativa \n_______________________________________________________, ubicada en \n______________________________________________________________________, se encuentran \npresentes los siguientes ciudadanos: \n \n1. _________________________________________, C.I. N°: _______________, en su condición de \n_________________________________________ (Cargo / Rol Institucional). \n2. _________________________________________, C.I. N°: _______________, en su condición de \n_________________________________________ (Cargo / Rol Institucional). \n3. _________________________________________, C.I. N°: _______________, en su condición de \nRepresentante Legal / Responsable del estudiante. \n4. El/La estudiante _________________________________________, titular de la C.I. / C.E. N°: \n_______________, de ____ años de edad, estudiante de ____ Año / Grado, Sección: ____. \n \nPRIMERO (DESCRIPCIÓN OBJETIVA DE LOS HECHOS): \nSe deja constancia de la situación ocurrida el día ___/___/_______ a las ___:___ horas, caracterizada \nobjetivamente de la siguiente manera: \n________________________________________________________________________________ \n________________________________________________________________________________ \n________________________________________________________________________________ \n(Describir exclusivamente hechos comprobables, evitando adjetivos calificativos o juicios de valor \nsubjetivos). \n \nSEGUNDO (GARANTÍA DEL DERECHO A SER OÍDO - ART. 80 LOPNNA Y ART. 49 CRBV): \nEn cumplimiento de la garantía constitucional del debido proceso (Art. 49 CRBV) y asegurando el \nejercicio del derecho a ser oído y opinar (Art. 80 LOPNNA), el/la estudiante toma la palabra y expresa \ntextualmente:"
+    },
+    {
+      "pagina": 2,
+      "texto_extraido": "REPÚBLICA BOLIVARIANA DE VENEZUELA \nMINISTERIO DEL PODER POPULAR PARA LA EDUCACIÓN \n*INSTITUCIÓN* \n*ESTADO- MUNICIPIO* \nCÓDIGO DEA: (                               )RIF: (                                              ) \nDIRECCIÓN DEL PLANTEL: (                                                            )            \n \nLogotipo  \n\"_______________________________________________________________________________ \n________________________________________________________________________________ \n_______________________________________________________________________________\" \nAsimismo, el representante legal expone: \n________________________________________________________________________________ \n________________________________________________________________________________ \n \nTERCERO (ORIENTACIÓN PEDAGÓGICA Y MEDIOS ALTERNOS DE RESOLUCIÓN DE \nCONFLICTOS): \nLa institución educativa brinda la orientación formativa correspondiente, promoviendo la \nautorregulación, la empatía y la resolución pacífica de desacuerdos. En consecuencia, las partes \nacuerdan las siguientes medidas pedagógicas y restaurativas: \n \n1. Compromiso del Estudiante: \n   - ___________________________________________________________________________ \n   - ___________________________________________________________________________ \n2. Compromiso del Representante Legal: \n   - ___________________________________________________________________________ \n   - ___________________________________________________________________________ \n3. Plan de Seguimiento Institucional: \n   - ___________________________________________________________________________ \n \nCUARTO (CIERRE FORMAL Y LECTURA): \nEs todo, se leyó la presente acta en voz alta ante los asistentes, se terminó y conformes firman siendo \nlas ______:______ (hora de cierre) del mismo día de su apertura. \n \nPARTICIPANTES EN EL ACTO:"
+    },
+    {
+      "pagina": 3,
+      "texto_extraido": "REPÚBLICA BOLIVARIANA DE VENEZUELA \nMINISTERIO DEL PODER POPULAR PARA LA EDUCACIÓN \n*INSTITUCIÓN* \n*ESTADO- MUNICIPIO* \nCÓDIGO DEA: (                               )RIF: (                                              ) \nDIRECCIÓN DEL PLANTEL: (                                                            )            \n \nLogotipo  \n_____________________________________          _____________________________________ \nFIRMA Y C.I. DEL DOCENTE / ORIENTADOR          FIRMA Y C.I. DEL REPRESENTANTE LEGAL \nNombre: _____________________________          Nombre: _____________________________ \nC.I.: _______________________________          C.I.: _______________________________ \n \n_____________________________________          _____________________________________ \nFIRMA DEL ESTUDIANTE (Si aplica por edad)      FIRMA Y SELLO DIRECTIVO / COORDINACIÓN \nNombre: _____________________________          Nombre: _____________________________ \nC.I.: _______________________________          C.I.: _______________________________"
+    }
+  ]
+}

@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="es-VE">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#1a3a5c">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Def. Escolar">
+  <meta name="description" content="Defensoría Escolar Pro – Aplicación offline para Docentes Defensores Educativos de Venezuela. LOPNNA, actas, expedientes.">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="format-detection" content="telephone=no">
+
+  <title>Defensoría Escolar Pro</title>
+
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" type="image/png" href="./icons/icon-192.png">
+  <link rel="apple-touch-icon" href="./icons/icon-512.png">
+
+  <link rel="stylesheet" href="./css/styles.css">
+
+  <style>
+    /* Animación shake para error de código */
+    @keyframes shake {
+      0%,100%{transform:translateX(0)}
+      20%{transform:translateX(-8px)}
+      40%{transform:translateX(8px)}
+      60%{transform:translateX(-6px)}
+      80%{transform:translateX(6px)}
+    }
+    .error-shake { animation: shake 0.4s ease; }
+  </style>
+</head>
+<body>
+
+<!-- ============================================================
+     PANTALLA DE ACTIVACIÓN
+     ============================================================ -->
+<div id="pantalla-activacion" style="display:none;">
+  <img src="./icons/logo_defensoria.png" alt="Defensoría Escolar Pro" class="activacion-logo" onerror="this.onerror=null;this.src='./icons/logo_defensoria.jpeg'">
+  <div class="activacion-titulo">Defensoría Escolar Pro</div>
+  <div class="activacion-subtitulo">Sistema de Gestión para Defensores Educativos • Venezuela</div>
+
+  <div class="activacion-card">
+    <label for="input-codigo-activacion">Código de Activación</label>
+    <input
+      type="text"
+      id="input-codigo-activacion"
+      class="activacion-input"
+      placeholder="INGRESA TU CÓDIGO"
+      autocomplete="off"
+      autocorrect="off"
+      autocapitalize="characters"
+      spellcheck="false"
+      maxlength="20"
+      onkeydown="if(event.key==='Enter')UI_activar()"
+    >
+    <button class="activacion-btn" onclick="UI_activar()">
+      🔑 Activar Aplicación
+    </button>
+    <div id="msg-error-activacion" class="activacion-mensaje-error"></div>
+  </div>
+</div>
+
+<!-- ============================================================
+     PANTALLA BLOQUEADA (VENCIDA / RELOJ)
+     ============================================================ -->
+<div id="pantalla-bloqueada" style="display:none;">
+  <img src="./icons/logo_defensoria.png" alt="Defensoría Escolar Pro" class="bloqueada-logo" onerror="this.onerror=null;this.src='./icons/logo_defensoria.jpeg'">
+  <div class="bloqueada-icono">🔒</div>
+  <div class="bloqueada-titulo">Acceso Bloqueado</div>
+  <div class="bloqueada-mensaje">Cargando información...</div>
+
+  <a href="https://t.me" class="btn-contacto" target="_blank" rel="noopener">
+    📱 Contactar al Desarrollador
+  </a>
+
+  <div class="bloqueada-renovar-section">
+    <label for="input-codigo-renovacion">Ingresa tu nuevo código de activación:</label>
+    <input
+      type="text"
+      id="input-codigo-renovacion"
+      class="activacion-input"
+      placeholder="INGRESA TU CÓDIGO DE LICENCIA"
+      autocapitalize="characters"
+      autocomplete="off"
+      spellcheck="false"
+      onkeydown="if(event.key==='Enter')UI_renovar()"
+      style="margin-bottom:12px;"
+    >
+    <button class="activacion-btn" onclick="UI_renovar()">🔑 Renovar / Activar</button>
+    <div id="msg-error-renovacion" class="activacion-mensaje-error"></div>
+  </div>
+</div>
+
+<!-- ============================================================
+     APP PRINCIPAL
+     ============================================================ -->
+<div id="app-principal" style="display:none;">
+
+  <!-- BANNER DE PRUEBA -->
+  <div id="banner-prueba" style="display:none;">
+    <span class="banner-texto">Versión de Prueba</span>
+    <button class="btn-activar-anual" onclick="UI.navegarA('perfil')">Activar Licencia Anual</button>
+  </div>
+
+  <!-- HEADER -->
+  <header id="header-principal">
+    <img src="./icons/logo_defensoria.png" alt="Logo Defensoría Escolar Pro" class="header-logo" onerror="this.onerror=null;this.src='./icons/logo_defensoria.jpeg'">
+    <div class="header-info">
+      <div class="header-titulo">Defensoría Escolar Pro</div>
+      <div id="header-institucion" class="header-institucion">Cargando...</div>
+    </div>
+    <span id="badge-conexion" class="badge-conexion online" title="Estado de conexión de la aplicación">🟢 Online</span>
+    <img id="header-escudo" class="header-escudo" alt="Escudo Institucional">
+  </header>
+
+  <!-- CONTENIDO PRINCIPAL -->
+  <main id="contenido-principal">
+
+    <!-- INICIO / DASHBOARD -->
+    <section id="pantalla-inicio" class="pantalla activa">
+      <!-- Renderizado dinámico por JS -->
+    </section>
+
+    <!-- EXPEDIENTES -->
+    <section id="pantalla-expedientes" class="pantalla">
+      <!-- Renderizado dinámico por JS -->
+    </section>
+
+    <!-- ARCHIVO DE EXPEDIENTES POR CÉDULA -->
+    <section id="pantalla-archivo" class="pantalla">
+      <!-- Renderizado dinámico por JS -->
+    </section>
+
+    <!-- ACTAS -->
+    <section id="pantalla-actas" class="pantalla">
+      <!-- Renderizado dinámico por JS -->
+    </section>
+
+    <!-- CHATBOT -->
+    <section id="pantalla-chatbot" class="pantalla">
+      <div class="chat-header-fila">
+        <div>
+          <h2 style="font-size:1.05rem;font-weight:800;color:var(--color-primario);margin:0;">⚖️ Abogado Experto LOPNNA</h2>
+          <div id="chat-modo-badge" class="chat-modo-sub">Cargando motor jurídico...</div>
+        </div>
+        <div class="chat-header-acciones">
+          <button class="btn-base-legal-chip" onclick="UI.abrirBibliotecaLegal()" title="Consultar LOPNNA, LOE y Manual de Redacción sin internet">
+            📚 Base Legal
+          </button>
+          <button class="btn-chat-ajustes" onclick="UI.reiniciarChat()" title="Iniciar nueva consulta limpia" aria-label="Nueva conversación">
+            🔄
+          </button>
+          <button class="btn-chat-ajustes" onclick="UI.abrirAjustesChat()" title="Configurar o actualizar API Key de Google AI Studio (Gemini)" aria-label="Ajustes de API Key Gemini">
+            ⚙️
+          </button>
+        </div>
+      </div>
+
+      <div class="chat-contenedor">
+        <div class="sugerencias-chat" id="sugerencias-chat">
+          <!-- Se llena por JS -->
+        </div>
+
+        <div class="chat-mensajes" id="chat-mensajes">
+          <!-- Mensajes dinámicos -->
+        </div>
+
+        <div class="chat-input-area">
+          <textarea
+            id="chat-input"
+            class="chat-input"
+            placeholder="Cuéntame el caso o haz tu consulta legal..."
+            rows="1"
+            oninput="UI.autoAjustarChatInput(this)"
+            onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();UI.enviarMensajeChat();}"
+          ></textarea>
+          <button class="chat-send-btn" id="btn-enviar-chat" onclick="UI.enviarMensajeChat()" aria-label="Enviar">
+            ➤
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- PERFIL -->
+    <section id="pantalla-perfil" class="pantalla">
+      <!-- Renderizado dinámico por JS -->
+    </section>
+
+  </main>
+
+  <!-- NAVEGACIÓN INFERIOR -->
+  <nav id="nav-inferior">
+    <button class="nav-item activo" data-pantalla="inicio" onclick="UI.navegarA('inicio')" aria-label="Inicio">
+      <span class="nav-icono">🏠</span>
+      <span class="nav-label">Inicio</span>
+    </button>
+    <button class="nav-item" data-pantalla="expedientes" onclick="UI.navegarA('expedientes')" aria-label="Expedientes">
+      <span class="nav-icono">📂</span>
+      <span class="nav-label">Expedientes</span>
+    </button>
+    <button class="nav-item" data-pantalla="archivo" onclick="UI.navegarA('archivo')" aria-label="Archivo de Expedientes">
+      <span class="nav-icono">🗂️</span>
+      <span class="nav-label">Archivo</span>
+    </button>
+    <button class="nav-item" data-pantalla="actas" onclick="UI.navegarA('actas')" aria-label="Actas">
+      <span class="nav-icono">📄</span>
+      <span class="nav-label">Actas</span>
+    </button>
+    <button class="nav-item" data-pantalla="chatbot" onclick="UI.navegarA('chatbot')" aria-label="Asistente">
+      <span class="nav-icono">⚖️</span>
+      <span class="nav-label">Asistente</span>
+    </button>
+    <button class="nav-item" data-pantalla="perfil" onclick="UI.navegarA('perfil')" aria-label="Perfil">
+      <span class="nav-icono">👤</span>
+      <span class="nav-label">Perfil</span>
+    </button>
+  </nav>
+
+  <input type="file" id="input-importar-respaldo" accept=".json,application/json" style="display:none" onchange="UI.procesarArchivoRespaldo(this)">
+
+</div><!-- fin #app-principal -->
+
+<!-- ============================================================
+     PANEL DE VISTA PREVIA / EDITOR DE ACTAS
+     ============================================================ -->
+<div id="panel-vista-previa">
+  <div class="vista-previa-header">
+    <button class="btn btn-sm" style="background:rgba(255,255,255,0.15);color:#fff;width:auto;" onclick="UI.cerrarVistaPrevia()">
+      ← Volver
+    </button>
+    <div style="flex:1;min-width:0;">
+      <div class="vista-previa-titulo">Vista Previa del Acta</div>
+      <div id="vista-previa-subtitulo" style="font-size:0.72rem;color:rgba(255,255,255,0.8);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;"></div>
+    </div>
+    <div class="vista-previa-acciones">
+      <button class="btn btn-sm" style="background:rgba(255,255,255,0.15);color:#fff;width:auto;" onclick="UI.guardarActa()" title="Guardar acta">
+        💾 Guardar
+      </button>
+      <button class="btn btn-acento btn-sm" style="width:auto;" onclick="UI.imprimirActa()" title="Imprimir o exportar como PDF">
+        🖨️ Imprimir/PDF
+      </button>
+    </div>
+  </div>
+
+  <!-- Toolbar de edición -->
+  <div class="toolbar-editor">
+    <button class="toolbar-btn" onmousedown="event.preventDefault()" onclick="UI.formatearTextoEditor('bold')" title="Negrita"><b>N</b></button>
+    <button class="toolbar-btn" onmousedown="event.preventDefault()" onclick="UI.formatearTextoEditor('italic')" title="Cursiva"><i>K</i></button>
+    <button class="toolbar-btn" onmousedown="event.preventDefault()" onclick="UI.formatearTextoEditor('underline')" title="Subrayar"><u>S</u></button>
+    <button class="toolbar-btn" onmousedown="event.preventDefault()" onclick="UI.formatearTextoEditor('justifyFull')" title="Justificar">≡</button>
+    <button class="toolbar-btn" onmousedown="event.preventDefault()" onclick="UI.formatearTextoEditor('justifyLeft')" title="Alinear izquierda">◁</button>
+    <button class="toolbar-btn" onmousedown="event.preventDefault()" onclick="UI.formatearTextoEditor('justifyCenter')" title="Centrar">↔</button>
+    <button class="toolbar-btn" onmousedown="event.preventDefault()" onclick="UI.formatearTextoEditor('insertUnorderedList')" title="Lista">•</button>
+    <button class="toolbar-btn" onmousedown="event.preventDefault()" onclick="UI.formatearTextoEditor('insertOrderedList')" title="Lista numerada">1.</button>
+    <button class="toolbar-btn" onmousedown="event.preventDefault()" onclick="UI.formatearTextoEditor('fontSize','4')" title="Texto grande">A+</button>
+    <button class="toolbar-btn" onmousedown="event.preventDefault()" onclick="UI.formatearTextoEditor('fontSize','2')" title="Texto pequeño">a-</button>
+    <button class="toolbar-btn" onmousedown="event.preventDefault()" onclick="UI.formatearTextoEditor('removeFormat')" title="Quitar formato">✕</button>
+  </div>
+
+  <div class="vista-previa-body">
+    <div
+      id="documento-editable"
+      class="documento-editable"
+      contenteditable="true"
+      spellcheck="true"
+      lang="es"
+    >
+      <!-- Contenido del acta se inyecta por JS -->
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     CONFIGURACIÓN INSTITUCIONAL (PANEL DESLIZANTE)
+     ============================================================ -->
+<div id="modal-config">
+  <div class="config-header">
+    <div style="display:flex;align-items:center;gap:12px;justify-content:space-between;">
+      <div>
+        <div class="config-titulo">⚙️ Configuración Institucional</div>
+        <div class="config-subtitulo" id="config-subtitulo-texto">Edita los datos de tu institución.</div>
+      </div>
+      <button
+        class="btn btn-sm"
+        style="background:rgba(255,255,255,0.15);color:#fff;width:auto;flex-shrink:0;"
+        onclick="UI.ocultarConfigInstitucional()"
+      >
+        ✕ Cerrar
+      </button>
+    </div>
+  </div>
+  <div class="config-body" id="config-cuerpo">
+    <!-- Contenido dinámico -->
+  </div>
+</div>
+
+<!-- ============================================================
+     AJUSTES DEL CHAT HÍBRIDO (API KEY GOOGLE GEMINI)
+     ============================================================ -->
+<div id="modal-ajustes-chat" role="dialog" aria-modal="true" aria-labelledby="titulo-modal-ajustes-chat">
+  <div class="legal-modal-card" style="max-width:480px;">
+    <div class="legal-modal-header">
+      <div>
+        <div id="titulo-modal-ajustes-chat" class="legal-modal-titulo">🔑 Ajustes de IA Online (Gemini)</div>
+        <div class="legal-modal-subtitulo">Conecta tu clave de Google AI Studio (gemini-2.5-flash)</div>
+      </div>
+      <button class="btn btn-sm" style="background:rgba(255,255,255,0.18);color:#fff;width:auto;" onclick="UI.cerrarAjustesChat()">✕ Cerrar</button>
+    </div>
+    <div style="padding:16px;display:flex;flex-direction:column;gap:12px;">
+      <p style="font-size:0.82rem;color:#475569;margin:0;line-height:1.45;">
+        Cuando tengas conexión a internet y una API Key activa, el chat consultará a <strong>Gemini 2.5 Flash</strong> priorizando tus documentos legales locales. Sin conexión, cambia automáticamente al <strong>Motor Local Documental</strong>.
+      </p>
+      <div class="form-grupo" style="margin-bottom:0;">
+        <label class="form-label" for="input-gemini-api-key">API Key de Google AI Studio</label>
+        <div style="display:flex;gap:8px;">
+          <input
+            type="password"
+            id="input-gemini-api-key"
+            class="form-control"
+            placeholder="AIzaSy..."
+            autocomplete="off"
+          />
+          <button type="button" class="btn btn-outline btn-sm" style="width:auto;white-space:nowrap;" onclick="UI.alternarVisibilidadApiKey()">👁️ Ver</button>
+        </div>
+        <div id="estado-api-key-texto" style="font-size:0.75rem;color:#64748b;margin-top:6px;"></div>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;">
+        <button type="button" class="btn btn-outline btn-sm" style="width:auto;color:#b91c1c;border-color:#fca5a5;" onclick="UI.limpiarApiKeyGemini()">🗑️ Quitar Clave</button>
+        <button type="button" class="btn btn-primario btn-sm" style="width:auto;" onclick="UI.guardarApiKeyGemini()">💾 Guardar API Key</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     BIBLIOTECA LEGAL OFFLINE COMPRIMIDA (MODAL)
+     ============================================================ -->
+<div id="modal-base-legal" role="dialog" aria-modal="true" aria-labelledby="titulo-modal-legal">
+  <div class="legal-modal-card">
+    <div class="legal-modal-header">
+      <div>
+        <div id="titulo-modal-legal" class="legal-modal-titulo">📚 Biblioteca Legal Offline</div>
+        <div id="legal-modal-subtitulo" class="legal-modal-subtitulo">LOPNNA · LOE · Redacción Jurídica (100% local)</div>
+      </div>
+      <button class="btn btn-sm" style="background:rgba(255,255,255,0.18);color:#fff;width:auto;" onclick="UI.cerrarBibliotecaLegal()">✕ Cerrar</button>
+    </div>
+    <div class="legal-modal-controles">
+      <input
+        type="search"
+        id="input-busqueda-legal"
+        class="form-control"
+        placeholder="Buscar artículo, palabra clave, conector o regla (ej. Art. 91, disciplina, cita textual)..."
+        oninput="UI.buscarBibliotecaLegal()"
+      />
+      <div class="legal-filtros" id="legal-filtros">
+        <button class="legal-filtro-btn activo" data-fuente="todas" onclick="UI.filtrarBibliotecaLegal('todas')">Todas</button>
+        <button class="legal-filtro-btn" data-fuente="lopnna" onclick="UI.filtrarBibliotecaLegal('lopnna')">LOPNNA</button>
+        <button class="legal-filtro-btn" data-fuente="loe" onclick="UI.filtrarBibliotecaLegal('loe')">LOE</button>
+        <button class="legal-filtro-btn" data-fuente="redaccion" onclick="UI.filtrarBibliotecaLegal('redaccion')">Redacción y Actas</button>
+      </div>
+    </div>
+    <div class="legal-modal-resultados" id="legal-modal-resultados">
+      <!-- Renderizado por JS -->
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     SNACKBAR
+     ============================================================ -->
+<div id="snackbar"></div>
+
+<!-- ============================================================
+     SCRIPTS
+     ============================================================ -->
+<script src="./js/licencias.js"></script>
+<script src="./js/db.js"></script>
+<script src="./js/actas.js"></script>
+<script src="./js/base-legal.js"></script>
+<script src="./js/chatbot.js"></script>
+<script src="./js/app.js"></script>
+
+<script>
+// ============================================================
+// Scripts globales de arranque (antes de que app.js cargue DOMContentLoaded)
+// ============================================================
+
+// Funciones de activación para la pantalla de bienvenida
+function UI_activar() {
+  const input = document.getElementById('input-codigo-activacion');
+  const msgError = document.getElementById('msg-error-activacion');
+  if (!input) return;
+  const resultado = Licencias.activar(input.value.trim());
+  if (resultado.ok) {
+    // Recargar para que app.js tome el nuevo estado
+    location.reload();
+  } else {
+    msgError.textContent = resultado.mensaje;
+    msgError.style.display = 'block';
+    input.classList.add('error-shake');
+    setTimeout(() => input.classList.remove('error-shake'), 500);
+  }
+}
+
+function UI_renovar() {
+  const input = document.getElementById('input-codigo-renovacion');
+  const msgError = document.getElementById('msg-error-renovacion');
+  if (!input) return;
+  const resultado = Licencias.activar(input.value.trim());
+  if (resultado.ok) {
+    if (msgError) msgError.style.display = 'none';
+    document.getElementById('pantalla-bloqueada').style.display = 'none';
+    location.reload();
+  } else {
+    if (msgError) {
+      msgError.textContent = resultado.mensaje;
+      msgError.style.display = 'block';
+    }
+    input.classList.add('error-shake');
+    setTimeout(() => input.classList.remove('error-shake'), 500);
+  }
+}
+
+// Inicializar sugerencias del chatbot cuando estén disponibles
+document.addEventListener('DOMContentLoaded', function() {
+  const sugs = document.getElementById('sugerencias-chat');
+  if (sugs && window.Chatbot) {
+    sugs.innerHTML = Chatbot.SUGERENCIAS_INICIALES.map(s =>
+      `<div class="sugerencia-chip" onclick="UI.enviarSugerenciaChat('${s.replace(/'/g,"\\'")}')">💬 ${s}</div>`
+    ).join('');
+  }
+});
+</script>
+
+</body>
+</html>

@@ -1,0 +1,115 @@
+{
+  "metadatos": {
+    "archivo_origen": "MODELO DE ACTA DE REMISION A CPNNA.pdf",
+    "titulo": "Acta de Entrevista e Informe de Remisión al Consejo de Protección del Niño, Niña y Adolescente (CPNNA)",
+    "pais": "República Bolivariana de Venezuela",
+    "ministerio": "Ministerio del Poder Popular para la Educación",
+    "total_paginas": 3,
+    "idioma": "es"
+  },
+  "estructura_documento": {
+    "encabezado_institucional": {
+      "logotipo": "",
+      "pais": "REPÚBLICA BOLIVARIANA DE VENEZUELA",
+      "ministerio": "MINISTERIO DEL PODER POPULAR PARA LA EDUCACIÓN",
+      "institucion": "",
+      "estado_municipio": "",
+      "codigo_dea": "",
+      "rif": "",
+      "direccion_plantel": ""
+    },
+    "identificacion_acta": {
+      "numero_acta": "",
+      "anio": "",
+      "dia": "",
+      "mes": "",
+      "hora": "",
+      "periodo_horario": "a.m./p.m.",
+      "sede_institucion_educativa": "",
+      "ubicacion": ""
+    },
+    "secciones": {
+      "I_IDENTIFICACION_INTERVINIENTES_INSTITUCIONALES": {
+        "autoridad_personal_escolar": {
+          "nombre": "",
+          "ci": "",
+          "cargo": ""
+        },
+        "orientador_defensor_educativo": {
+          "nombre": "",
+          "ci": "",
+          "cargo": ""
+        }
+      },
+      "II_IDENTIFICACION_NNA": {
+        "nombres_apellidos": "",
+        "cedula_identidad_o_escolar": "",
+        "fecha_nacimiento": "",
+        "edad_anios": "",
+        "grado_anio_seccion": "",
+        "representante_legal": {
+          "nombres_apellidos": "",
+          "ci": "",
+          "telefono": "",
+          "direccion_habitacion": ""
+        }
+      },
+      "III_MOTIVO_FACTUAL_ACTUACION_INSTITUCIONAL": {
+        "descripcion_hechos_objetivos": ""
+      },
+      "IV_DECLARACION_DEL_NNA": {
+        "base_legal": [
+          "Art. 80 LOPNNA (Derecho a ser oído)",
+          "Art. 49 CRBV (Debido proceso)"
+        ],
+        "manifestacion_nna": ""
+      },
+      "V_DIAGNOSTICO_INSTITUCIONAL_Y_MEDIDAS_PREVENTIVAS": {
+        "acciones_inmediatas": [
+          "",
+          ""
+        ]
+      },
+      "VI_CONCLUSION_Y_SOLICITUD_REMISION_CPNNA": {
+        "municipio_cpnna": "",
+        "objeto_remision": "Evaluar y dictar las MEDIDAS DE PROTECCIÓN correspondientes ante presunta vulneración/amenaza de los derechos del NNA consagrados en la LOPNNA.",
+        "texto_cierre": "Es todo, se leyó, se terminó y conformes firman en la sede institucional siendo las (hora en letras) de la fecha expresada.",
+        "hora_cierre_en_letras": ""
+      }
+    },
+    "firmas_autoridades": [
+      {
+        "rol": "DOCENTE / ORIENTADOR",
+        "nombre": "",
+        "ci": "",
+        "firma": ""
+      },
+      {
+        "rol": "DEFENSOR EDUCATIVO / COORDINADOR",
+        "nombre": "",
+        "ci": "",
+        "firma": ""
+      },
+      {
+        "rol": "DIRECCIÓN DEL PLANTEL",
+        "nombre_director": "",
+        "ci": "",
+        "firma_y_sello": ""
+      }
+    ]
+  },
+  "contenido_por_pagina": [
+    {
+      "pagina": 1,
+      "texto_extraido": "REPÚBLICA BOLIVARIANA DE VENEZUELA \nMINISTERIO DEL PODER POPULAR PARA LA EDUCACIÓN \n*INSTITUCIÓN* \n*ESTADO- MUNICIPIO* \nCÓDIGO DEA: (                               )RIF: (                                              ) \nDIRECCIÓN DEL PLANTEL: (                                                            )            \n \nLogotipo  \nACTA DE ENTREVISTA E INFORME DE REMISIÓN AL CONSEJO DE PROTECCIÓN DEL NIÑO, \nNIÑA Y ADOLESCENTE (CPNNA) \nACTA N° ____ / [AÑO] \n \nEn el día de hoy, ____________, ____ de __________________ del año ________, siendo las \n______:______ (a.m./p.m.), en la sede de la institución educativa \n_______________________________________________________, ubicada en \n______________________________________________________________________, se levanta la \npresente acta de actuación institucional de protección. \n \nI. IDENTIFICACIÓN DE LOS INTERVINIENTES INSTITUCIONALES: \n- Autoridad / Personal Escolar: __________________________________________________, C.I. N°: \n_______________, Cargo: _________________________________________. \n- Orientador(a) / Defensor(a) Educativo: __________________________________________, C.I. N°: \n_______________, Cargo: _________________________________________. \n \nII. IDENTIFICACIÓN DEL NIÑO, NIÑA O ADOLESCENTE (NNA): \n- Nombres y Apellidos: __________________________________________________________ \n- Cédula de Identidad / Cédula Escolar: ________________________________________ \n- Fecha de Nacimiento: ___/___/______ Edad: ____ años. \n- Grado / Año y Sección: ________________________ \n- Nombres del Representante Legal: ______________________________________________ \n- C.I. del Representante: _______________________ Teléfono: _____________________ \n- Dirección de Habitación: _____________________________________________________ \n \nIII. MOTIVO FACTUAL DE LA ACTUACIÓN INSTITUCIONAL: \nSe deja registro de los hechos objetivos observados y/o reportados en el ámbito escolar que sustentan \nla activación de la red de protección institucional: \n________________________________________________________________________________"
+    },
+    {
+      "pagina": 2,
+      "texto_extraido": "REPÚBLICA BOLIVARIANA DE VENEZUELA \nMINISTERIO DEL PODER POPULAR PARA LA EDUCACIÓN \n*INSTITUCIÓN* \n*ESTADO- MUNICIPIO* \nCÓDIGO DEA: (                               )RIF: (                                              ) \nDIRECCIÓN DEL PLANTEL: (                                                            )            \n \nLogotipo  \n________________________________________________________________________________ \n________________________________________________________________________________ \n \nIV. DECLARACIÓN DEL NNA (DERECHO A SER OÍDO - ART. 80 LOPNNA Y ART. 49 CRBV): \nEn un entorno reservado, protector y con la presencia del profesional capacitado de la institución, se \nprocede a escuchar al NNA, quién manifiesta libremente lo siguiente: \n\"_______________________________________________________________________________ \n________________________________________________________________________________ \n_______________________________________________________________________________\" \n \nV. DIAGNÓSTICO INSTITUCIONAL Y MEDIDAS PREVENTIVAS TOMADAS: \nLa institución educativa ha implementado las siguientes acciones inmediatas en el marco de la \nprotección integral: \n1. _____________________________________________________________________________ \n2. _____________________________________________________________________________ \n \nVI. CONCLUSIÓN Y SOLICITUD DE REMISIÓN AL CPNNA: \nConsiderando que la situación expuesta supera la competencia puramente pedagógica del plantel y \nante la presunta vulneración/amenaza de los derechos del NNA consagrados en la LOPNNA, se \nprocede formalmente a REMITIR el expediente de actuación al CONSEJO DE PROTECCIÓN DEL \nNIÑO, NIÑA Y ADOLESCENTE del Municipio ___________________________, a los fines de que \ndicho órgano evalúe y dicte las MEDIDAS DE PROTECCIÓN correspondientes. \n \nEs todo, se leyó, se terminó y conformes firman en la sede institucional siendo las ______:______ \n(hora en letras) de la fecha expresada. \n \n___________________________________           ___________________________________ \nFIRMA DEL DOCENTE / ORIENTADOR                 FIRMA DEL DEFENSOR EDUCATIVO / \nCOORDINADOR"
+    },
+    {
+      "pagina": 3,
+      "texto_extraido": "REPÚBLICA BOLIVARIANA DE VENEZUELA \nMINISTERIO DEL PODER POPULAR PARA LA EDUCACIÓN \n*INSTITUCIÓN* \n*ESTADO- MUNICIPIO* \nCÓDIGO DEA: (                               )RIF: (                                              ) \nDIRECCIÓN DEL PLANTEL: (                                                            )            \n \nLogotipo  \nNombre: ___________________________           Nombre: ___________________________ \nC.I.: _____________________________           C.I.: _____________________________ \n \n________________________________________________________________________________ \n                    FIRMA Y SELLO DE LA DIRECCIÓN DEL PLANTEL \nNombre del Director(a): _________________________________________________________ \nC.I. N°: ___________________________"
+    }
+  ]
+}

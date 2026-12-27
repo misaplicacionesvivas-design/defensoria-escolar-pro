@@ -1,0 +1,324 @@
+{
+  "documento": "PRESENTACIÓN DEFENSORÍA EDUCATIVA  Ingris Cardoza - 2026-27.pdf",
+  "total_diapositivas": 25,
+  "metadatos": {
+    "titulo": "Defensorías Educativas - Presentación Año Escolar 2026-2027",
+    "pais": "República Bolivariana de Venezuela",
+    "organismo": "Ministerio del Poder Popular para la Educación (MPPE) - Centro de Desarrollo de la Calidad Educativa (CDCE)",
+    "coordinacion": "Coordinación de Desarrollo y Protección Estudiantil y Comunidades Educativas",
+    "unidad": "Defensoría Educativa del Niño, Niña y Adolescente - Estado Aragua",
+    "defensoras_educativas": [
+      {
+        "nombre": "MSc. Tania Gavidia",
+        "telefono": "0424-3275060"
+      },
+      {
+        "nombre": "MSc. Ingris Cardoza"
+      }
+    ],
+    "acreditacion": "CMDNNA-11092023-001",
+    "fecha": "Octubre, 2026",
+    "anio_escolar": "2026-2027"
+  },
+  "contenido_estructurado": {
+    "puntos_a_desarrollar": [
+      "Resolución 447",
+      "Fundamentación Legal",
+      "Perfil del Defensor Educativo",
+      "Servicios de la Defensoría Educativa",
+      "Funciones",
+      "Principios",
+      "Articulaciones",
+      "Líneas De Acción Del CDCE en Defensoría Educativa"
+    ],
+    "definicion": {
+      "concepto": "Servicio de interés público creado por el Ministerio de Educación y Deporte (actual MPPE desde 2007) con el objeto de defender y promover los derechos y garantías de los niños, niñas y adolescentes en todo el ámbito educativo del país.",
+      "base_creacion": "Resolución 447 (2001)"
+    },
+    "fundamentacion_legal": [
+      "Artículo 4 de la Ley Aprobatoria de la Convención Internacional de los Derechos de los Niños (G.O. N° 34.541, 29-08-1990)",
+      "Artículo 78 de la Constitución de la República Bolivariana de Venezuela (G.O. N° 5.453, 15-12-1999)",
+      "Artículos 201, 202, 203 y siguientes de la Ley Orgánica para la Protección de Niños, Niñas y Adolescentes - LOPNNA (G.O. N° 5.266, 02-10-1998)",
+      "Resolución N° 447 del 06-11-2001 del Ministerio de Educación y Deportes (G.O. N° 37.324)",
+      "Directrices del Instituto Autónomo Consejo Nacional de Derechos de Niños, Niñas y Adolescentes (IDENNA), 2012"
+    ],
+    "perfil_registro_e_inspeccion": {
+      "requisitos_defensor_art_207_lopnna": [
+        "Reconocida idoneidad moral",
+        "Mayor de veintiún (21) años",
+        "Residir o trabajar en el municipio",
+        "Formación profesional o experiencia previa en el área de protección de los derechos de niños, niñas y adolescentes",
+        "Aprobación de un examen de suficiencia en el conocimiento del contenido de la LOPNNA"
+      ],
+      "registro_art_209_lopnna": "Consejo Municipal de Derechos del Niño, Niña y Adolescente (CMDNNA)",
+      "inspeccion_y_medidas_art_212_lopnna": "Defensoría del Pueblo"
+    },
+    "servicios_art_202_lopnna": [
+      "Brindar orientación individual, apoyo interdisciplinario y detección de casos que ameriten programas o servicios.",
+      "Velar por una educación de calidad para todos los niños, niñas y adolescentes.",
+      "Denunciar ante el Consejo de Protección o Juez competente los casos que ameriten medidas de protección.",
+      "Intervenir como defensor de los derechos de los niños, niñas y adolescentes.",
+      "Contribuir a fortalecer los lazos familiares a través de la conciliación y mediar ante situaciones escolares.",
+      "Asistir a los niños, niñas y adolescentes para el logro de la continuidad escolar.",
+      "Promover la creación y funcionamiento de redes escolares de protección infantil.",
+      "Llevar un registro de la población atendida.",
+      "Promover y difundir los derechos de los niños, niñas y adolescentes.",
+      "Contribuir en la formación de los niños, niñas y adolescentes para la autodefensa de sus derechos."
+    ],
+    "funciones_defensores": [
+      "Intervenir como defensor o defensora de niños, niñas y adolescentes ante las instancias administrativas, educativas y comunitarias que corresponda.",
+      "Promover conciliaciones entre las partes en conflicto con prontitud, debida imparcialidad y eficiencia.",
+      "Notificar a los organismos públicos competentes cualquier situación que amenace, viole o menoscabe los derechos de niños, niñas y adolescentes."
+    ],
+    "principios_y_usuarios": {
+      "principios": [
+        "Gratuidad (Arts. 9 y 203 LOPNNA)",
+        "Carácter orientador y no impositivo (Art. 203 LOPNNA)",
+        "Confidencialidad (Arts. 65, 203, 227 y 284 LOPNNA)",
+        "Solidaridad (Directrices IDENNA)",
+        "Responsabilidad Social (Directrices IDENNA)"
+      ],
+      "usuarios_art_204_lopnna": [
+        "Niños, Niñas y Adolescentes",
+        "Familiares",
+        "Cualquier persona que tenga conocimiento de una situación que afecte los derechos de los Niños, Niñas y Adolescentes"
+      ]
+    },
+    "articulacion_sistema_proteccion": [
+      {
+        "ente": "IDENNA",
+        "rol": "Instancia encargada de establecer las directrices que deben seguir todas las defensorías en materia de protección."
+      },
+      {
+        "ente": "CMDNNA",
+        "rol": "Registrar las defensorías y los defensores que prestan servicio en el Municipio, y extender las tarjetas de identificación."
+      },
+      {
+        "ente": "Comité de Protección Social de NNA (Consejos Comunales)",
+        "rol": "Velar por el bienestar de los NNA de la comunidad, incluyendo aquellos que se encuentren en minusvalía."
+      },
+      {
+        "ente": "Tribunal de Protección de Niños, Niñas y Adolescentes",
+        "rol": "Homologar actas de conciliación."
+      },
+      {
+        "ente": "Defensoría del Pueblo",
+        "rol": "Inspeccionar a los defensores e instar al CMDNNA para que imponga las medidas a que hubiere lugar (Art. 212 LOPNNA)."
+      },
+      {
+        "ente": "Consejo de Protección (CPNNA)",
+        "rol": "Recibir denuncias que ameriten medidas de protección o situaciones que configuren infracciones administrativas, penales o civiles."
+      }
+    ],
+    "lineas_de_accion_cdce": {
+      "lineas_generales": [
+        "Perfil del Defensor Educativo dependiente del Ministerio del Poder Popular para la Educación",
+        "Captación, Selección y Permanencia de los Defensores Educativos",
+        "Formación y Mejoramiento Permanente",
+        "Promoción y Divulgación del servicio de las Defensorías Educativas",
+        "Evaluación Permanente",
+        "Reglamento Interno (APCEC) como herramienta legal principal de cada plantel"
+      ],
+      "ejes_operativos": [
+        {
+          "eje": "1. Defensa y restitución de derechos",
+          "acciones": [
+            "Atención y recepción de denuncias: reconciliación, tramitación y seguimiento ante presuntas vulneraciones de derechos.",
+            "Garantía de inclusión y prosecución escolar: evitar deserción, exclusión o discriminación.",
+            "Referencia y articulación interinstitucional: derivación hacia CPNNA, Ministerio Público o entes de salud y protección social."
+          ]
+        },
+        {
+          "eje": "2. Promoción, Formación y Difusión",
+          "acciones": [
+            "Educación en Derechos Humanos y Cultura de Paz: talleres, conversatorios y actividades pedagógicas sobre LOPNNA y LOE.",
+            "Difusión de Deberes y Responsabilidades: sensibilización comunitaria, familiar y escolar sobre crianza respetuosa."
+          ]
+        },
+        {
+          "eje": "3. Convivencia Escolar y Resolución Pacífica de Conflictos",
+          "acciones": [
+            "Mediación y Conciliación Escolar: intervención pacífica y orientadora en diferencias y desacuerdos escolares.",
+            "Construcción e impulso de los Acuerdos de Paz, Convivencia Escolar y Comunitaria (APCEC).",
+            "Prevención del Acoso y Violencia Escolar: programas contra bullying, violencia de género e intolerancia."
+          ]
+        },
+        {
+          "eje": "4. Orientación Socio-Pedagógica y Acompañamiento Familiar",
+          "acciones": [
+            "Orientación Familiar y Apoyo Integral a familias y representantes legales.",
+            "Diagnóstico Participativo de situaciones de riesgo en la red escolar.",
+            "Articulación con el Consejo Comunal y Movimientos Sociales (corresponsabilidad Escuela-Familia-Comunidad)."
+          ]
+        }
+      ]
+    },
+    "actas_y_procedimientos": {
+      "actas_defensoria": {
+        "caracteristicas": "Deben ser de fe pública y contener MODO, TIEMPO y LUGAR. Llevar control en el libro de atenciones y nomenclaturas.",
+        "tipos": [
+          "Audiencia",
+          "Entrevista",
+          "Seguimiento",
+          "Remisión",
+          "Cierre"
+        ]
+      },
+      "debido_proceso": {
+        "definicion": "Garantía constitucional de respeto a los derechos conforme a las leyes y procedimientos vigentes, sin discriminación.",
+        "fundamento": "Artículos 49 y 60 de la Constitución de la República Bolivariana de Venezuela (CRBV, 1999)"
+      },
+      "canales_regulares": [
+        "1. Docente de Aula – estudiante – representante y/o responsable",
+        "2. Docente de Orientación y Convivencia (Educación Media General)",
+        "3. Defensoría Educativa",
+        "4. Orientador(a) UPE (Instituciones Nacionales) y Aula Integrada (Estadales)",
+        "5. Subdirector(a) Académico y Director(a) de la Institución Educativa",
+        "6. Remisión al ente competente"
+      ],
+      "medidas_resolucion_conflictos": {
+        "definicion": "Acciones positivas del adulto en la escuela para redirigir el comportamiento estudiantil hacia el cumplimiento de los APCEC y fomentar la autorregulación.",
+        "pasos": [
+          "Paso 1: Comprueba el incumplimiento a los APCEC.",
+          "Paso 2: Registra el incumplimiento a los APCEC.",
+          "Paso 3: Analiza la causa raíz.",
+          "Paso 4: Establece la Medida de Resolución de Conflictos a través de la pedagogía del amor y del ejemplo.",
+          "Paso 5: Verifica la eficacia de la Medida de Resolución de Conflictos."
+        ]
+      },
+      "principios_lopnna_destacados": [
+        "Igualdad y no discriminación (Art. 3)",
+        "Corresponsabilidad (Art. 4-A)",
+        "Participación de la sociedad (Art. 6)",
+        "Prioridad absoluta (Art. 7)",
+        "Interés superior de NNA (Art. 8)",
+        "Gratuidad de las actuaciones (Art. 9)"
+      ],
+      "acuerdos_de_paz_apcec_2026_2027": {
+        "vigencia": "Un (1) año escolar (2026-2027), adecuados a la realidad institucional.",
+        "instancia_maxima": "Asamblea Escolar (Resolución 058 de los Consejos Educativos).",
+        "marco_legal": "LOPNNA, LOE (Numeral 10 Disposición Transitoria Primera) y CRBV (enfoque formativo y no sancionatorio).",
+        "recaudos_clave": [
+          "Acta de conformación del Comité Institucional para la Paz y la Convivencia",
+          "Certificación de revisión de APCEC por CDCE Municipal y CDCE Regional (ZEA Aragua)"
+        ]
+      }
+    },
+    "citas_finales": [
+      {
+        "autor": "Proverbios 22:6 (RVR1960)",
+        "texto": "Instruye al niño en su camino, y aun cuando fuere viejo no se apartará de él."
+      },
+      {
+        "autor": "Hugo Chávez Frías",
+        "texto": "Trabajemos por y para los niños, trabajemos por la patria,... Los niños son la patria."
+      },
+      {
+        "autor": "Simón Rodríguez",
+        "texto": "El maestro de niños debe ser sabio, ilustrado, filósofo y comunicativo, porque su oficio es formar hombres para la sociedad."
+      }
+    ]
+  },
+  "contenido_por_diapositiva": [
+    {
+      "diapositiva": 1,
+      "texto_extraido": ""
+    },
+    {
+      "diapositiva": 2,
+      "texto_extraido": "REPÚBLICA BOLIVARIANA DE VENEZUELA\nMINISTERIO DEL PODER POPULAR PARA LA EDUCACIÓN \nCENTRO DE DESARROLLO DE LA CALIDAD EDUCATIVA\nCOORDINACIÓN DE DESARROLLO Y PROTECCIÓN ESTUDIANTIL Y \nCOMUNIDADES EDUCATIVAS.\nDEFENSORÍA EDUCATIVA DEL NIÑO, NIÑA Y ADOLESCENTE\nESTADO ARAGUA.\nDEFENSORAS EDUCATIVA:\nMSc. Tania Gavidia   Tlf. 0424-3275060\nMSc.  Ingris Cardoza  \nAcreditación CMDNNA-11092023-001                \n Octubre, 2026."
+    },
+    {
+      "diapositiva": 3,
+      "texto_extraido": "Resolución 447\nFundamentación Legal\nPerfil del Defensor Educativo\nServicios de la Defensoría Educativa\nFunciones\nPrincipios\nArticulaciones\nLíneas De Acción Del  CDCE  en \nDefensoría Educativa"
+    },
+    {
+      "diapositiva": 4,
+      "texto_extraido": "Sección I\nEn 2007 pasa a adoptar su nombre actual Ministerio del Poder Popular para la \nEducación (MPPE)."
+    },
+    {
+      "diapositiva": 5,
+      "texto_extraido": ""
+    },
+    {
+      "diapositiva": 6,
+      "texto_extraido": ""
+    },
+    {
+      "diapositiva": 7,
+      "texto_extraido": ""
+    },
+    {
+      "diapositiva": 8,
+      "texto_extraido": ""
+    },
+    {
+      "diapositiva": 9,
+      "texto_extraido": ""
+    },
+    {
+      "diapositiva": 10,
+      "texto_extraido": ""
+    },
+    {
+      "diapositiva": 11,
+      "texto_extraido": "Líneas De Acción Del  CDCE  De \nDefensorías Educativas"
+    },
+    {
+      "diapositiva": 12,
+      "texto_extraido": "Servicio clave del Sistema Rector Nacional para la Protección de NNA \n(LOPNNA) y el Ministerio del Poder Popular para la Educación (MPPE).\nLíneas de acción orientadas a la garantía, promoción, \ndefensa y restitución de los derechos de los NNA.\n1.Defensa y restitución de derechos: \noAtención y recepción de denuncias: Reconciliación, tramitación y seguimiento \nante presuntas situaciones de vulneración de los derechos de los NNA. \no Garantía de inclusión y prosecución escolar :  acciones para evitar la \ndeserción, exclusión o discriminación, velando por la permanencia y escolaridad \nregular de los NNA.\noReferencia y articulación  interinstitucional: Derivación y canalización de \ncasos que requieran medidas de protección especificas hacia los Consejos de \nProtección (CPNNA), Ministerio Publico o entes de salud y protección social."
+    },
+    {
+      "diapositiva": 13,
+      "texto_extraido": "Servicio clave del Sistema Rector Nacional para la Protección de NNA \n(LOPNNA) y el Ministerio del Poder Popular para la Educación (MPPE).\nLíneas de acción orientadas a la garantía, promoción, \ndefensa y restitución de los derechos de los NNA.\n2. Promoción, Formación y Difusión: \noEducación en Derechos Humanos y Cultura de Paz: organización de talleres, \nconversatorios y actividades pedagógicas sobre los derechos, deberes y garantías \nde los NNA (LOPNNA y LOE).\no Difusión de Deberes y Responsabilidades :  Sensibilización sobre la \nresponsabilidad comunitaria, familiar y escolar en la crianza y formación \nrespetuosa de los NNA. \n3. Convivencia Escolar y Resolución Pacifica de Conflictos: \noMediación y Conciliación Escolar: Intervención pacifica y orientadora en \ndiferencias, casos de indisciplina no desacuerdos entre integrantes de la \ncomunidad educativa."
+    },
+    {
+      "diapositiva": 14,
+      "texto_extraido": "Servicio clave del Sistema Rector Nacional para la Protección de NNA \n(LOPNNA) y el Ministerio del Poder Popular para la Educación (MPPE).\nLíneas de acción orientadas a la garantía, promoción, \ndefensa y restitución de los derechos de los NNA.\noConstrucción e impulso de los Acuerdos de Paz, Convivencia Escolar y \nComunitaria: Acompañamiento pedagógico e institucional a las escuelas en la \nformulación, actualización y validación comunitaria de los APCEC.\no Prevención del Acoso y Violencia Escolar: Implementación de programas y \ndinámicas preventivas orientadas a la erradicación del Bullying, la violencia de \ngenero y la intolerancia dentro de los espacios educativos.\n4. Orientación Socio- Pedagógica y Acompañamiento Familiar: \noOrientación Familiar y Apoyo Integral: Abordaje a las familias y \nrepresentantes legales para guiarlos en sus deberes de crianza, afecto y \ncorresponsabilidad con el proceso formativo de los NNA. \noDiagnostico Participativo de situaciones de riesgo: Identificación en la red \nescolar de factores de vulnerabilidad o afectación del entorno que impacten el \nbienestar o rendimiento académico de los NNA."
+    },
+    {
+      "diapositiva": 15,
+      "texto_extraido": "Servicio clave del Sistema Rector Nacional para la Protección de NNA \n(LOPNNA) y el Ministerio del Poder Popular para la Educación (MPPE).\nLíneas de acción orientadas a la garantía, promoción, \ndefensa y restitución de los derechos de los NNA.\noArticulación con el Consejo Comunal y los Movimientos Sociales: \nFortalecimiento de la corresponsabilidad Escuela – Familia – Comunidad en \nmateria de protección de la infancia y adolescencia en el territorio."
+    },
+    {
+      "diapositiva": 16,
+      "texto_extraido": "ACTAS DE DEFENSORÍA EDUCATIVA \nDeben ser de fe publica y con MODO, TIEMPO y LUGAR.\nAUDIENCIA.\nENTREVISTA.\nSEGUIMIENTO.\nREMISIÓN.\nCIERRE.\nNOTA: Llevar el control del libro de atenciones y \nnomenclaturas en cada situación o caso atendido."
+    },
+    {
+      "diapositiva": 17,
+      "texto_extraido": "DEBIDO PROCESO\nDefinición: es la garantía constitucional que \ntiene todo ciudadano que se encuentre dentro \nde la República Bolivariana de Venezuela de \nque sus derechos serán respetados, conforme a \nlas leyes y procedimientos que rigen al \nmomento de ser aplicadas, indistintamente de \nla raza, religión, condición social, política, o \ncolor que posea el litigante. \nArtículo 49 y 60 CRBV\nDefinición: es la garantía constitucional que \ntiene todo ciudadano que se encuentre dentro \nde la República Bolivariana de Venezuela de \nque sus derechos serán respetados, conforme a \nlas leyes y procedimientos que rigen al \nmomento de ser aplicadas, indistintamente de \nla raza, religión, condición social, política, o \ncolor que posea el litigante. \nArtículo 49 y 60 CRBV"
+    },
+    {
+      "diapositiva": 18,
+      "texto_extraido": "Establecer los hechos de indisciplina o transgresión a los Acuerdos de Paz,  \nConvivencia Escolar y Comunitaria dentro de la institución educativa.  Garantizar \ndel Debido Proceso y el derecho a la Defensa en los procedimientos, aplicar la \norientación, mediación o conciliación y las diversas medidas pedagógicas \ncorrectivas.  TODO debe quedar REGISTRADO  con basamento legal. \nDocente de Aula – estudiante – representante y/o responsable.\nDocente de Orientación y Convivencia (Educación Media General).\nDefensoría Educativa.\nOrientador (a) UPE (Instituciones  Nacionales) y Aula Integrada (Estadales).\nSubdirector(a) Académico  y Director(a) de la Institución Educativa. \nRemisión al ente competente.\n    Establecer los hechos de indisciplina o transgresión a los Acuerdos de Paz,  \nConvivencia Escolar y Comunitaria dentro de la institución educativa.  Garantizar \ndel Debido Proceso y el derecho a la Defensa en los procedimientos, aplicar la \norientación, mediación o conciliación y las diversas medidas pedagógicas \ncorrectivas.  TODO debe quedar REGISTRADO  con basamento legal. \nDocente de Aula – estudiante – representante y/o responsable.\nDocente de Orientación y Convivencia (Educación Media General).\nDefensoría Educativa.\nOrientador (a) UPE (Instituciones  Nacionales) y Aula Integrada (Estadales).\nSubdirector(a) Académico  y Director(a) de la Institución Educativa. \nRemisión al ente competente.\nCANALES REGULARES"
+    },
+    {
+      "diapositiva": 19,
+      "texto_extraido": "¿Qué son Medidas de Resolución de Conflictos \nen la institución educativa?\n   Son todas aquellas acciones positivas que lleva a cabo el \nadulto en la escuela para redirigir el comportamiento de las y \nlos estudiantes hacia el cumplimiento de los acuerdos de paz, \nconvivencia escolar y comunitaria; por tanto, sirven de apoyo \nen el proceso de su autorregulación.\n¿Cómo hacer un plan de Medidas de Resolución \nde Conflictos ?\nPaso 1: Comprueba el incumplimiento a los APCEC.\nPaso 2: Registra el incumplimiento a los APCEC.\nPaso 3: Analiza la causa raíz.\nPaso 4: Establece la Medida de Resolución de Conflictos; a través de \nla pedagogía del amor y del ejemplo. \nPaso 5: Verifica la eficacia de la Medida de Resolución de Conflictos.\n¿Qué son Medidas de Resolución de Conflictos \nen la institución educativa?\n   Son todas aquellas acciones positivas que lleva a cabo el \nadulto en la escuela para redirigir el comportamiento de las y \nlos estudiantes hacia el cumplimiento de los acuerdos de paz, \nconvivencia escolar y comunitaria; por tanto, sirven de apoyo \nen el proceso de su autorregulación.\n¿Cómo hacer un plan de Medidas de Resolución \nde Conflictos ?\nPaso 1: Comprueba el incumplimiento a los APCEC.\nPaso 2: Registra el incumplimiento a los APCEC.\nPaso 3: Analiza la causa raíz.\nPaso 4: Establece la Medida de Resolución de Conflictos; a través de \nla pedagogía del amor y del ejemplo. \nPaso 5: Verifica la eficacia de la Medida de Resolución de Conflictos."
+    },
+    {
+      "diapositiva": 20,
+      "texto_extraido": "LEY ORGÁNICA PARA LA  PROTECCIÓN DE \nNIÑOS, NIÑAS  Y ADOLESCENTES (LOPNNA)\nIgualdad y no discriminación. (Art. 3)\nCorresponsabilidad. (Art. 4-A)\nParticipación de la sociedad. (Art. 6)\nPrioridad absoluta. (Art. 7)\nInterés superior de NNA. (Art.8)\nGratuidad de las actuaciones. (Art. 9)\nPRINCIPIOS:"
+    },
+    {
+      "diapositiva": 21,
+      "texto_extraido": "ACUERDOS DE PAZ, CONVIVENCIA ESCOLAR Y \nCOMUNITARIA  \nAÑO ESCOLAR 2026-2027.\n LOS ACUERDOS DEBEN SER ADECUADOS SEGÚN SU REALIDAD \nINSTITUCIONAL, CON VIGENCIA DE UN (1) AÑO ESCOLAR.\n DISPOSICIONES GENERALES. (Madres, Padres, Representantes y/o \nresponsables. ESTUDIANTES: DERECHOS, GARANTÍAS Y DEBERES. Se \npueden ejercer MEDIDAS DE RESOLUCIÓN DE CONFLICTOS hacia los \nestudiantes. Esta aplicación debe hacerse en total apego y respeto a los \nderechos y los deberes establecidos tanto en la LOPNNA, LOE Nral. 10 D.T. y \nen la CRBV). \n ACTA DE CONFORMACIÓN DEL COMITÉ INSTITUCIONAL PARA LA PAZ Y \nLA CONVIVENCIA.\n CERTIFICACIÓN DE REVISION DE APCEC POR CDCE MUNICIPAL Y CDCE \nREGIONAL (ZEA ARAGUA).\n RESOLUCIÓN 058 DE LOS CONSEJOS EDUCATIVOS: PREVÉ LA FIGURA DE \nLA ASAMBLEA ESCOLAR COMO MÁXIMA INSTANCIA DE PARTICIPACIÓN, \nDELIBERACIÓN Y TOMA DE DECISIONES DEL CONSEJO EDUCATIVO."
+    },
+    {
+      "diapositiva": 22,
+      "texto_extraido": "Es necesaria  la aplicación del debido \nproceso y del interés superior del niño, niña y \nadolescente, como principios que deben \nobservarse en los procedimientos disciplinarios \nque tienen lugar en las instituciones educativas, \ngenerando una obligación para éstos en orden \npara aplicar los Acuerdos De Paz, Convivencia  \nEscolar Y Comunitaria, bajo criterios de igualdad, \nadoptando medidas pedagógicas y psicosociales \nque se adscriban a un proceso formativo y no \nnecesariamente sancionatorio."
+    },
+    {
+      "diapositiva": 23,
+      "texto_extraido": ""
+    },
+    {
+      "diapositiva": 24,
+      "texto_extraido": ""
+    },
+    {
+      "diapositiva": 25,
+      "texto_extraido": "\"El maestro de niños debe ser sabio, \nilustrado, filósofo y comunicativo, \nporque su oficio es formar hombres \npara la sociedad\".\nSimón Rodríguez."
+    }
+  ]
+}
