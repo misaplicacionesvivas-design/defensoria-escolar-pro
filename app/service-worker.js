@@ -1,8 +1,8 @@
-// ============================================================
-// DEFENSORÍA ESCOLAR PRO - Service Worker (PWA Offline)
+﻿// ============================================================
+// DEFENSORÃA ESCOLAR PRO - Service Worker (PWA Offline)
 // ============================================================
 
-const CACHE_VERSION = 'dep-v1.6.1';
+const CACHE_VERSION = 'dep-v99.6.1';
 const ARCHIVOS_CACHE = [
   './',
   './index.html',
@@ -20,14 +20,14 @@ const ARCHIVOS_CACHE = [
   './icons/icon-512.png',
 ];
 
-// Instalación: pre-cachear todos los recursos
+// InstalaciÃ³n: pre-cachear todos los recursos
 self.addEventListener('install', (event) => {
   event.waitUntil(
     caches.open(CACHE_VERSION).then((cache) => {
       return cache.addAll(ARCHIVOS_CACHE.map(url => {
         return new Request(url, { cache: 'reload' });
       })).catch((err) => {
-        // Continuar aunque algún recurso falle (ej. logo)
+        // Continuar aunque algÃºn recurso falle (ej. logo)
         console.warn('Cache install parcial:', err);
         return cache.addAll(ARCHIVOS_CACHE.filter(u => !u.includes('..')));
       });
@@ -35,7 +35,7 @@ self.addEventListener('install', (event) => {
   );
 });
 
-// Activación: limpiar cachés antiguas
+// ActivaciÃ³n: limpiar cachÃ©s antiguas
 self.addEventListener('activate', (event) => {
   event.waitUntil(
     caches.keys().then((keys) =>
@@ -59,14 +59,14 @@ self.addEventListener('fetch', (event) => {
         if (!response || response.status !== 200 || response.type === 'opaque') {
           return response;
         }
-        // Guardar en caché la nueva respuesta
+        // Guardar en cachÃ© la nueva respuesta
         const responseClone = response.clone();
         caches.open(CACHE_VERSION).then((cache) => {
           cache.put(event.request, responseClone);
         });
         return response;
       }).catch(() => {
-        // Fallback offline para navegación
+        // Fallback offline para navegaciÃ³n
         if (event.request.destination === 'document') {
           return caches.match('./index.html');
         }
@@ -74,3 +74,4 @@ self.addEventListener('fetch', (event) => {
     })
   );
 });
+
