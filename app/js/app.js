@@ -1,6 +1,6 @@
-﻿// ============================================================
-// DEFENSORÃA ESCOLAR PRO - Controlador Principal de la App
-// CodificaciÃ³n UTF-8 | PWA Offline | Venezuela
+// ============================================================
+// DEFENSORÍA ESCOLAR PRO - Controlador Principal de la App
+// Codificación UTF-8 | PWA Offline | Venezuela
 // ============================================================
 
 (function() {
@@ -45,7 +45,7 @@
     if (tipo !== 'normal') sb.classList.add(tipo);
 
     // Iconos por tipo
-    const iconos = { exito: 'âœ… ', error: 'âŒ ', info: 'â„¹ï¸ ', normal: '' };
+    const iconos = { exito: '✅ ', error: '❌ ', info: 'ℹ️ ', normal: '' };
     sb.textContent = (iconos[tipo] || '') + mensaje;
 
     clearTimeout(sb._timer);
@@ -62,7 +62,7 @@
       .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
       .replace(/(^|[\s(])\*([^*\n]+?)\*/g, '$1<em>$2</em>')
       .replace(/`([^`]+)`/g, '<code>$1</code>')
-      .replace(/^\s{0,4}[â€¢*-]\s+(.+)$/gm, '<div class="chat-md-item"><span class="chat-md-dot">â€¢</span><span>$1</span></div>')
+      .replace(/^\s{0,4}[•*-]\s+(.+)$/gm, '<div class="chat-md-item"><span class="chat-md-dot">•</span><span>$1</span></div>')
       .replace(/^\s{0,4}(\d+[.)])\s+(.+)$/gm, '<div class="chat-md-item"><span class="chat-md-num">$1</span><span>$2</span></div>')
       .replace(/\n{2,}/g, '<br><br>')
       .replace(/\n/g, '<br>')
@@ -81,7 +81,7 @@
   }
 
   /* =========================================================
-     DETECCIÃ“N ONLINE / OFFLINE Y BASE LEGAL LOCAL
+     DETECCIÓN ONLINE / OFFLINE Y BASE LEGAL LOCAL
      ========================================================= */
   const EstadoRed = {
     online: typeof navigator !== 'undefined' ? navigator.onLine !== false : true,
@@ -92,16 +92,16 @@
     const online = EstadoRed.online;
     const stats = window.BaseLegal ? window.BaseLegal.resumenEstadisticas() : null;
     const detalleBase = stats
-      ? `Base Legal Offline (${stats.totalRegistros} guÃ­as Â· ${stats.pesoLocalKB} KB)`
+      ? `Base Legal Offline (${stats.totalRegistros} guías · ${stats.pesoLocalKB} KB)`
       : 'Base Legal Offline activa';
 
     return `
 <div class="estado-red-banner ${online ? 'online' : 'offline'}">
   <div>
-    <strong>${online ? 'ðŸŸ¢ Conectado a Internet' : 'ðŸŸ  Modo Sin Internet (Offline)'}</strong>
-    <div style="font-size:0.76rem;opacity:0.88;margin-top:2px;">${escaparHTML(detalleBase)} Â· 100% operativa sin red</div>
+    <strong>${online ? '🟢 Conectado a Internet' : '🟠 Modo Sin Internet (Offline)'}</strong>
+    <div style="font-size:0.76rem;opacity:0.88;margin-top:2px;">${escaparHTML(detalleBase)} · 100% operativa sin red</div>
   </div>
-  <button class="btn btn-sm" style="width:auto;background:var(--color-primario);color:#fff;flex-shrink:0;" onclick="UI.abrirBibliotecaLegal()">ðŸ“š Base Legal</button>
+  <button class="btn btn-sm" style="width:auto;background:var(--color-primario);color:#fff;flex-shrink:0;" onclick="UI.abrirBibliotecaLegal()">📚 Base Legal</button>
 </div>`;
   }
 
@@ -114,10 +114,10 @@
     const badge = $('#badge-conexion');
     if (badge) {
       badge.className = `badge-conexion ${estaOnline ? 'online' : 'offline'}`;
-      badge.textContent = estaOnline ? 'ðŸŸ¢ Online' : 'ðŸŸ  Offline';
+      badge.textContent = estaOnline ? '🟢 Online' : '🟠 Offline';
       badge.title = estaOnline
-        ? 'ConexiÃ³n activa Â· CachÃ© offline sincronizada'
-        : 'Sin conexiÃ³n a internet Â· Base legal LOPNNA/LOE/RedacciÃ³n y Actas disponibles offline';
+        ? 'Conexión activa · Caché offline sincronizada'
+        : 'Sin conexión a internet · Base legal LOPNNA/LOE/Redacción y Actas disponibles offline';
     }
 
     const bannerInicio = $('#inicio-estado-red');
@@ -128,15 +128,15 @@
     const perfilRed = $('#perfil-estado-red');
     if (perfilRed) {
       perfilRed.innerHTML = estaOnline
-        ? '<span style="color:#059669;font-weight:700;">ðŸŸ¢ Online (ConexiÃ³n disponible)</span>'
-        : '<span style="color:#d97706;font-weight:700;">ðŸŸ  Offline (Trabajando sin internet)</span>';
+        ? '<span style="color:#059669;font-weight:700;">🟢 Online (Conexión disponible)</span>'
+        : '<span style="color:#d97706;font-weight:700;">🟠 Offline (Trabajando sin internet)</span>';
     }
 
     if (notificar && cambio) {
       mostrarSnackbar(
         estaOnline
-          ? 'ðŸŸ¢ ConexiÃ³n a internet restablecida.'
-          : 'ðŸŸ  Sin internet: Modo Offline activo (Actas y Base Legal disponibles).'
+          ? '🟢 Conexión a internet restablecida.'
+          : '🟠 Sin internet: Modo Offline activo (Actas y Base Legal disponibles).'
       );
     }
 
@@ -152,7 +152,7 @@
   }
 
   /* =========================================================
-     INICIALIZACIÃ“N
+     INICIALIZACIÓN
      ========================================================= */
   function inicializar() {
     inicializarDeteccionRed();
@@ -192,7 +192,7 @@
   }
 
   /* =========================================================
-     PANTALLA DE ACTIVACIÃ“N
+     PANTALLA DE ACTIVACIÓN
      ========================================================= */
   function mostrarPantallaActivacion() {
     const el = $('#pantalla-activacion');
@@ -211,7 +211,7 @@
 
     const codigo = input.value.trim();
     if (!codigo) {
-      mostrarErrorActivacion('Por favor ingresa un cÃ³digo de activaciÃ³n.');
+      mostrarErrorActivacion('Por favor ingresa un código de activación.');
       return;
     }
 
@@ -220,8 +220,8 @@
       ocultarPantallaActivacion();
       mostrarSnackbar(
         resultado.tipo === 'prueba'
-          ? 'âœ¨ PerÃ­odo de prueba de 7 dÃ­as activado'
-          : 'ðŸŽ‰ Licencia Anual activada. Â¡Bienvenido(a)!',
+          ? '✨ Período de prueba de 7 días activado'
+          : '🎉 Licencia Anual activada. ¡Bienvenido(a)!',
         'exito', 4000
       );
       verificarEstadoApp();
@@ -250,15 +250,15 @@
     const mensaje = el.querySelector('.bloqueada-mensaje');
 
     if (motivo === 'reloj') {
-      if (titulo) titulo.textContent = 'âš ï¸ Fecha del Dispositivo Incorrecta';
-      if (mensaje) mensaje.innerHTML = 'Se ha detectado un cambio irregular en la fecha del dispositivo.<br><br><strong>Corrige la fecha y hora de tu telÃ©fono</strong> a la fecha actual y vuelve a abrir la aplicaciÃ³n, o comunÃ­cate con el desarrollador.';
+      if (titulo) titulo.textContent = '⚠️ Fecha del Dispositivo Incorrecta';
+      if (mensaje) mensaje.innerHTML = 'Se ha detectado un cambio irregular en la fecha del dispositivo.<br><br><strong>Corrige la fecha y hora de tu teléfono</strong> a la fecha actual y vuelve a abrir la aplicación, o comunícate con el desarrollador.';
     } else {
       const info = Licencias.obtenerInfo();
       const esPrueba = info.tipo === 'prueba';
-      if (titulo) titulo.textContent = esPrueba ? 'â° PerÃ­odo de Prueba Vencido' : 'ðŸ“… Licencia Vencida';
+      if (titulo) titulo.textContent = esPrueba ? '⏰ Período de Prueba Vencido' : '📅 Licencia Vencida';
       if (mensaje) mensaje.innerHTML = esPrueba
-        ? `Tu perÃ­odo de prueba gratuita de <strong>7 dÃ­as</strong> ha vencido.<br><br>Para continuar usando DefensorÃ­a Escolar Pro, adquiere tu <strong>Licencia Anual</strong>.`
-        : `Tu licencia anual venciÃ³ el <strong>${Licencias.formatearFecha(info.fin)}</strong>.<br><br>Renueva tu licencia para seguir protegiendo los derechos de tus estudiantes.`;
+        ? `Tu período de prueba gratuita de <strong>7 días</strong> ha vencido.<br><br>Para continuar usando Defensoría Escolar Pro, adquiere tu <strong>Licencia Anual</strong>.`
+        : `Tu licencia anual venció el <strong>${Licencias.formatearFecha(info.fin)}</strong>.<br><br>Renueva tu licencia para seguir protegiendo los derechos de tus estudiantes.`;
     }
 
     el.style.display = motivo === 'reloj' ? 'flex' : 'flex';
@@ -270,7 +270,7 @@
     const resultado = Licencias.activar(input.value.trim());
     if (resultado.ok) {
       $('#pantalla-bloqueada').style.display = 'none';
-      mostrarSnackbar('ðŸŽ‰ Licencia renovada exitosamente.', 'exito', 4000);
+      mostrarSnackbar('🎉 Licencia renovada exitosamente.', 'exito', 4000);
       verificarEstadoApp();
     } else {
       mostrarSnackbar(resultado.mensaje, 'error');
@@ -308,7 +308,7 @@
       const dias = Licencias.diasRestantes();
       banner.style.display = 'flex';
       banner.querySelector('.banner-texto').textContent =
-        `VersiÃ³n de Prueba â€” ${dias} dÃ­a${dias !== 1 ? 's' : ''} restante${dias !== 1 ? 's' : ''}`;
+        `Versión de Prueba — ${dias} día${dias !== 1 ? 's' : ''} restante${dias !== 1 ? 's' : ''}`;
       header.classList.add('con-banner');
       contenido.classList.add('con-banner');
     } else {
@@ -339,7 +339,7 @@
   }
 
   /* =========================================================
-     NAVEGACIÃ“N INFERIOR
+     NAVEGACIÓN INFERIOR
      ========================================================= */
   function navegarA(pantalla, opciones = {}) {
     if (pantalla === 'actas' && !opciones.mantenerExpediente) {
@@ -364,7 +364,7 @@
 
     Estado.pantallaActual = pantalla;
 
-    // Renderizar contenido dinÃ¡mico
+    // Renderizar contenido dinámico
     switch (pantalla) {
       case 'inicio':      renderizarInicio();             break;
       case 'expedientes': renderizarExpedientes();        break;
@@ -398,12 +398,12 @@
 
     container.innerHTML = `
 <div class="dashboard-bienvenida">
-  <img src="./icons/logo_defensoria.png" alt="DefensorÃ­a Escolar Pro" class="portada-logo" onerror="this.onerror=null;this.src='./icons/logo_defensoria.jpeg'">
+  <img src="./icons/logo_defensoria.png" alt="Defensoría Escolar Pro" class="portada-logo" onerror="this.onerror=null;this.src='./icons/logo_defensoria.jpeg'">
   <div class="dashboard-bienvenida-texto">
-    <h2>Buenos dÃ­as, Defensor(a) ðŸ‘‹</h2>
+    <h2>Buenos días, Defensor(a) 👋</h2>
     <p>${escaparHTML(cfg.defensorNombre || 'Configura tu perfil')}</p>
     <p style="margin-top:6px;font-size:0.78rem;opacity:0.85;">
-      ${escaparHTML(cfg.nombre || 'InstituciÃ³n sin configurar')}${cfg.estado ? ' Â· ' + escaparHTML(cfg.estado) : ''}
+      ${escaparHTML(cfg.nombre || 'Institución sin configurar')}${cfg.estado ? ' · ' + escaparHTML(cfg.estado) : ''}
     </p>
   </div>
 </div>
@@ -429,34 +429,34 @@
   </div>
 </div>
 
-<h3 style="font-size:0.82rem;font-weight:800;text-transform:uppercase;letter-spacing:0.5px;color:var(--color-texto-claro);margin-bottom:12px;">Acciones RÃ¡pidas</h3>
+<h3 style="font-size:0.82rem;font-weight:800;text-transform:uppercase;letter-spacing:0.5px;color:var(--color-texto-claro);margin-bottom:12px;">Acciones Rápidas</h3>
 <div class="acciones-rapidas">
   <div class="accion-rapida" onclick="UI.nuevoExpediente()">
-    <div class="icono">ðŸ“‚</div>
+    <div class="icono">📂</div>
     <div class="texto">Nuevo Expediente</div>
   </div>
   <div class="accion-rapida" onclick="UI.navegarA('archivo')">
-    <div class="icono">ðŸ—‚ï¸</div>
-    <div class="texto">Archivo por CÃ©dula</div>
+    <div class="icono">🗂️</div>
+    <div class="texto">Archivo por Cédula</div>
   </div>
   <div class="accion-rapida" onclick="UI.navegarA('actas')">
-    <div class="icono">ðŸ“„</div>
+    <div class="icono">📄</div>
     <div class="texto">Generar Acta</div>
   </div>
   <div class="accion-rapida" onclick="UI.navegarA('chatbot')">
-    <div class="icono">ðŸ¤–</div>
+    <div class="icono">🤖</div>
     <div class="texto">Asistente Legal</div>
   </div>
 </div>
-<button class="btn btn-outline mb-16" onclick="UI.mostrarConfigInstitucional(false)" style="font-size:0.85rem;">âš™ï¸ ConfiguraciÃ³n Institucional</button>
+<button class="btn btn-outline mb-16" onclick="UI.mostrarConfigInstitucional(false)" style="font-size:0.85rem;">⚙️ Configuración Institucional</button>
 
 ${stats.total > 0 ? `
-<h3 style="font-size:0.82rem;font-weight:800;text-transform:uppercase;letter-spacing:0.5px;color:var(--color-texto-claro);margin-bottom:12px;">Ãšltimos Expedientes</h3>
+<h3 style="font-size:0.82rem;font-weight:800;text-transform:uppercase;letter-spacing:0.5px;color:var(--color-texto-claro);margin-bottom:12px;">Últimos Expedientes</h3>
 ${DB.Expedientes.listar().slice(0, 3).map(e => expedienteItemHTML(e)).join('')}
-<button class="btn btn-outline mt-12" onclick="UI.navegarA('expedientes')" style="font-size:0.85rem;">Ver todos los expedientes â†’</button>
+<button class="btn btn-outline mt-12" onclick="UI.navegarA('expedientes')" style="font-size:0.85rem;">Ver todos los expedientes →</button>
 ` : `
 <div class="estado-vacio" style="padding:28px 0;">
-  <span class="vacio-icono">ðŸ“‹</span>
+  <span class="vacio-icono">📋</span>
   <div class="vacio-titulo">Sin expedientes registrados</div>
   <div class="vacio-desc">Comienza registrando el primer caso de un estudiante.</div>
   <button class="btn btn-primario" style="max-width:280px;margin:0 auto;" onclick="UI.nuevoExpediente()">+ Nuevo Expediente</button>
@@ -466,8 +466,8 @@ ${DB.Expedientes.listar().slice(0, 3).map(e => expedienteItemHTML(e)).join('')}
 <div style="margin-top:16px;padding:12px 16px;background:#f8fafc;border-radius:12px;border:1px solid #e2e8f0;">
   <div style="font-size:0.75rem;color:var(--color-texto-claro);font-weight:600;">LICENCIA ACTIVA</div>
   <div style="font-size:0.88rem;font-weight:700;color:var(--color-texto);margin-top:2px;">
-    ${licInfo.tipo === 'prueba' ? 'ðŸ• PerÃ­odo de Prueba' : 'âœ… Licencia Anual'} 
-    â€” ${diasRestantes} dÃ­a${diasRestantes !== 1 ? 's' : ''} restante${diasRestantes !== 1 ? 's' : ''}
+    ${licInfo.tipo === 'prueba' ? '🕐 Período de Prueba' : '✅ Licencia Anual'} 
+    — ${diasRestantes} día${diasRestantes !== 1 ? 's' : ''} restante${diasRestantes !== 1 ? 's' : ''}
   </div>
 </div>`;
   }
@@ -492,10 +492,10 @@ ${DB.Expedientes.listar().slice(0, 3).map(e => expedienteItemHTML(e)).join('')}
     if (expedientes.length > 0) {
       container.innerHTML = expedientes.map(e => expedienteItemHTML(e)).join('');
     } else if (Estado.filtroTexto || (Estado.filtroEstado && Estado.filtroEstado !== 'Todos')) {
-      container.innerHTML = `<div class="estado-vacio" style="padding:28px 0;"><span class="vacio-icono">ðŸ“‹</span><div class="vacio-titulo">Sin expedientes que coincidan</div><div class="vacio-desc">Prueba cambiando el filtro o el tÃ©rmino de bÃºsqueda.</div></div>`;
+      container.innerHTML = `<div class="estado-vacio" style="padding:28px 0;"><span class="vacio-icono">📋</span><div class="vacio-titulo">Sin expedientes que coincidan</div><div class="vacio-desc">Prueba cambiando el filtro o el término de búsqueda.</div></div>`;
     } else {
       container.innerHTML = `<div class="estado-vacio">
-        <span class="vacio-icono">ðŸ“‚</span>
+        <span class="vacio-icono">📂</span>
         <div class="vacio-titulo">No hay expedientes</div>
         <div class="vacio-desc">Registra el primer caso haciendo clic en "Nuevo".</div>
       </div>`;
@@ -513,8 +513,8 @@ ${DB.Expedientes.listar().slice(0, 3).map(e => expedienteItemHTML(e)).join('')}
 </div>
 
 <div class="barra-busqueda">
-  <span class="icono-buscar">ðŸ”</span>
-  <input type="text" placeholder="Buscar por nombre, grado o cÃ©dula..." id="input-busqueda-exp" value="${escaparHTML(Estado.filtroTexto)}" oninput="UI.filtrarExpedientes(this.value)">
+  <span class="icono-buscar">🔍</span>
+  <input type="text" placeholder="Buscar por nombre, grado o cédula..." id="input-busqueda-exp" value="${escaparHTML(Estado.filtroTexto)}" oninput="UI.filtrarExpedientes(this.value)">
 </div>
 
 <div style="display:flex;gap:8px;margin-bottom:16px;overflow-x:auto;padding-bottom:4px;">
@@ -536,20 +536,20 @@ ${DB.Expedientes.listar().slice(0, 3).map(e => expedienteItemHTML(e)).join('')}
     };
     const iniciales = (exp.nombreEstudiante || 'NN').split(' ').slice(0, 2).map(n => n[0] || '').join('').toUpperCase();
     const fecha = DB.formatearFechaCorta(exp.fechaApertura);
-    const edadTexto = exp.edadEstudiante ? ` Â· ${exp.edadEstudiante} aÃ±os` : '';
+    const edadTexto = exp.edadEstudiante ? ` · ${exp.edadEstudiante} años` : '';
 
     return `
 <div class="expediente-item" onclick="UI.verExpediente('${exp.id}')">
   <div class="expediente-avatar">${iniciales}</div>
   <div class="expediente-info">
     <div class="expediente-nombre">${escaparHTML(exp.nombreEstudiante || 'Sin nombre')}</div>
-    <div class="expediente-detalle">${exp.cedulaEstudiante ? escaparHTML(exp.cedulaEstudiante) + ' Â· ' : ''}${escaparHTML(exp.gradoSeccion || 'â€”')}${edadTexto}</div>
+    <div class="expediente-detalle">${exp.cedulaEstudiante ? escaparHTML(exp.cedulaEstudiante) + ' · ' : ''}${escaparHTML(exp.gradoSeccion || '—')}${edadTexto}</div>
     <div class="expediente-detalle" style="margin-top:2px;font-style:italic;">${escaparHTML((exp.motivo || '').substring(0, 60))}${exp.motivo && exp.motivo.length > 60 ? '...' : ''}</div>
   </div>
   <div class="expediente-meta">
     <span class="badge ${badgeClases[exp.estado] || 'badge-abierto'}">${escaparHTML(exp.estado)}</span>
     <span class="expediente-fecha">${fecha}</span>
-    ${exp.bitacora && exp.bitacora.length > 0 ? `<span style="font-size:0.7rem;color:var(--color-texto-claro);">ðŸ“ ${exp.bitacora.length} nota${exp.bitacora.length>1?'s':''}</span>` : ''}
+    ${exp.bitacora && exp.bitacora.length > 0 ? `<span style="font-size:0.7rem;color:var(--color-texto-claro);">📝 ${exp.bitacora.length} nota${exp.bitacora.length>1?'s':''}</span>` : ''}
   </div>
 </div>`;
   }
@@ -575,8 +575,8 @@ ${DB.Expedientes.listar().slice(0, 3).map(e => expedienteItemHTML(e)).join('')}
 <div id="modal-nuevo-expediente" class="modal-overlay" onclick="if(event.target===this)cerrarModal('modal-nuevo-expediente')">
   <div class="modal-contenido">
     <div class="modal-handle"></div>
-    <button class="modal-cerrar" onclick="cerrarModal('modal-nuevo-expediente')">âœ•</button>
-    <div class="modal-titulo">ðŸ“‚ ${esEdicion ? 'Editar' : 'Nuevo'} Expediente</div>
+    <button class="modal-cerrar" onclick="cerrarModal('modal-nuevo-expediente')">✕</button>
+    <div class="modal-titulo">📂 ${esEdicion ? 'Editar' : 'Nuevo'} Expediente</div>
 
     <div class="form-grupo">
       <label class="form-label">Nombre del Estudiante <span class="requerido">*</span></label>
@@ -584,17 +584,17 @@ ${DB.Expedientes.listar().slice(0, 3).map(e => expedienteItemHTML(e)).join('')}
     </div>
     <div class="form-fila">
       <div class="form-grupo">
-        <label class="form-label">Edad (aÃ±os) <span class="requerido">*</span></label>
+        <label class="form-label">Edad (años) <span class="requerido">*</span></label>
         <input class="form-control" id="exp-edad" type="number" min="3" max="20" placeholder="Ej: 13" value="${esEdicion ? escaparHTML(expediente.edadEstudiante) : ''}">
       </div>
       <div class="form-grupo">
-        <label class="form-label">CÃ©dula / ID</label>
+        <label class="form-label">Cédula / ID</label>
         <input class="form-control" id="exp-cedula" placeholder="V-00000000" value="${esEdicion ? escaparHTML(expediente.cedulaEstudiante) : ''}">
       </div>
     </div>
     <div class="form-grupo">
-      <label class="form-label">Grado y SecciÃ³n <span class="requerido">*</span></label>
-      <input class="form-control" id="exp-grado" placeholder="Ej: 3er AÃ±o, SecciÃ³n A" value="${esEdicion ? escaparHTML(expediente.gradoSeccion) : ''}">
+      <label class="form-label">Grado y Sección <span class="requerido">*</span></label>
+      <input class="form-control" id="exp-grado" placeholder="Ej: 3er Año, Sección A" value="${esEdicion ? escaparHTML(expediente.gradoSeccion) : ''}">
     </div>
 
     <div class="separador"></div>
@@ -610,18 +610,18 @@ ${DB.Expedientes.listar().slice(0, 3).map(e => expedienteItemHTML(e)).join('')}
         <input class="form-control" id="exp-rep-cedula" placeholder="V-00000000" value="${esEdicion ? escaparHTML(expediente.cedulaRepresentante) : ''}">
       </div>
       <div class="form-grupo">
-        <label class="form-label">TelÃ©fono</label>
+        <label class="form-label">Teléfono</label>
         <input class="form-control" id="exp-rep-tel" type="tel" placeholder="04xx-0000000" value="${esEdicion ? escaparHTML(expediente.telefonoRepresentante) : ''}">
       </div>
     </div>
 
     <div class="separador"></div>
     <div class="form-grupo">
-      <label class="form-label">Motivo / SituaciÃ³n <span class="requerido">*</span></label>
+      <label class="form-label">Motivo / Situación <span class="requerido">*</span></label>
       <input class="form-control" id="exp-motivo" placeholder="Ej: Acoso escolar, inasistencia reiterada..." value="${esEdicion ? escaparHTML(expediente.motivo) : ''}">
     </div>
     <div class="form-grupo">
-      <label class="form-label">DescripciÃ³n Detallada</label>
+      <label class="form-label">Descripción Detallada</label>
       <textarea class="form-control" id="exp-descripcion" rows="4" placeholder="Describe los hechos de forma objetiva...">${esEdicion ? escaparHTML(expediente.descripcion) : ''}</textarea>
     </div>
 
@@ -636,7 +636,7 @@ ${DB.Expedientes.listar().slice(0, 3).map(e => expedienteItemHTML(e)).join('')}
     </div>` : ''}
 
     <button class="btn btn-primario mt-16" onclick="UI.guardarExpediente(${esEdicion ? `'${expediente.id}'` : 'null'})">
-      ${esEdicion ? 'ðŸ’¾ Guardar Cambios' : 'ðŸ“‚ Crear Expediente'}
+      ${esEdicion ? '💾 Guardar Cambios' : '📂 Crear Expediente'}
     </button>
   </div>
 </div>`;
@@ -682,7 +682,7 @@ ${DB.Expedientes.listar().slice(0, 3).map(e => expedienteItemHTML(e)).join('')}
   }
 
   /* =========================================================
-     VER EXPEDIENTE (Detalle + BitÃ¡cora)
+     VER EXPEDIENTE (Detalle + Bitácora)
      ========================================================= */
   function verExpediente(id) {
     const exp = DB.Expedientes.obtener(id);
@@ -702,31 +702,31 @@ ${DB.Expedientes.listar().slice(0, 3).map(e => expedienteItemHTML(e)).join('')}
 
     const edad = parseInt(exp.edadEstudiante || '0', 10);
     const alertaEdad = edad > 0 ? (edad < 14
-      ? `<div style="background:#fef3c7;border:1px solid #f59e0b;border-radius:10px;padding:10px 12px;margin-bottom:12px;font-size:0.82rem;"><strong>âš–ï¸ Menor de 14 aÃ±os:</strong> RemisiÃ³n exclusiva al CPNNA (Art. 532 LOPNNA)</div>`
-      : `<div style="background:#fee2e2;border:1px solid #fca5a5;border-radius:10px;padding:10px 12px;margin-bottom:12px;font-size:0.82rem;"><strong>âš–ï¸ 14 aÃ±os o mÃ¡s:</strong> Puede aplicar Sistema Penal del Adolescente (Arts. 531-533 LOPNNA) â†’ CPNNA + FiscalÃ­a</div>`
+      ? `<div style="background:#fef3c7;border:1px solid #f59e0b;border-radius:10px;padding:10px 12px;margin-bottom:12px;font-size:0.82rem;"><strong>⚖️ Menor de 14 años:</strong> Remisión exclusiva al CPNNA (Art. 532 LOPNNA)</div>`
+      : `<div style="background:#fee2e2;border:1px solid #fca5a5;border-radius:10px;padding:10px 12px;margin-bottom:12px;font-size:0.82rem;"><strong>⚖️ 14 años o más:</strong> Puede aplicar Sistema Penal del Adolescente (Arts. 531-533 LOPNNA) → CPNNA + Fiscalía</div>`
     ) : '';
 
     const bitacoraHTML = exp.bitacora && exp.bitacora.length > 0
       ? exp.bitacora.map(b => `
 <div class="bitacora-item">
   <div class="bitacora-punto"></div>
-  <div class="bitacora-fecha">${DB.formatearFecha(b.fecha)} Â· ${b.tipo || 'nota'}</div>
+  <div class="bitacora-fecha">${DB.formatearFecha(b.fecha)} · ${b.tipo || 'nota'}</div>
   <div class="bitacora-texto">${b.texto}</div>
 </div>`).join('')
-      : '<p style="font-size:0.85rem;color:var(--color-texto-claro);text-align:center;padding:16px 0;">Sin entradas en la bitÃ¡cora.</p>';
+      : '<p style="font-size:0.85rem;color:var(--color-texto-claro);text-align:center;padding:16px 0;">Sin entradas en la bitácora.</p>';
 
     const html = `
 <div id="${modalId}" class="modal-overlay" onclick="if(event.target===this)UI.cerrarDetalleExpediente()">
   <div class="modal-contenido" style="max-height:95vh;">
     <div class="modal-handle"></div>
-    <button class="modal-cerrar" onclick="UI.cerrarDetalleExpediente()">âœ•</button>
-    <div class="modal-titulo">ðŸ“‚ Expediente</div>
+    <button class="modal-cerrar" onclick="UI.cerrarDetalleExpediente()">✕</button>
+    <div class="modal-titulo">📂 Expediente</div>
 
     <div style="display:flex;align-items:flex-start;gap:12px;margin-bottom:16px;">
       <div class="expediente-avatar" style="width:56px;height:56px;font-size:1.3rem;">${escaparHTML((exp.nombreEstudiante||'NN').split(' ').slice(0,2).map(n=>n[0]||'').join('').toUpperCase())}</div>
       <div>
         <div style="font-size:1.05rem;font-weight:800;color:var(--color-primario);">${escaparHTML(exp.nombreEstudiante)}</div>
-        <div style="font-size:0.85rem;color:var(--color-texto-claro);">${escaparHTML(exp.gradoSeccion)} Â· ${exp.edadEstudiante ? escaparHTML(exp.edadEstudiante) + ' aÃ±os' : 'â€”'}</div>
+        <div style="font-size:0.85rem;color:var(--color-texto-claro);">${escaparHTML(exp.gradoSeccion)} · ${exp.edadEstudiante ? escaparHTML(exp.edadEstudiante) + ' años' : '—'}</div>
         <span id="modal-exp-badge" class="badge ${badgeClases[exp.estado] || 'badge-abierto'}" style="margin-top:4px;display:inline-flex;">${escaparHTML(exp.estado)}</span>
       </div>
     </div>
@@ -734,28 +734,28 @@ ${DB.Expedientes.listar().slice(0, 3).map(e => expedienteItemHTML(e)).join('')}
     ${alertaEdad}
 
     <div class="tarjeta" style="margin-bottom:12px;">
-      <div class="tarjeta-titulo"><span class="icono">â„¹ï¸</span> Datos del Caso</div>
+      <div class="tarjeta-titulo"><span class="icono">ℹ️</span> Datos del Caso</div>
       <div style="font-size:0.85rem;line-height:1.8;">
-        <strong>Motivo:</strong> ${exp.motivo || 'â€”'}<br>
-        <strong>DescripciÃ³n:</strong> ${exp.descripcion || 'â€”'}<br>
+        <strong>Motivo:</strong> ${exp.motivo || '—'}<br>
+        <strong>Descripción:</strong> ${exp.descripcion || '—'}<br>
         <strong>Apertura:</strong> ${DB.formatearFecha(exp.fechaApertura)}<br>
-        <strong>Representante:</strong> ${exp.nombreRepresentante || 'â€”'} ${exp.telefonoRepresentante ? 'Â· Tel: ' + exp.telefonoRepresentante : ''}
+        <strong>Representante:</strong> ${exp.nombreRepresentante || '—'} ${exp.telefonoRepresentante ? '· Tel: ' + exp.telefonoRepresentante : ''}
       </div>
     </div>
 
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:16px;">
-      <button class="btn btn-outline btn-sm" onclick="UI.editarExpediente('${exp.id}')">âœï¸ Editar</button>
-      <button class="btn btn-outline btn-sm" onclick="UI.generarActaDesdeExpediente('${exp.id}')">ðŸ“„ Generar Acta</button>
+      <button class="btn btn-outline btn-sm" onclick="UI.editarExpediente('${exp.id}')">✏️ Editar</button>
+      <button class="btn btn-outline btn-sm" onclick="UI.generarActaDesdeExpediente('${exp.id}')">📄 Generar Acta</button>
     </div>
 
     <div class="tarjeta" style="margin-bottom:12px;">
-      <div class="tarjeta-titulo"><span class="icono">ðŸ“</span> BitÃ¡cora de Seguimiento</div>
+      <div class="tarjeta-titulo"><span class="icono">📝</span> Bitácora de Seguimiento</div>
       <div class="form-grupo">
         <select class="form-control" id="tipo-entrada-bitacora" style="margin-bottom:8px;">
-          <option value="nota">ðŸ“ Nota</option>
-          <option value="entrevista">ðŸ—£ï¸ Entrevista</option>
-          <option value="acuerdo">ðŸ¤ Acuerdo</option>
-          <option value="remision">ðŸ“¨ RemisiÃ³n</option>
+          <option value="nota">📝 Nota</option>
+          <option value="entrevista">🗣️ Entrevista</option>
+          <option value="acuerdo">🤝 Acuerdo</option>
+          <option value="remision">📨 Remisión</option>
         </select>
         <textarea class="form-control" id="texto-entrada-bitacora" rows="3" placeholder="Describe lo ocurrido, acuerdos, seguimiento..."></textarea>
         <button class="btn btn-primario mt-8" onclick="UI.agregarBitacora('${exp.id}')">+ Agregar Entrada</button>
@@ -774,7 +774,7 @@ ${DB.Expedientes.listar().slice(0, 3).map(e => expedienteItemHTML(e)).join('')}
           ).join('')}
         </select>
       </label>
-      <button class="btn btn-peligro btn-sm" onclick="UI.eliminarExpediente('${exp.id}')">ðŸ—‘ï¸ Eliminar</button>
+      <button class="btn btn-peligro btn-sm" onclick="UI.eliminarExpediente('${exp.id}')">🗑️ Eliminar</button>
     </div>
   </div>
 </div>`;
@@ -790,16 +790,16 @@ ${DB.Expedientes.listar().slice(0, 3).map(e => expedienteItemHTML(e)).join('')}
 
     const cfg = DB.Config.obtener();
     DB.Expedientes.agregarBitacora(expedienteId, { tipo, texto, autor: cfg.defensorNombre });
-    mostrarSnackbar('Entrada agregada a la bitÃ¡cora.', 'exito');
+    mostrarSnackbar('Entrada agregada a la bitácora.', 'exito');
 
-    // Actualizar lista bitÃ¡cora en el modal
+    // Actualizar lista bitácora en el modal
     const exp = DB.Expedientes.obtener(expedienteId);
     const listaEl = $('#bitacora-lista');
     if (listaEl && exp) {
       listaEl.innerHTML = exp.bitacora.map(b => `
 <div class="bitacora-item">
   <div class="bitacora-punto"></div>
-  <div class="bitacora-fecha">${DB.formatearFecha(b.fecha)} Â· ${b.tipo}</div>
+  <div class="bitacora-fecha">${DB.formatearFecha(b.fecha)} · ${b.tipo}</div>
   <div class="bitacora-texto">${b.texto}</div>
 </div>`).join('');
     }
@@ -836,7 +836,7 @@ ${DB.Expedientes.listar().slice(0, 3).map(e => expedienteItemHTML(e)).join('')}
   }
 
   function eliminarExpediente(id) {
-    if (!confirm('Â¿EstÃ¡s seguro de que deseas eliminar este expediente? Esta acciÃ³n no se puede deshacer.')) return;
+    if (!confirm('¿Estás seguro de que deseas eliminar este expediente? Esta acción no se puede deshacer.')) return;
     DB.Expedientes.eliminar(id);
     Estado.expedienteActual = null;
     cerrarModal('modal-expediente-detalle');
@@ -858,7 +858,7 @@ ${DB.Expedientes.listar().slice(0, 3).map(e => expedienteItemHTML(e)).join('')}
   }
 
   /* =========================================================
-     PANTALLA: ARCHIVO DE EXPEDIENTES POR CÃ‰DULA
+     PANTALLA: ARCHIVO DE EXPEDIENTES POR CÉDULA
      ========================================================= */
   function renderizarArchivoExpedientes() {
     const container = $('#pantalla-archivo');
@@ -867,19 +867,19 @@ ${DB.Expedientes.listar().slice(0, 3).map(e => expedienteItemHTML(e)).join('')}
     container.innerHTML = `
 <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px;">
   <div>
-    <h2 style="font-size:1.1rem;font-weight:800;color:var(--color-primario);">ðŸ—‚ï¸ Archivo de Expedientes</h2>
-    <p style="font-size:0.78rem;color:var(--color-texto-claro);">Carpetas organizadas por CÃ©dula del Estudiante</p>
+    <h2 style="font-size:1.1rem;font-weight:800;color:var(--color-primario);">🗂️ Archivo de Expedientes</h2>
+    <p style="font-size:0.78rem;color:var(--color-texto-claro);">Carpetas organizadas por Cédula del Estudiante</p>
   </div>
 </div>
 
 <div class="respaldo-barra">
-  <button class="btn btn-outline btn-sm" onclick="UI.exportarRespaldoExpedientes()" style="width:100%;">ðŸ’¾ Exportar Respaldo</button>
-  <button class="btn btn-outline btn-sm" onclick="UI.abrirImportarRespaldo()" style="width:100%;">ðŸ“¥ Importar Respaldo</button>
+  <button class="btn btn-outline btn-sm" onclick="UI.exportarRespaldoExpedientes()" style="width:100%;">💾 Exportar Respaldo</button>
+  <button class="btn btn-outline btn-sm" onclick="UI.abrirImportarRespaldo()" style="width:100%;">📥 Importar Respaldo</button>
 </div>
 
 <div class="barra-busqueda">
-  <span class="icono-buscar">ðŸ”</span>
-  <input type="text" placeholder="Buscar por cÃ©dula o nombre del estudiante..." id="input-busqueda-archivo" value="${escaparHTML(Estado.filtroArchivo)}" oninput="UI.filtrarArchivo(this.value)">
+  <span class="icono-buscar">🔍</span>
+  <input type="text" placeholder="Buscar por cédula o nombre del estudiante..." id="input-busqueda-archivo" value="${escaparHTML(Estado.filtroArchivo)}" oninput="UI.filtrarArchivo(this.value)">
 </div>
 
 <div id="archivo-resumen" style="font-size:0.76rem;font-weight:700;color:var(--color-texto-claro);margin-bottom:12px;"></div>
@@ -902,13 +902,13 @@ ${DB.Expedientes.listar().slice(0, 3).map(e => expedienteItemHTML(e)).join('')}
     const totalActas = carpetas.reduce((acc, c) => acc + c.totalActas, 0);
 
     if (resumenEl) {
-      resumenEl.textContent = `${carpetas.length} carpeta${carpetas.length !== 1 ? 's' : ''} de estudiante${carpetas.length !== 1 ? 's' : ''} Â· ${totalActas} acta${totalActas !== 1 ? 's' : ''} archivada${totalActas !== 1 ? 's' : ''}`;
+      resumenEl.textContent = `${carpetas.length} carpeta${carpetas.length !== 1 ? 's' : ''} de estudiante${carpetas.length !== 1 ? 's' : ''} · ${totalActas} acta${totalActas !== 1 ? 's' : ''} archivada${totalActas !== 1 ? 's' : ''}`;
     }
 
     if (carpetas.length === 0) {
       listaEl.innerHTML = Estado.filtroArchivo
-        ? `<div class="estado-vacio" style="padding:28px 0;"><span class="vacio-icono">ðŸ”</span><div class="vacio-titulo">Sin coincidencias</div><div class="vacio-desc">No hay carpetas para "${escaparHTML(Estado.filtroArchivo)}".</div></div>`
-        : `<div class="estado-vacio" style="padding:28px 0;"><span class="vacio-icono">ðŸ—‚ï¸</span><div class="vacio-titulo">Archivo vacÃ­o</div><div class="vacio-desc">Cada acta guardada o impresa se organizarÃ¡ automÃ¡ticamente en una carpeta por CÃ©dula del Estudiante.</div><button class="btn btn-primario" style="max-width:260px;margin:0 auto;" onclick="UI.navegarA('actas')">ðŸ“„ Generar Primera Acta</button></div>`;
+        ? `<div class="estado-vacio" style="padding:28px 0;"><span class="vacio-icono">🔍</span><div class="vacio-titulo">Sin coincidencias</div><div class="vacio-desc">No hay carpetas para "${escaparHTML(Estado.filtroArchivo)}".</div></div>`
+        : `<div class="estado-vacio" style="padding:28px 0;"><span class="vacio-icono">🗂️</span><div class="vacio-titulo">Archivo vacío</div><div class="vacio-desc">Cada acta guardada o impresa se organizará automáticamente en una carpeta por Cédula del Estudiante.</div><button class="btn btn-primario" style="max-width:260px;margin:0 auto;" onclick="UI.navegarA('actas')">📄 Generar Primera Acta</button></div>`;
       return;
     }
 
@@ -923,18 +923,18 @@ ${DB.Expedientes.listar().slice(0, 3).map(e => expedienteItemHTML(e)).join('')}
       const cedSafe = escaparHTML(c.cedula);
       return `
 <div class="carpeta-expediente" onclick="UI.abrirCarpetaEstudiante('${cedSafe}')">
-  <div class="carpeta-icono">ðŸ“</div>
+  <div class="carpeta-icono">📁</div>
   <div class="expediente-info">
     <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:4px;">
       <span class="carpeta-cedula-chip ${c.esCodigoTemporal ? 'temporal' : ''}">${cedSafe}</span>
-      ${c.esCodigoTemporal ? '<span style="font-size:0.68rem;font-weight:700;color:#b45309;">CÃ³digo temporal</span>' : ''}
+      ${c.esCodigoTemporal ? '<span style="font-size:0.68rem;font-weight:700;color:#b45309;">Código temporal</span>' : ''}
     </div>
     <div class="expediente-nombre">${escaparHTML(c.nombreEstudiante)}</div>
-    <div class="expediente-detalle">${escaparHTML(c.gradoSeccion || 'Sin grado/secciÃ³n')}${c.edadEstudiante ? ' Â· ' + escaparHTML(c.edadEstudiante) + ' aÃ±os' : ''}</div>
+    <div class="expediente-detalle">${escaparHTML(c.gradoSeccion || 'Sin grado/sección')}${c.edadEstudiante ? ' · ' + escaparHTML(c.edadEstudiante) + ' años' : ''}</div>
   </div>
   <div class="expediente-meta">
     <span class="badge ${badgeClases[c.estado] || 'badge-abierto'}">${escaparHTML(c.estado)}</span>
-    <span style="font-size:0.74rem;font-weight:700;color:var(--color-primario);">ðŸ“„ ${c.totalActas} acta${c.totalActas !== 1 ? 's' : ''}</span>
+    <span style="font-size:0.74rem;font-weight:700;color:var(--color-primario);">📄 ${c.totalActas} acta${c.totalActas !== 1 ? 's' : ''}</span>
   </div>
 </div>`;
     }).join('');
@@ -943,7 +943,7 @@ ${DB.Expedientes.listar().slice(0, 3).map(e => expedienteItemHTML(e)).join('')}
   function abrirCarpetaEstudiante(cedula) {
     const carpeta = DB.Archivo.obtenerCarpeta(cedula);
     if (!carpeta) {
-      mostrarSnackbar('No se encontrÃ³ la carpeta del estudiante.', 'error');
+      mostrarSnackbar('No se encontró la carpeta del estudiante.', 'error');
       return;
     }
     Estado.carpetaAbiertaCedula = carpeta.cedula;
@@ -963,31 +963,31 @@ ${DB.Expedientes.listar().slice(0, 3).map(e => expedienteItemHTML(e)).join('')}
       ? carpeta.actas.map((acta, idx) => {
           const fechaTxt = DB.formatearFechaCorta(acta.fecha);
           const horaTxt = acta.fecha ? new Date(acta.fecha).toLocaleTimeString('es-VE', { hour: '2-digit', minute: '2-digit' }) : '';
-          const numTxt = acta.numeroActa ? `NÂ° ${escaparHTML(acta.numeroActa)}` : `#${idx + 1}`;
+          const numTxt = acta.numeroActa ? `N° ${escaparHTML(acta.numeroActa)}` : `#${idx + 1}`;
           return `
 <div class="acta-archivo-item">
   <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:8px;">
     <div>
-      <div style="font-size:0.72rem;font-weight:800;color:var(--color-secundario);">${numTxt} Â· ${fechaTxt}${horaTxt ? ' ' + horaTxt : ''}</div>
+      <div style="font-size:0.72rem;font-weight:800;color:var(--color-secundario);">${numTxt} · ${fechaTxt}${horaTxt ? ' ' + horaTxt : ''}</div>
       <div style="font-size:0.9rem;font-weight:700;color:var(--color-primario);margin-top:2px;">${escaparHTML(acta.titulo || 'Acta')}</div>
       ${acta.motivo ? `<div style="font-size:0.78rem;color:var(--color-texto-claro);margin-top:2px;">${escaparHTML(acta.motivo)}</div>` : ''}
     </div>
   </div>
   <div class="acta-archivo-acciones">
-    <button class="btn btn-outline btn-xs" onclick="UI.abrirActaGuardada('${acta.id}')">ðŸ‘ï¸ Ver / Editar</button>
-    <button class="btn btn-acento btn-xs" onclick="UI.reimprimirActaGuardada('${acta.id}')">ðŸ–¨ï¸ Reimprimir PDF</button>
+    <button class="btn btn-outline btn-xs" onclick="UI.abrirActaGuardada('${acta.id}')">👁️ Ver / Editar</button>
+    <button class="btn btn-acento btn-xs" onclick="UI.reimprimirActaGuardada('${acta.id}')">🖨️ Reimprimir PDF</button>
   </div>
 </div>`;
         }).join('')
-      : `<div class="estado-vacio" style="padding:20px 0;"><span class="vacio-icono">ðŸ“„</span><div class="vacio-titulo">Sin actas guardadas aÃºn</div><div class="vacio-desc">Agrega la primera acta de seguimiento para este estudiante.</div></div>`;
+      : `<div class="estado-vacio" style="padding:20px 0;"><span class="vacio-icono">📄</span><div class="vacio-titulo">Sin actas guardadas aún</div><div class="vacio-desc">Agrega la primera acta de seguimiento para este estudiante.</div></div>`;
 
     const cedSafe = escaparHTML(carpeta.cedula);
     const html = `
 <div id="${modalId}" class="modal-overlay" onclick="if(event.target===this)cerrarModal('${modalId}')">
   <div class="modal-contenido" style="max-height:95vh;">
     <div class="modal-handle"></div>
-    <button class="modal-cerrar" onclick="cerrarModal('${modalId}')">âœ•</button>
-    <div class="modal-titulo">ðŸ—‚ï¸ Carpeta de Expediente</div>
+    <button class="modal-cerrar" onclick="cerrarModal('${modalId}')">✕</button>
+    <div class="modal-titulo">🗂️ Carpeta de Expediente</div>
 
     <div class="tarjeta" style="margin-bottom:12px;">
       <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
@@ -996,13 +996,13 @@ ${DB.Expedientes.listar().slice(0, 3).map(e => expedienteItemHTML(e)).join('')}
       </div>
       <div style="font-size:1.05rem;font-weight:800;color:var(--color-primario);">${escaparHTML(carpeta.nombreEstudiante)}</div>
       <div style="font-size:0.83rem;color:var(--color-texto-claro);margin-top:3px;">
-        ${escaparHTML(carpeta.gradoSeccion || 'Sin grado/secciÃ³n')}${carpeta.edadEstudiante ? ' Â· ' + escaparHTML(carpeta.edadEstudiante) + ' aÃ±os' : ''}
+        ${escaparHTML(carpeta.gradoSeccion || 'Sin grado/sección')}${carpeta.edadEstudiante ? ' · ' + escaparHTML(carpeta.edadEstudiante) + ' años' : ''}
       </div>
       ${carpeta.nombreRepresentante ? `
       <div style="font-size:0.8rem;color:var(--color-texto);margin-top:8px;padding-top:8px;border-top:1px solid #f1f5f9;">
         <strong>Representante:</strong> ${escaparHTML(carpeta.nombreRepresentante)}
-        ${carpeta.cedulaRepresentante ? ` Â· C.I.: ${escaparHTML(carpeta.cedulaRepresentante)}` : ''}
-        ${carpeta.telefonoRepresentante ? ` Â· Tel: ${escaparHTML(carpeta.telefonoRepresentante)}` : ''}
+        ${carpeta.cedulaRepresentante ? ` · C.I.: ${escaparHTML(carpeta.cedulaRepresentante)}` : ''}
+        ${carpeta.telefonoRepresentante ? ` · Tel: ${escaparHTML(carpeta.telefonoRepresentante)}` : ''}
       </div>` : ''}
 
       <div style="margin-top:12px;display:flex;align-items:center;gap:8px;">
@@ -1017,15 +1017,15 @@ ${DB.Expedientes.listar().slice(0, 3).map(e => expedienteItemHTML(e)).join('')}
 
     <div style="display:grid;grid-template-columns:1fr auto;gap:8px;margin-bottom:14px;">
       <button class="btn btn-primario btn-sm" style="width:100%;" onclick="UI.nuevaActaDesdeCarpeta('${cedSafe}', 'entrevista')">
-        âž• Nueva Acta de Seguimiento
+        ➕ Nueva Acta de Seguimiento
       </button>
       <button class="btn btn-outline btn-sm" onclick="UI.mostrarSelectorTipoActaCarpeta('${cedSafe}')">
-        ðŸ“„ Otra Acta
+        📄 Otra Acta
       </button>
     </div>
 
     <div class="tarjeta" style="margin-bottom:8px;">
-      <div class="tarjeta-titulo"><span class="icono">ðŸ“‹</span> Actas en Orden CronolÃ³gico (${carpeta.totalActas})</div>
+      <div class="tarjeta-titulo"><span class="icono">📋</span> Actas en Orden Cronológico (${carpeta.totalActas})</div>
       ${actasHTML}
     </div>
   </div>
@@ -1082,7 +1082,7 @@ ${DB.Expedientes.listar().slice(0, 3).map(e => expedienteItemHTML(e)).join('')}
       esCodigoTemporal: carpeta.esCodigoTemporal,
       nombreEstudiante: carpeta.nombreEstudiante === 'Estudiante sin nombre' ? '' : carpeta.nombreEstudiante,
       edadEstudiante: carpeta.edadEstudiante || '',
-      gradoSeccion: carpeta.gradoSeccion === 'Sin grado/secciÃ³n' ? '' : carpeta.gradoSeccion,
+      gradoSeccion: carpeta.gradoSeccion === 'Sin grado/sección' ? '' : carpeta.gradoSeccion,
       nombreRepresentante: carpeta.nombreRepresentante || '',
       cedulaRepresentante: carpeta.cedulaRepresentante || '',
       telefonoRepresentante: carpeta.telefonoRepresentante || '',
@@ -1102,9 +1102,9 @@ ${DB.Expedientes.listar().slice(0, 3).map(e => expedienteItemHTML(e)).join('')}
 <div id="${modalId}" class="modal-overlay" onclick="if(event.target===this)cerrarModal('${modalId}')">
   <div class="modal-contenido">
     <div class="modal-handle"></div>
-    <button class="modal-cerrar" onclick="cerrarModal('${modalId}')">âœ•</button>
-    <div class="modal-titulo">ðŸ“„ Selecciona el Tipo de Acta</div>
-    <p style="font-size:0.8rem;color:var(--color-texto-claro);margin-bottom:14px;">Se heredarÃ¡n automÃ¡ticamente los datos de la carpeta <strong>${cedSafe}</strong>.</p>
+    <button class="modal-cerrar" onclick="cerrarModal('${modalId}')">✕</button>
+    <div class="modal-titulo">📄 Selecciona el Tipo de Acta</div>
+    <p style="font-size:0.8rem;color:var(--color-texto-claro);margin-bottom:14px;">Se heredarán automáticamente los datos de la carpeta <strong>${cedSafe}</strong>.</p>
     <div class="tipo-acta-grid" style="margin-bottom:0;">
       ${GeneradorActas.TIPOS.map(tipo => `
       <div class="tipo-acta-btn" onclick="UI.nuevaActaDesdeCarpeta('${cedSafe}', '${tipo.id}')">
@@ -1113,7 +1113,7 @@ ${DB.Expedientes.listar().slice(0, 3).map(e => expedienteItemHTML(e)).join('')}
           <div class="acta-titulo">${tipo.titulo}</div>
           <div class="acta-desc">${tipo.descripcion}</div>
         </div>
-        <div style="color:#94a3b8;font-size:1.1rem;">â€º</div>
+        <div style="color:#94a3b8;font-size:1.1rem;">›</div>
       </div>`).join('')}
     </div>
   </div>
@@ -1161,7 +1161,7 @@ ${DB.Expedientes.listar().slice(0, 3).map(e => expedienteItemHTML(e)).join('')}
       panelVP.querySelector('.vista-previa-titulo').textContent = acta.titulo || 'Acta';
       const subEl = $('#vista-previa-subtitulo');
       if (subEl) {
-        subEl.textContent = [cedula || 'Sin cÃ©dula', Estado.actaActual.datos.nombreEstudiante, acta.numeroActa ? `NÂ° ${acta.numeroActa}` : ''].filter(Boolean).join(' Â· ');
+        subEl.textContent = [cedula || 'Sin cédula', Estado.actaActual.datos.nombreEstudiante, acta.numeroActa ? `N° ${acta.numeroActa}` : ''].filter(Boolean).join(' · ');
       }
       if (imprimirInmediato) {
         setTimeout(() => imprimirActa(), 200);
@@ -1190,20 +1190,20 @@ ${DB.Expedientes.listar().slice(0, 3).map(e => expedienteItemHTML(e)).join('')}
     container.innerHTML = `
 <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:16px;">
   <h2 style="font-size:1.1rem;font-weight:800;color:var(--color-primario);">Generador de Actas</h2>
-  <button class="btn btn-outline btn-xs" onclick="UI.navegarA('archivo')">ðŸ—‚ï¸ Ver Archivo</button>
+  <button class="btn btn-outline btn-xs" onclick="UI.navegarA('archivo')">🗂️ Ver Archivo</button>
 </div>
 
 ${expVinculado ? `
 <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;background:#ecfdf5;border:1px solid #86efac;border-radius:12px;padding:10px 14px;margin-bottom:14px;font-size:0.82rem;color:#166534;">
-  <div>ðŸ“‚ Vinculado al expediente de <strong>${escaparHTML(expVinculado.nombreEstudiante)}</strong>${expVinculado.cedulaEstudiante ? ` (${escaparHTML(expVinculado.cedulaEstudiante)})` : ''}</div>
-  <button class="btn btn-xs" style="background:#fff;border:1px solid #86efac;color:#166534;" onclick="UI.desvincularExpedienteActa()">âœ• Desvincular</button>
+  <div>📂 Vinculado al expediente de <strong>${escaparHTML(expVinculado.nombreEstudiante)}</strong>${expVinculado.cedulaEstudiante ? ` (${escaparHTML(expVinculado.cedulaEstudiante)})` : ''}</div>
+  <button class="btn btn-xs" style="background:#fff;border:1px solid #86efac;color:#166534;" onclick="UI.desvincularExpedienteActa()">✕ Desvincular</button>
 </div>` : ''}
 
 <div style="background:linear-gradient(135deg,#eff6ff,#dbeafe);border-radius:14px;padding:14px 16px;margin-bottom:20px;border:1px solid #bfdbfe;">
-  <div style="font-size:0.82rem;font-weight:700;color:#1d4ed8;margin-bottom:4px;">âš–ï¸ DistinciÃ³n Legal LOPNNA</div>
+  <div style="font-size:0.82rem;font-weight:700;color:#1d4ed8;margin-bottom:4px;">⚖️ Distinción Legal LOPNNA</div>
   <div style="font-size:0.8rem;color:#1e40af;line-height:1.5;">
-    <strong>Menos de 14 aÃ±os:</strong> CPNNA Ãºnicamente (Art. 532 LOPNNA)<br>
-    <strong>14 a 17 aÃ±os:</strong> CPNNA + FiscalÃ­a del Ministerio PÃºblico (Arts. 531-533 LOPNNA)
+    <strong>Menos de 14 años:</strong> CPNNA únicamente (Art. 532 LOPNNA)<br>
+    <strong>14 a 17 años:</strong> CPNNA + Fiscalía del Ministerio Público (Arts. 531-533 LOPNNA)
   </div>
 </div>
 
@@ -1215,7 +1215,7 @@ ${GeneradorActas.TIPOS.map(tipo => `
       <div class="acta-titulo">${tipo.titulo}</div>
       <div class="acta-desc">${tipo.descripcion}</div>
     </div>
-    <div style="color:#94a3b8;font-size:1.1rem;">â€º</div>
+    <div style="color:#94a3b8;font-size:1.1rem;">›</div>
   </div>
 `).join('')}
 </div>`;
@@ -1237,8 +1237,8 @@ ${GeneradorActas.TIPOS.map(tipo => `
       if (hintEl) {
         hintEl.style.display = 'block';
         hintEl.textContent = tempCode
-          ? `CÃ³digo temporal asignado: ${tempCode}`
-          : 'Ingresa la C.I. del Representante para generar el cÃ³digo temporal.';
+          ? `Código temporal asignado: ${tempCode}`
+          : 'Ingresa la C.I. del Representante para generar el código temporal.';
       }
     } else {
       cedInput.readOnly = false;
@@ -1264,8 +1264,8 @@ ${GeneradorActas.TIPOS.map(tipo => `
 <div id="${modalId}" class="modal-overlay" onclick="if(event.target===this)cerrarModal('${modalId}')">
   <div class="modal-contenido">
     <div class="modal-handle"></div>
-    <button class="modal-cerrar" onclick="cerrarModal('${modalId}')">âœ•</button>
-    <div class="modal-titulo">${tipoInfo?.icono || 'ðŸ“„'} ${tipoInfo?.titulo || 'Acta'}</div>
+    <button class="modal-cerrar" onclick="cerrarModal('${modalId}')">✕</button>
+    <div class="modal-titulo">${tipoInfo?.icono || '📄'} ${tipoInfo?.titulo || 'Acta'}</div>
 
     <div class="form-grupo">
       <label class="form-label">Nombre del Estudiante <span class="requerido">*</span></label>
@@ -1273,11 +1273,11 @@ ${GeneradorActas.TIPOS.map(tipo => `
     </div>
     <div class="form-fila">
       <div class="form-grupo">
-        <label class="form-label">Edad (aÃ±os)</label>
+        <label class="form-label">Edad (años)</label>
         <input class="form-control" id="acta-edad" type="number" min="3" max="20" placeholder="Ej: 13" value="${escaparHTML(exp?.edadEstudiante || '')}">
       </div>
       <div class="form-grupo">
-        <label class="form-label">CÃ©dula del Estudiante <span class="requerido">*</span></label>
+        <label class="form-label">Cédula del Estudiante <span class="requerido">*</span></label>
         <input class="form-control" id="acta-cedula" placeholder="V-00000000" value="${escaparHTML(exp?.cedulaEstudiante || '')}">
       </div>
     </div>
@@ -1285,14 +1285,14 @@ ${GeneradorActas.TIPOS.map(tipo => `
     <div style="margin:-6px 0 14px;padding:10px 12px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;">
       <label style="display:flex;align-items:center;gap:8px;font-size:0.8rem;font-weight:600;color:var(--color-texto);cursor:pointer;">
         <input type="checkbox" id="acta-sin-cedula" ${esTempInicial ? 'checked' : ''} onchange="UI.actualizarPreviewCodigoTemporal('acta')">
-        El estudiante aÃºn no tiene cÃ©dula propia (usar cÃ³digo temporal con C.I. del representante)
+        El estudiante aún no tiene cédula propia (usar código temporal con C.I. del representante)
       </label>
       <div id="acta-codigo-temp-hint" style="display:none;margin-top:6px;font-size:0.75rem;font-weight:700;color:#b45309;"></div>
     </div>
 
     <div class="form-grupo">
-      <label class="form-label">Grado y SecciÃ³n</label>
-      <input class="form-control" id="acta-grado" placeholder="Ej: 3er AÃ±o, SecciÃ³n A" value="${escaparHTML(exp?.gradoSeccion || '')}">
+      <label class="form-label">Grado y Sección</label>
+      <input class="form-control" id="acta-grado" placeholder="Ej: 3er Año, Sección A" value="${escaparHTML(exp?.gradoSeccion || '')}">
     </div>
     <div class="form-grupo">
       <label class="form-label">Nombre del Representante</label>
@@ -1304,7 +1304,7 @@ ${GeneradorActas.TIPOS.map(tipo => `
         <input class="form-control" id="acta-rep-cedula" placeholder="V-00000000" value="${escaparHTML(exp?.cedulaRepresentante || '')}" oninput="UI.actualizarPreviewCodigoTemporal('acta')">
       </div>
       <div class="form-grupo">
-        <label class="form-label">TelÃ©fono Rep.</label>
+        <label class="form-label">Teléfono Rep.</label>
         <input class="form-control" id="acta-rep-tel" type="tel" placeholder="04xx-0000000" value="${escaparHTML(exp?.telefonoRepresentante || '')}">
       </div>
     </div>
@@ -1313,14 +1313,14 @@ ${GeneradorActas.TIPOS.map(tipo => `
       <input class="form-control" id="acta-motivo" placeholder="Motivo del acta..." value="${escaparHTML(exp?.motivo || '')}">
     </div>
     <div class="form-grupo">
-      <label class="form-label">DescripciÃ³n / Hechos</label>
-      <textarea class="form-control" id="acta-descripcion" rows="4" placeholder="Describe los hechos de forma objetiva y cronolÃ³gica...">${escaparHTML(exp?.descripcion || '')}</textarea>
+      <label class="form-label">Descripción / Hechos</label>
+      <textarea class="form-control" id="acta-descripcion" rows="4" placeholder="Describe los hechos de forma objetiva y cronológica...">${escaparHTML(exp?.descripcion || '')}</textarea>
     </div>
 
     <div id="alerta-edad-acta" style="display:none;border-radius:10px;padding:10px 12px;margin-bottom:12px;font-size:0.82rem;"></div>
 
     <button class="btn btn-acento mt-8" onclick="UI.previsualizarActa('${tipoId}', ${expId ? `'${expId}'` : 'null'})">
-      ðŸ‘ï¸ Vista Previa y EdiciÃ³n
+      👁️ Vista Previa y Edición
     </button>
   </div>
 </div>`;
@@ -1342,12 +1342,12 @@ ${GeneradorActas.TIPOS.map(tipo => `
           alertaEl.style.background = '#fef3c7';
           alertaEl.style.border = '1px solid #f59e0b';
           alertaEl.style.color = '#92400e';
-          alertaEl.innerHTML = `âš–ï¸ <strong>Menor de 14 aÃ±os:</strong> RemisiÃ³n exclusiva al CPNNA (Art. 532 LOPNNA). No aplica responsabilidad penal adolescente.`;
+          alertaEl.innerHTML = `⚖️ <strong>Menor de 14 años:</strong> Remisión exclusiva al CPNNA (Art. 532 LOPNNA). No aplica responsabilidad penal adolescente.`;
         } else {
           alertaEl.style.background = '#fee2e2';
           alertaEl.style.border = '1px solid #fca5a5';
           alertaEl.style.color = '#7f1d1d';
-          alertaEl.innerHTML = `âš–ï¸ <strong>14 aÃ±os o mÃ¡s:</strong> Aplica el Sistema Penal de Responsabilidad del Adolescente (Arts. 531-533 LOPNNA). Puede remitirse a CPNNA + FiscalÃ­a.`;
+          alertaEl.innerHTML = `⚖️ <strong>14 años o más:</strong> Aplica el Sistema Penal de Responsabilidad del Adolescente (Arts. 531-533 LOPNNA). Puede remitirse a CPNNA + Fiscalía.`;
         }
       };
       edadInput.addEventListener('input', actualizarAlertaEdad);
@@ -1384,8 +1384,8 @@ ${GeneradorActas.TIPOS.map(tipo => `
     if (!datos.cedulaEstudiante) {
       mostrarSnackbar(
         sinCedula
-          ? 'Ingresa la C.I. del Representante para generar el cÃ³digo temporal del estudiante.'
-          : 'La CÃ©dula del Estudiante es obligatoria (o marca la opciÃ³n de cÃ³digo temporal).',
+          ? 'Ingresa la C.I. del Representante para generar el código temporal del estudiante.'
+          : 'La Cédula del Estudiante es obligatoria (o marca la opción de código temporal).',
         'error'
       );
       return;
@@ -1415,7 +1415,7 @@ ${GeneradorActas.TIPOS.map(tipo => `
       panelVP.querySelector('.vista-previa-titulo').textContent = tipoInfo?.titulo || 'Acta';
       const subEl = $('#vista-previa-subtitulo');
       if (subEl) {
-        subEl.textContent = `${datos.cedulaEstudiante} Â· ${datos.nombreEstudiante} Â· NÂ° ${resultadoGen.numero}`;
+        subEl.textContent = `${datos.cedulaEstudiante} · ${datos.nombreEstudiante} · N° ${resultadoGen.numero}`;
       }
     }
   }
@@ -1424,7 +1424,7 @@ ${GeneradorActas.TIPOS.map(tipo => `
     const panelVP = $('#panel-vista-previa');
     if (panelVP) panelVP.classList.remove('visible');
     Estado.actaActual = null;
-    document.title = 'DefensorÃ­a Escolar Pro';
+    document.title = 'Defensoría Escolar Pro';
   }
 
   function abrirModalVincularCedula(accionPendiente) {
@@ -1437,21 +1437,21 @@ ${GeneradorActas.TIPOS.map(tipo => `
 <div id="${modalId}" class="modal-overlay" onclick="if(event.target===this)cerrarModal('${modalId}')">
   <div class="modal-contenido">
     <div class="modal-handle"></div>
-    <button class="modal-cerrar" onclick="cerrarModal('${modalId}')">âœ•</button>
-    <div class="modal-titulo">ðŸªª Vincular CÃ©dula del Estudiante</div>
+    <button class="modal-cerrar" onclick="cerrarModal('${modalId}')">✕</button>
+    <div class="modal-titulo">🪪 Vincular Cédula del Estudiante</div>
     <p style="font-size:0.84rem;color:var(--color-texto-claro);margin-bottom:14px;line-height:1.5;">
-      Para guardar, imprimir o exportar el acta en PDF es obligatorio vincular la <strong>CÃ©dula del Estudiante</strong> (o generar un cÃ³digo temporal con la C.I. del representante).
+      Para guardar, imprimir o exportar el acta en PDF es obligatorio vincular la <strong>Cédula del Estudiante</strong> (o generar un código temporal con la C.I. del representante).
     </p>
 
     <div class="form-grupo">
-      <label class="form-label">CÃ©dula del Estudiante <span class="requerido">*</span></label>
+      <label class="form-label">Cédula del Estudiante <span class="requerido">*</span></label>
       <input class="form-control" id="vincular-cedula" placeholder="V-00000000" value="${escaparHTML(datos.cedulaEstudiante || '')}">
     </div>
 
     <div style="margin-bottom:14px;padding:10px 12px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;">
       <label style="display:flex;align-items:center;gap:8px;font-size:0.8rem;font-weight:600;color:var(--color-texto);cursor:pointer;">
         <input type="checkbox" id="vincular-sin-cedula" onchange="UI.actualizarPreviewCodigoTemporal('vincular')">
-        AÃºn no tiene cÃ©dula propia (cÃ³digo temporal con C.I. del representante)
+        Aún no tiene cédula propia (código temporal con C.I. del representante)
       </label>
       <div id="vincular-codigo-temp-hint" style="display:none;margin-top:6px;font-size:0.75rem;font-weight:700;color:#b45309;"></div>
     </div>
@@ -1462,7 +1462,7 @@ ${GeneradorActas.TIPOS.map(tipo => `
     </div>
 
     <button class="btn btn-primario mt-8" onclick="UI.confirmarVincularCedula('${accionPendiente}')">
-      âœ… Vincular y Continuar
+      ✅ Vincular y Continuar
     </button>
   </div>
 </div>`;
@@ -1483,8 +1483,8 @@ ${GeneradorActas.TIPOS.map(tipo => `
     if (!cedulaFinal) {
       mostrarSnackbar(
         sinCedula
-          ? 'Ingresa la C.I. del Representante para generar el cÃ³digo temporal.'
-          : 'Ingresa una CÃ©dula del Estudiante vÃ¡lida.',
+          ? 'Ingresa la C.I. del Representante para generar el código temporal.'
+          : 'Ingresa una Cédula del Estudiante válida.',
         'error'
       );
       return;
@@ -1497,7 +1497,7 @@ ${GeneradorActas.TIPOS.map(tipo => `
 
     const subEl = $('#vista-previa-subtitulo');
     if (subEl) {
-      subEl.textContent = [cedulaFinal, Estado.actaActual.datos.nombreEstudiante, Estado.actaActual.numeroActa ? `NÂ° ${Estado.actaActual.numeroActa}` : ''].filter(Boolean).join(' Â· ');
+      subEl.textContent = [cedulaFinal, Estado.actaActual.datos.nombreEstudiante, Estado.actaActual.numeroActa ? `N° ${Estado.actaActual.numeroActa}` : ''].filter(Boolean).join(' · ');
     }
 
     cerrarModal('modal-vincular-cedula');
@@ -1521,7 +1521,7 @@ ${GeneradorActas.TIPOS.map(tipo => `
     datos.cedulaEstudiante = cedulaNorm;
     datos.esCodigoTemporal = !!datos.esCodigoTemporal || cedulaNorm.startsWith('TEMP-');
 
-    // Asegurar carpeta/expediente del estudiante por cÃ©dula
+    // Asegurar carpeta/expediente del estudiante por cédula
     let expId = Estado.actaActual.expId;
     const expAsegurado = DB.Expedientes.asegurarPorCedula({
       nombreEstudiante: datos.nombreEstudiante,
@@ -1575,7 +1575,7 @@ ${GeneradorActas.TIPOS.map(tipo => `
         DB.Expedientes.vincularActa(expId, actaGuardada.id);
         DB.Expedientes.agregarBitacora(expId, {
           tipo: 'remision',
-          texto: `Acta archivada (${cedulaNorm}): "${Estado.actaActual.titulo}" NÂ° ${numeroActa}`,
+          texto: `Acta archivada (${cedulaNorm}): "${Estado.actaActual.titulo}" N° ${numeroActa}`,
         });
       }
     }
@@ -1610,17 +1610,17 @@ ${GeneradorActas.TIPOS.map(tipo => `
       'cierre':         'Acta_Cierre',
     };
     const tipoSlug = tiposSlug[actaActual?.tipoId] || slugNombreArchivo(actaActual?.titulo || 'Acta');
-    const numero = String(actaActual?.numeroActa || GeneradorActas.siguienteNumero()).replace(/^NÂ°\s*/i, '').replace(/[^\w-]+/g, '');
+    const numero = String(actaActual?.numeroActa || GeneradorActas.siguienteNumero()).replace(/^N°\s*/i, '').replace(/[^\w-]+/g, '');
     return `${cedula}_${nombre}_${tipoSlug}_${numero}`;
   }
 
   function imprimirActa() {
-    // Guardar automÃ¡ticamente y exigir cÃ©dula antes de imprimir/exportar PDF
+    // Guardar automáticamente y exigir cédula antes de imprimir/exportar PDF
     const ok = guardarActa({ accionPendiente: 'imprimir', silencioso: true });
     if (!ok) return;
 
     const nombrePDF = generarNombreArchivoPDF(Estado.actaActual);
-    const tituloOriginal = 'DefensorÃ­a Escolar Pro';
+    const tituloOriginal = 'Defensoría Escolar Pro';
     document.title = nombrePDF;
 
     mostrarSnackbar(`Archivo PDF sugerido: ${nombrePDF}.pdf`, 'info', 5000);
@@ -1681,7 +1681,7 @@ ${GeneradorActas.TIPOS.map(tipo => `
       try {
         const datos = JSON.parse(e.target.result);
         if (!datos || typeof datos !== 'object' || (!Array.isArray(datos.expedientes) && !Array.isArray(datos.actas))) {
-          throw new Error('Formato de respaldo invÃ¡lido.');
+          throw new Error('Formato de respaldo inválido.');
         }
         Estado.respaldoPendiente = datos;
         mostrarModalImportarRespaldo(datos, file.name);
@@ -1705,23 +1705,23 @@ ${GeneradorActas.TIPOS.map(tipo => `
 <div id="${modalId}" class="modal-overlay" onclick="if(event.target===this)cerrarModal('${modalId}')">
   <div class="modal-contenido">
     <div class="modal-handle"></div>
-    <button class="modal-cerrar" onclick="cerrarModal('${modalId}')">âœ•</button>
-    <div class="modal-titulo">ðŸ“¥ Importar Respaldo</div>
+    <button class="modal-cerrar" onclick="cerrarModal('${modalId}')">✕</button>
+    <div class="modal-titulo">📥 Importar Respaldo</div>
     <div class="tarjeta" style="margin-bottom:14px;">
       <div style="font-size:0.84rem;line-height:1.7;">
         <strong>Archivo:</strong> ${escaparHTML(nombreArchivo)}<br>
         <strong>Fecha del respaldo:</strong> ${escaparHTML(fechaTxt)}<br>
-        <strong>Contenido:</strong> ${cantExp} expediente(s) Â· ${cantActas} acta(s)
+        <strong>Contenido:</strong> ${cantExp} expediente(s) · ${cantActas} acta(s)
       </div>
     </div>
     <p style="font-size:0.82rem;color:var(--color-texto-claro);margin-bottom:14px;">
-      Elige cÃ³mo deseas restaurar la informaciÃ³n en este dispositivo:
+      Elige cómo deseas restaurar la información en este dispositivo:
     </p>
     <button class="btn btn-primario mb-12" onclick="UI.confirmarImportarRespaldo('combinar')">
-      âž• Combinar con expedientes actuales (Recomendado)
+      ➕ Combinar con expedientes actuales (Recomendado)
     </button>
     <button class="btn btn-outline" style="color:var(--color-peligro);border-color:var(--color-peligro);" onclick="UI.confirmarImportarRespaldo('reemplazar')">
-      â™»ï¸ Reemplazar todo con este respaldo
+      ♻️ Reemplazar todo con este respaldo
     </button>
   </div>
 </div>`;
@@ -1732,7 +1732,7 @@ ${GeneradorActas.TIPOS.map(tipo => `
 
   function confirmarImportarRespaldo(modo) {
     if (!Estado.respaldoPendiente) return;
-    if (modo === 'reemplazar' && !confirm('Â¿Reemplazar TODOS los expedientes y actas actuales por los del respaldo?')) {
+    if (modo === 'reemplazar' && !confirm('¿Reemplazar TODOS los expedientes y actas actuales por los del respaldo?')) {
       return;
     }
     try {
@@ -1759,7 +1759,7 @@ ${GeneradorActas.TIPOS.map(tipo => `
   }
 
   /* =========================================================
-     PANTALLA: CHATBOT HÃBRIDO (ONLINE GEMINI + OFFLINE DOCUMENTAL)
+     PANTALLA: CHATBOT HÍBRIDO (ONLINE GEMINI + OFFLINE DOCUMENTAL)
      ========================================================= */
   let chatPensando = false;
 
@@ -1769,13 +1769,13 @@ ${GeneradorActas.TIPOS.map(tipo => `
     const m = Chatbot.obtenerModoActual();
     if (m.online && m.apiKeyConfigurada) {
       badge.className = 'chat-modo-sub online';
-      badge.textContent = 'ðŸŸ¢ Modo Online IA Â· Gemini 2.5 Flash activo';
+      badge.textContent = '🟢 Modo Online IA · Gemini 2.5 Flash activo';
     } else if (m.online && !m.apiKeyConfigurada) {
       badge.className = 'chat-modo-sub offline';
-      badge.textContent = 'ðŸ“š Motor Local Documental Â· Configura API Key en âš™ï¸ para IA';
+      badge.textContent = '📚 IA Activa · Acompañante Práctico LOPNNA';
     } else {
       badge.className = 'chat-modo-sub offline';
-      badge.textContent = 'ðŸŸ  Sin Internet Â· Motor Local Documental activo';
+      badge.textContent = '🟠 Sin Internet · Motor Local Documental activo';
     }
   }
 
@@ -1793,7 +1793,7 @@ ${GeneradorActas.TIPOS.map(tipo => `
     const container = $('#pantalla-chatbot');
     if (!container) return;
 
-    // Solo inicializar si estÃ¡ vacÃ­o
+    // Solo inicializar si está vacío
     if (Estado.chatHistorial.length === 0) {
       Estado.chatHistorial = [];
       agregarMensajeChat(Chatbot.MENSAJE_BIENVENIDA, 'bot');
@@ -1822,29 +1822,29 @@ ${GeneradorActas.TIPOS.map(tipo => `
         .map(a => `<span class="articulo-ref">${escaparHTML(a)}</span>`).join(' ');
 
       const botonActa = item.respuesta.tipoActa
-        ? `<button class="btn-acta-chatbot" onclick="UI.iniciarDesdeChat('${escaparHTML(item.respuesta.tipoActa)}')">ðŸ“„ Redactar ${escaparHTML(item.respuesta.sugerenciaActa || 'acta correspondiente')}</button>`
+        ? `<button class="btn-acta-chatbot" onclick="UI.iniciarDesdeChat('${escaparHTML(item.respuesta.tipoActa)}')">📄 Redactar ${escaparHTML(item.respuesta.sugerenciaActa || 'acta correspondiente')}</button>`
         : '';
 
       const botonCopiar = idx > 0
-        ? `<button type="button" class="btn-copiar-chat" onclick="UI.copiarMensajeChat(${idx})" title="Copiar orientaciÃ³n para usar en acta o nota">ðŸ“‹ Copiar</button>`
+        ? `<button type="button" class="btn-copiar-chat" onclick="UI.copiarMensajeChat(${idx})" title="Copiar orientación para usar en acta o nota">📋 Copiar</button>`
         : '';
 
       const urgente = item.respuesta.urgente
-        ? `<div style="background:#fee2e2;border:1px solid #fca5a5;border-radius:8px;padding:6px 10px;margin-bottom:8px;font-size:0.78rem;font-weight:700;color:#b91c1c;">ðŸš¨ CASO URGENTE - Prohibido conciliar / ActÃºa de inmediato</div>`
+        ? `<div style="background:#fee2e2;border:1px solid #fca5a5;border-radius:8px;padding:6px 10px;margin-bottom:8px;font-size:0.78rem;font-weight:700;color:#b91c1c;">🚨 CASO URGENTE - Prohibido conciliar / Actúa de inmediato</div>`
         : '';
 
       const modoEtiqueta = item.respuesta.modo === 'online'
-        ? '<span class="chat-engine-tag online">âœ¨ Gemini 2.5 Flash</span>'
-        : '<span class="chat-engine-tag offline">ðŸ“š Documental Offline</span>';
+        ? '<span class="chat-engine-tag online">✨ Gemini 2.5 Flash</span>'
+        : '<span class="chat-engine-tag offline">📚 Documental Offline</span>';
 
       const aviso = item.respuesta.avisoFallback
-        ? `<div class="chat-aviso-fallback">â„¹ï¸ ${escaparHTML(item.respuesta.avisoFallback)}</div>`
+        ? `<div class="chat-aviso-fallback">ℹ️ ${escaparHTML(item.respuesta.avisoFallback)}</div>`
         : '';
 
       return `
 <div class="chat-burbuja bot">
   <div class="bot-avatar-fila">
-    <span class="bot-avatar" style="margin-bottom:0;">ðŸ›¡ï¸ AcompaÃ±ante Escolar</span>
+    <span class="bot-avatar" style="margin-bottom:0;">🛡️ Acompañante Escolar</span>
     ${modoEtiqueta}
   </div>
   ${urgente}
@@ -1856,7 +1856,7 @@ ${GeneradorActas.TIPOS.map(tipo => `
     }).join('');
 
     const htmlPensando = chatPensando
-      ? `<div class="chat-burbuja bot"><div class="bot-avatar-fila"><span class="bot-avatar" style="margin-bottom:0;">ðŸ›¡ï¸ AcompaÃ±ante Escolar</span></div><div class="chat-escribiendo"><span class="typing-dots"><span></span><span></span><span></span></span> Analizando tu consulta...</div></div>`
+      ? `<div class="chat-burbuja bot"><div class="bot-avatar-fila"><span class="bot-avatar" style="margin-bottom:0;">🛡️ Acompañante Escolar</span></div><div class="chat-escribiendo"><span class="typing-dots"><span></span><span></span><span></span></span> Analizando tu consulta...</div></div>`
       : '';
 
     container.innerHTML = htmlMensajes + htmlPensando;
@@ -1895,7 +1895,7 @@ ${GeneradorActas.TIPOS.map(tipo => `
     try {
       const modo = Chatbot.obtenerModoActual();
       const respuestaPromise = Chatbot.generarRespuestaHibrida(texto, Estado.chatHistorial);
-      // Breve cadencia natural en modo offline para una transiciÃ³n conversacional agradable
+      // Breve cadencia natural en modo offline para una transición conversacional agradable
       if (!(modo.online && modo.apiKeyConfigurada)) {
         await new Promise(r => setTimeout(r, 260));
       }
@@ -1918,7 +1918,7 @@ ${GeneradorActas.TIPOS.map(tipo => `
     if (chatPensando) return;
     Estado.chatHistorial = [];
     renderizarChatbot();
-    mostrarSnackbar('Nueva conversaciÃ³n iniciada.', 'info', 2000);
+    mostrarSnackbar('Nueva conversación iniciada.', 'info', 2000);
   }
 
   function copiarMensajeChat(idx) {
@@ -1928,9 +1928,9 @@ ${GeneradorActas.TIPOS.map(tipo => `
     if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
       navigator.clipboard.writeText(limpio)
         .then(() => mostrarSnackbar('Respuesta copiada al portapapeles.', 'exito', 2200))
-        .catch(() => mostrarSnackbar('No se pudo copiar automÃ¡ticamente.', 'error'));
+        .catch(() => mostrarSnackbar('No se pudo copiar automáticamente.', 'error'));
     } else {
-      mostrarSnackbar('Tu navegador bloqueÃ³ el copiado automÃ¡tico.', 'info');
+      mostrarSnackbar('Tu navegador bloqueó el copiado automático.', 'info');
     }
   }
 
@@ -1958,8 +1958,8 @@ ${GeneradorActas.TIPOS.map(tipo => `
     }
     if (estado) {
       estado.textContent = claveActual
-        ? 'âœ… Clave configurada. Se usarÃ¡ automÃ¡ticamente cuando tengas conexiÃ³n a internet.'
-        : 'â„¹ï¸ Sin API Key guardada: el chat responde usando el Motor Local Documental Offline.';
+        ? '✅ Clave configurada. Se usará automáticamente cuando tengas conexión a internet.'
+        : 'ℹ️ Sin API Key guardada: el chat responde usando el Motor Local Documental Offline.';
     }
     modal.classList.add('abierto');
   }
@@ -1984,7 +1984,7 @@ ${GeneradorActas.TIPOS.map(tipo => `
     if (guardada) {
       mostrarSnackbar('API Key de Gemini guardada correctamente.', 'exito');
     } else {
-      mostrarSnackbar('Sin clave API: se mantendrÃ¡ el Motor Local Documental.', 'info');
+      mostrarSnackbar('Sin clave API: se mantendrá el Motor Local Documental.', 'info');
     }
   }
 
@@ -1995,7 +1995,7 @@ ${GeneradorActas.TIPOS.map(tipo => `
     if (input) input.value = '';
     const estado = $('#estado-api-key-texto');
     if (estado) {
-      estado.textContent = 'â„¹ï¸ API Key eliminada. Modo Local Documental activo.';
+      estado.textContent = 'ℹ️ API Key eliminada. Modo Local Documental activo.';
     }
     actualizarEstadoChatBadge();
     mostrarSnackbar('API Key eliminada.', 'info');
@@ -2018,14 +2018,14 @@ ${GeneradorActas.TIPOS.map(tipo => `
     const diasRestantes = Licencias.diasRestantes();
 
     const licBadge = licInfo.tipo === 'prueba'
-      ? '<span class="badge badge-prueba">VersiÃ³n de Prueba (7 dÃ­as)</span>'
+      ? '<span class="badge badge-prueba">Versión de Prueba (7 días)</span>'
       : '<span class="badge badge-anual">Licencia Anual</span>';
 
     container.innerHTML = `
 <h2 style="font-size:1.1rem;font-weight:800;color:var(--color-primario);margin-bottom:20px;">Mi Perfil</h2>
 
 <div class="perfil-seccion">
-  <div class="perfil-seccion-titulo">InformaciÃ³n Institucional</div>
+  <div class="perfil-seccion-titulo">Información Institucional</div>
 
   ${cfg.escudo ? `
   <div style="text-align:center;margin-bottom:16px;">
@@ -2033,10 +2033,10 @@ ${GeneradorActas.TIPOS.map(tipo => `
   </div>` : ''}
 
   ${[
-    ['ðŸ«', 'InstituciÃ³n', cfg.nombre || 'â€”'],
-    ['ðŸ“', 'Estado / Municipio', cfg.estado ? cfg.estado + (cfg.municipio ? ', Municipio ' + cfg.municipio : '') : 'â€”'],
-    ['ðŸ”‘', 'CÃ³digo DEA', cfg.codigoDEA || 'â€”'],
-    ['ðŸ“‹', 'RIF', cfg.rif || 'â€”'],
+    ['🏫', 'Institución', cfg.nombre || '—'],
+    ['📍', 'Estado / Municipio', cfg.estado ? cfg.estado + (cfg.municipio ? ', Municipio ' + cfg.municipio : '') : '—'],
+    ['🔑', 'Código DEA', cfg.codigoDEA || '—'],
+    ['📋', 'RIF', cfg.rif || '—'],
   ].map(([icono, label, valor]) => `
   <div class="perfil-item">
     <div class="item-icono">${icono}</div>
@@ -2050,8 +2050,8 @@ ${GeneradorActas.TIPOS.map(tipo => `
 <div class="perfil-seccion">
   <div class="perfil-seccion-titulo">Defensor(a) Escolar</div>
   ${[
-    ['ðŸ‘¤', 'Nombre Completo', cfg.defensorNombre || 'â€”'],
-    ['ðŸªª', 'CÃ©dula de Identidad', cfg.defensorCedula ? 'V-' + cfg.defensorCedula : 'â€”'],
+    ['👤', 'Nombre Completo', cfg.defensorNombre || '—'],
+    ['🪪', 'Cédula de Identidad', cfg.defensorCedula ? 'V-' + cfg.defensorCedula : '—'],
   ].map(([icono, label, valor]) => `
   <div class="perfil-item">
     <div class="item-icono">${icono}</div>
@@ -2065,73 +2065,73 @@ ${GeneradorActas.TIPOS.map(tipo => `
 <div class="perfil-seccion">
   <div class="perfil-seccion-titulo">Licencia</div>
   <div class="perfil-item">
-    <div class="item-icono">ðŸ”</div>
+    <div class="item-icono">🔐</div>
     <div class="item-info">
       <div class="item-label">Tipo de Licencia</div>
       <div class="item-valor">${licBadge}</div>
     </div>
   </div>
   <div class="perfil-item">
-    <div class="item-icono">ðŸ“…</div>
+    <div class="item-icono">📅</div>
     <div class="item-info">
-      <div class="item-label">Fecha de ActivaciÃ³n</div>
+      <div class="item-label">Fecha de Activación</div>
       <div class="item-valor">${Licencias.formatearFecha(licInfo.inicio)}</div>
     </div>
   </div>
   <div class="perfil-item">
-    <div class="item-icono">â°</div>
+    <div class="item-icono">⏰</div>
     <div class="item-info">
       <div class="item-label">Fecha de Vencimiento</div>
-      <div class="item-valor">${Licencias.formatearFecha(licInfo.fin)} <span style="color:${diasRestantes < 30 ? 'var(--color-peligro)' : 'var(--color-exito)'};font-size:0.8rem;">(${diasRestantes} dÃ­as)</span></div>
+      <div class="item-valor">${Licencias.formatearFecha(licInfo.fin)} <span style="color:${diasRestantes < 30 ? 'var(--color-peligro)' : 'var(--color-exito)'};font-size:0.8rem;">(${diasRestantes} días)</span></div>
     </div>
   </div>
 
   ${licInfo.tipo === 'prueba' ? `
   <div class="form-grupo mt-12">
     <label class="form-label">Activar Licencia Anual</label>
-    <input class="form-control" id="input-activar-anual-perfil" placeholder="Ingresa tu cÃ³digo de licencia" style="text-transform:uppercase;letter-spacing:1px;" onkeydown="if(event.key==='Enter')UI.activarDesidePerfil()">
-    <button class="btn btn-acento mt-8" onclick="UI.activarDesidePerfil()">ðŸ”‘ Activar Licencia Anual</button>
+    <input class="form-control" id="input-activar-anual-perfil" placeholder="Ingresa tu código de licencia" style="text-transform:uppercase;letter-spacing:1px;" onkeydown="if(event.key==='Enter')UI.activarDesidePerfil()">
+    <button class="btn btn-acento mt-8" onclick="UI.activarDesidePerfil()">🔑 Activar Licencia Anual</button>
   </div>` : ''}
 </div>
 
 <div class="perfil-seccion">
   <div class="perfil-seccion-titulo">Modo Offline y Base Legal Ligera</div>
   <div class="perfil-item">
-    <div class="item-icono">ðŸ“¡</div>
+    <div class="item-icono">📡</div>
     <div class="item-info">
-      <div class="item-label">Estado de ConexiÃ³n</div>
+      <div class="item-label">Estado de Conexión</div>
       <div class="item-valor" id="perfil-estado-red">${EstadoRed.online
-        ? '<span style="color:#059669;font-weight:700;">ðŸŸ¢ Online (ConexiÃ³n disponible)</span>'
-        : '<span style="color:#d97706;font-weight:700;">ðŸŸ  Offline (Trabajando sin internet)</span>'}</div>
+        ? '<span style="color:#059669;font-weight:700;">🟢 Online (Conexión disponible)</span>'
+        : '<span style="color:#d97706;font-weight:700;">🟠 Offline (Trabajando sin internet)</span>'}</div>
     </div>
   </div>
   ${window.BaseLegal ? (() => {
     const bl = window.BaseLegal.resumenEstadisticas();
     return `
   <div class="perfil-item">
-    <div class="item-icono">ðŸ“š</div>
+    <div class="item-icono">📚</div>
     <div class="item-info">
       <div class="item-label">Documentos Legales Comprimidos</div>
-      <div class="item-valor">${bl.totalRegistros} artÃ­culos y reglas (${bl.lopnnaCount} LOPNNA Â· ${bl.loeCount} LOE Â· ${bl.redaccionCount} RedacciÃ³n)</div>
+      <div class="item-valor">${bl.totalRegistros} artículos y reglas (${bl.lopnnaCount} LOPNNA · ${bl.loeCount} LOE · ${bl.redaccionCount} Redacción)</div>
       <div style="font-size:0.76rem;color:var(--color-texto-claro);margin-top:2px;">Optimizado de ${bl.totalOriginalMB} MB PDF a ${bl.pesoLocalKB} KB en memoria local</div>
     </div>
   </div>`;
   })() : ''}
-  <button class="btn btn-outline mt-8" onclick="UI.abrirBibliotecaLegal()">ðŸ“š Consultar Base Legal Offline</button>
+  <button class="btn btn-outline mt-8" onclick="UI.abrirBibliotecaLegal()">📚 Consultar Base Legal Offline</button>
 </div>
 
 <div class="perfil-seccion">
   <div class="perfil-seccion-titulo">Respaldo y Acciones</div>
-  <button class="btn btn-primario mb-12" onclick="UI.mostrarConfigInstitucional(false)">âš™ï¸ Editar ConfiguraciÃ³n Institucional</button>
-  <button class="btn btn-outline mb-12" onclick="UI.exportarRespaldoExpedientes()">ðŸ’¾ Exportar Respaldo de Expedientes</button>
-  <button class="btn btn-outline mb-12" onclick="UI.abrirImportarRespaldo()">ðŸ“¥ Importar Respaldo de Expedientes</button>
-  <button class="btn btn-outline" style="color:var(--color-peligro);border-color:var(--color-peligro);" onclick="UI.confirmarBorradoDatos()">ðŸ—‘ï¸ Eliminar Todos los Datos</button>
+  <button class="btn btn-primario mb-12" onclick="UI.mostrarConfigInstitucional(false)">⚙️ Editar Configuración Institucional</button>
+  <button class="btn btn-outline mb-12" onclick="UI.exportarRespaldoExpedientes()">💾 Exportar Respaldo de Expedientes</button>
+  <button class="btn btn-outline mb-12" onclick="UI.abrirImportarRespaldo()">📥 Importar Respaldo de Expedientes</button>
+  <button class="btn btn-outline" style="color:var(--color-peligro);border-color:var(--color-peligro);" onclick="UI.confirmarBorradoDatos()">🗑️ Eliminar Todos los Datos</button>
 </div>
 
 <div style="text-align:center;padding:20px 0;color:var(--color-texto-claro);font-size:0.78rem;">
-  DefensorÃ­a Escolar ProÂ® v1.0<br>
+  Defensoría Escolar Pro® v1.0<br>
   Desarrollado para Docentes Defensores de Venezuela<br>
-  <a href="https://t.me" style="color:var(--color-secundario);">Contacto y soporte â†’</a>
+  <a href="https://t.me" style="color:var(--color-secundario);">Contacto y soporte →</a>
 </div>`;
   }
 
@@ -2140,12 +2140,12 @@ ${GeneradorActas.TIPOS.map(tipo => `
     if (!input) return;
     const codigo = input.value.trim();
     if (!codigo) {
-      mostrarSnackbar('Por favor ingresa tu cÃ³digo de licencia.', 'error');
+      mostrarSnackbar('Por favor ingresa tu código de licencia.', 'error');
       return;
     }
     const resultado = Licencias.activar(codigo);
     if (resultado.ok) {
-      mostrarSnackbar('ðŸŽ‰ Licencia Anual activada exitosamente.', 'exito', 4000);
+      mostrarSnackbar('🎉 Licencia Anual activada exitosamente.', 'exito', 4000);
       actualizarBannerPrueba();
       renderizarInicio();
       renderizarPerfil();
@@ -2155,8 +2155,8 @@ ${GeneradorActas.TIPOS.map(tipo => `
   }
 
   function confirmarBorradoDatos() {
-    if (!confirm('âš ï¸ Â¿EstÃ¡s ABSOLUTAMENTE SEGURO? Se eliminarÃ¡n TODOS los expedientes, actas y configuraciÃ³n. Esta acciÃ³n es IRREVERSIBLE.')) return;
-    if (!confirm('Segunda confirmaciÃ³n: Â¿Deseas eliminar todos los datos permanentemente?')) return;
+    if (!confirm('⚠️ ¿Estás ABSOLUTAMENTE SEGURO? Se eliminarán TODOS los expedientes, actas y configuración. Esta acción es IRREVERSIBLE.')) return;
+    if (!confirm('Segunda confirmación: ¿Deseas eliminar todos los datos permanentemente?')) return;
 
     // Mantener licencia, borrar el resto
     const keysLic = ['dep_lic_tipo', 'dep_lic_inicio', 'dep_lic_fin', 'dep_activado', 'dep_ultima_apertura'];
@@ -2170,12 +2170,12 @@ ${GeneradorActas.TIPOS.map(tipo => `
 
     Object.entries(backupLic).forEach(([k, val]) => localStorage.setItem(k, val));
 
-    mostrarSnackbar('Datos eliminados. La licencia se conservÃ³.', 'info', 4000);
+    mostrarSnackbar('Datos eliminados. La licencia se conservó.', 'info', 4000);
     setTimeout(() => verificarEstadoApp(), 1000);
   }
 
   /* =========================================================
-     CONFIGURACIÃ“N INSTITUCIONAL
+     CONFIGURACIÓN INSTITUCIONAL
      ========================================================= */
   function mostrarConfigInstitucional(esInicial) {
     const modal = $('#modal-config');
@@ -2189,17 +2189,17 @@ ${GeneradorActas.TIPOS.map(tipo => `
         <div class="cargador-imagen" onclick="document.getElementById('config-escudo-input').click()">
           <input type="file" id="config-escudo-input" accept="image/*" style="display:none" onchange="UI.cargarEscudo(this)">
           <img id="config-escudo-preview" class="cargador-imagen-preview" ${cfg.escudo ? `src="${cfg.escudo}" style="display:block"` : ''}>
-          <span id="config-escudo-icono" class="cargador-imagen-icono" ${cfg.escudo ? 'style="display:none"' : ''}>ðŸ«</span>
+          <span id="config-escudo-icono" class="cargador-imagen-icono" ${cfg.escudo ? 'style="display:none"' : ''}>🏫</span>
           <div id="config-escudo-texto" class="cargador-imagen-texto">${cfg.escudo ? 'Toca para cambiar el escudo' : 'Toca para cargar el escudo del colegio'}</div>
         </div>
         <div id="config-escudo-quitar-wrap" style="margin-top:8px;${cfg.escudo ? '' : 'display:none;'}">
-          <button type="button" class="btn btn-xs btn-outline" style="color:var(--color-peligro);border-color:var(--color-peligro);" onclick="UI.quitarEscudo()">ðŸ—‘ï¸ Quitar escudo del colegio</button>
+          <button type="button" class="btn btn-xs btn-outline" style="color:var(--color-peligro);border-color:var(--color-peligro);" onclick="UI.quitarEscudo()">🗑️ Quitar escudo del colegio</button>
         </div>
-        <p style="font-size:0.75rem;color:var(--color-texto-claro);margin-top:6px;">Este escudo se coloca Ãºnicamente en el cuadro LOGOTIPO de las actas y encabezado institucional. El logo de la app en portada y activaciÃ³n es independiente.</p>
+        <p style="font-size:0.75rem;color:var(--color-texto-claro);margin-top:6px;">Este escudo se coloca únicamente en el cuadro LOGOTIPO de las actas y encabezado institucional. El logo de la app en portada y activación es independiente.</p>
       </div>
 
       <div class="form-grupo">
-        <label class="form-label">Nombre de la InstituciÃ³n <span class="requerido">*</span></label>
+        <label class="form-label">Nombre de la Institución <span class="requerido">*</span></label>
         <input class="form-control" id="config-nombre" placeholder="Ej: U.E. Nombre del Plantel" value="${escaparHTML(cfg.nombre)}">
       </div>
 
@@ -2208,7 +2208,7 @@ ${GeneradorActas.TIPOS.map(tipo => `
           <label class="form-label">Estado <span class="requerido">*</span></label>
           <select class="form-control" id="config-estado">
             <option value="">Seleccionar...</option>
-            ${['Amazonas','AnzoÃ¡tegui','Apure','Aragua','Barinas','BolÃ­var','Carabobo','Cojedes','Delta Amacuro','Dependencias Federales','Distrito Capital','FalcÃ³n','GuÃ¡rico','Lara','MÃ©rida','Miranda','Monagas','Nueva Esparta','Portuguesa','Sucre','TÃ¡chira','Trujillo','Vargas','Yaracuy','Zulia'].map(e =>
+            ${['Amazonas','Anzoátegui','Apure','Aragua','Barinas','Bolívar','Carabobo','Cojedes','Delta Amacuro','Dependencias Federales','Distrito Capital','Falcón','Guárico','Lara','Mérida','Miranda','Monagas','Nueva Esparta','Portuguesa','Sucre','Táchira','Trujillo','Vargas','Yaracuy','Zulia'].map(e =>
               `<option value="${e}" ${cfg.estado === e ? 'selected' : ''}>${e}</option>`
             ).join('')}
           </select>
@@ -2221,38 +2221,38 @@ ${GeneradorActas.TIPOS.map(tipo => `
 
       <div class="form-fila">
         <div class="form-grupo">
-          <label class="form-label">CÃ³digo DEA</label>
-          <input class="form-control" id="config-dea" placeholder="CÃ³digo DEA" value="${escaparHTML(cfg.codigoDEA)}">
+          <label class="form-label">Código DEA</label>
+          <input class="form-control" id="config-dea" placeholder="Código DEA" value="${escaparHTML(cfg.codigoDEA)}">
         </div>
         <div class="form-grupo">
-          <label class="form-label">RIF de la InstituciÃ³n</label>
+          <label class="form-label">RIF de la Institución</label>
           <input class="form-control" id="config-rif" placeholder="J-00000000-0" value="${escaparHTML(cfg.rif)}">
         </div>
       </div>
 
       <div class="separador"></div>
-      <p style="font-size:0.82rem;font-weight:700;color:var(--color-primario);margin-bottom:12px;">ðŸ‘¤ Defensor(a) Escolar</p>
+      <p style="font-size:0.82rem;font-weight:700;color:var(--color-primario);margin-bottom:12px;">👤 Defensor(a) Escolar</p>
 
       <div class="form-grupo">
         <label class="form-label">Nombre Completo del Defensor(a) <span class="requerido">*</span></label>
         <input class="form-control" id="config-defensor-nombre" placeholder="Nombre y apellidos completos" value="${escaparHTML(cfg.defensorNombre)}">
       </div>
       <div class="form-grupo">
-        <label class="form-label">CÃ©dula de Identidad</label>
+        <label class="form-label">Cédula de Identidad</label>
         <input class="form-control" id="config-defensor-cedula" placeholder="00000000" value="${escaparHTML(cfg.defensorCedula)}">
       </div>
 
       <button class="btn btn-primario mt-16" onclick="UI.guardarConfig()">
-        ðŸ’¾ ${esInicial ? 'Guardar y Comenzar' : 'Guardar Cambios'}
+        💾 ${esInicial ? 'Guardar y Comenzar' : 'Guardar Cambios'}
       </button>
     `;
 
     modal.classList.add('visible');
 
     if (esInicial) {
-      modal.querySelector('.config-subtitulo').textContent = 'Configura los datos de tu instituciÃ³n para comenzar.';
+      modal.querySelector('.config-subtitulo').textContent = 'Configura los datos de tu institución para comenzar.';
     } else {
-      modal.querySelector('.config-subtitulo').textContent = 'Edita los datos de tu instituciÃ³n.';
+      modal.querySelector('.config-subtitulo').textContent = 'Edita los datos de tu institución.';
     }
   }
 
@@ -2266,7 +2266,7 @@ ${GeneradorActas.TIPOS.map(tipo => `
     const file = input.files[0];
     if (!file) return;
     if (file.size > 2 * 1024 * 1024) {
-      mostrarSnackbar('La imagen es demasiado grande. MÃ¡ximo 2 MB.', 'error');
+      mostrarSnackbar('La imagen es demasiado grande. Máximo 2 MB.', 'error');
       return;
     }
     const reader = new FileReader();
@@ -2319,7 +2319,7 @@ ${GeneradorActas.TIPOS.map(tipo => `
     };
 
     if (!datos.nombre || !datos.defensorNombre) {
-      mostrarSnackbar('El nombre de la instituciÃ³n y del defensor(a) son obligatorios.', 'error');
+      mostrarSnackbar('El nombre de la institución y del defensor(a) son obligatorios.', 'error');
       return;
     }
 
@@ -2327,13 +2327,13 @@ ${GeneradorActas.TIPOS.map(tipo => `
     window._escudoTemp = undefined;
     ocultarConfigInstitucional();
     actualizarHeader();
-    mostrarSnackbar('ConfiguraciÃ³n guardada exitosamente.', 'exito');
+    mostrarSnackbar('Configuración guardada exitosamente.', 'exito');
     renderizarInicio();
     if (Estado.pantallaActual === 'perfil') renderizarPerfil();
   }
 
   /* =========================================================
-     MODALES GENÃ‰RICOS
+     MODALES GENÉRICOS
      ========================================================= */
   function abrirModal(id) {
     const el = $(`#${id}`);
@@ -2367,7 +2367,7 @@ ${GeneradorActas.TIPOS.map(tipo => `
     const sub = $('#legal-modal-subtitulo');
     if (sub && window.BaseLegal) {
       const s = window.BaseLegal.resumenEstadisticas();
-      sub.textContent = `${s.totalRegistros} artÃ­culos y reglas Â· ${s.totalOriginalMB} MB PDF â†’ ${s.pesoLocalKB} KB offline`;
+      sub.textContent = `${s.totalRegistros} artículos y reglas · ${s.totalOriginalMB} MB PDF → ${s.pesoLocalKB} KB offline`;
     }
 
     const input = $('#input-busqueda-legal');
@@ -2415,7 +2415,7 @@ ${GeneradorActas.TIPOS.map(tipo => `
           : window.BaseLegal.listarPorFuente(fuente));
 
     if (!lista.length) {
-      contenedor.innerHTML = `<div class="legal-item-card" style="text-align:center;color:var(--color-texto-claro);">No se encontraron coincidencias para "${escaparHTML(q)}". Prueba con otro tÃ©rmino (ej. <em>Art. 80</em>, <em>disciplina</em>, <em>citaciÃ³n</em>, <em>conectores</em>).</div>`;
+      contenedor.innerHTML = `<div class="legal-item-card" style="text-align:center;color:var(--color-texto-claro);">No se encontraron coincidencias para "${escaparHTML(q)}". Prueba con otro término (ej. <em>Art. 80</em>, <em>disciplina</em>, <em>citación</em>, <em>conectores</em>).</div>`;
       return;
     }
 
@@ -2431,7 +2431,7 @@ ${GeneradorActas.TIPOS.map(tipo => `
   }
 
   /* =========================================================
-     API PÃšBLICA (expuesta como UI)
+     API PÚBLICA (expuesta como UI)
      ========================================================= */
   window.UI = {
     navegarA,
@@ -2504,4 +2504,3 @@ ${GeneradorActas.TIPOS.map(tipo => `
   document.addEventListener('DOMContentLoaded', inicializar);
 
 })();
-
