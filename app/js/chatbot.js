@@ -1,6 +1,6 @@
 const Chatbot = (() => {
   const STORAGE_KEY_API = 'dep_gemini_api_key';
-  const GEMINI_MODELO = 'gemini-2.5-flash';
+  const GEMINI_MODELO = 'gemini-3.5-flash-lite';
   const NETLIFY_PROXY_URL = '/.netlify/functions/gemini';
 
   const INSTRUCCION_SISTEMA_GEMINI =

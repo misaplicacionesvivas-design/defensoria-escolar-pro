@@ -13,7 +13,7 @@ body: JSON.stringify({ error: 'Falta GEMINI_API_KEY en Netlify' }),
 
 try {const body = JSON.parse(event.body || '{}');  
 const host = 'generativelanguage.googleapis.com';
-const path = '/v1beta/models/gemini-2.5-flash:generateContent?key=';
+const path = '/v1beta/models/gemini-3.5-flash-lite:generateContent?key=';
 const url = 'https://' + host + path + encodeURIComponent(apiKey);  
 const resp = await fetch(url, {
 method: 'POST',
