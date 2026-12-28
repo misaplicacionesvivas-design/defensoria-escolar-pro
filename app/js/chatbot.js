@@ -762,24 +762,27 @@ const Chatbot = (() => {
       turnosRecientes.pop();
     }
 
-    const contextoDocs = construirContextoDocumentalParaGemini(textoSeguro);
-    const promptConContexto = contextoDocs
-      ? `${contextoDocs}\n\n[MENSAJE ACTUAL DEL DOCENTE]\n${textoSeguro}`
-      : textoSeguro;
+    // Solo inyectar contexto legal en el primer turno o cuando se mencione un artículo/ley explícitamente
+const necesitaDocs = turnosRecientes.length === 0 || /art|lopnna|loe|ley|acta|cpnna|fiscal/i.test(textoSeguro);
+const contextoDocs = necesitaDocs ? construirContextoDocumentalParaGemini(textoSeguro) : '';
+const promptConContexto = contextoDocs
+? Contexto legal de referencia (úsalo solo como apoyo si aporta valor, sin recitarlo mecánicamente):\n${contextoDocs}\n\nMensaje del docente:\n${textoSeguro}
+: textoSeguro;
 
-    const payload = {
-      systemInstruction: {
-        parts: [{ text: INSTRUCCION_SISTEMA_GEMINI }],
-      },
-      contents: [
-        ...turnosRecientes,
-        { role: 'user', parts: [{ text: promptConContexto }] },
-      ],
-      generationConfig: {
-        temperature: 0.4,
-        maxOutputTokens: 4096,
-      },
-    };
+const payload = {
+systemInstruction: {
+parts: [{ text: INSTRUCCION_SISTEMA_GEMINI }],
+},
+contents: [
+...turnosRecientes,
+{ role: 'user', parts: [{ text: promptConContexto }] },
+],
+generationConfig: {
+temperature: 0.75,
+maxOutputTokens: 2048,
+},
+}; 
+       
 
     const controlador = typeof AbortController !== 'undefined' ? new AbortController() : null;
     const timeoutId = controlador ? setTimeout(() => controlador.abort(), 22000) : null;
@@ -849,8 +852,9 @@ const Chatbot = (() => {
         const msgErr = String(err && err.message ? err.message : '');
         if (msgErr.includes('401') || msgErr.includes('403') || msgErr.includes('API_KEY')) {
           local.avisoFallback = 'La API Key de Gemini fue rechazada o expiró; respondiendo con el Motor Local Documental.';
-        } else {
-          local.avisoFallback = 'Señal inestable con Gemini; respondiendo automáticamente con el Motor Local Documental.';
+       } else {
+  local.avisoFallback = 'Error Gemini (' + (msgErr || 'sin conexión') + '): usando Motor Local.';
+}
         }
         return local;
       }
