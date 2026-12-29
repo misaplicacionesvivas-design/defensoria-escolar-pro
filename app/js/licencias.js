@@ -188,3 +188,4 @@ const Licencias = (() => {
     formatearFecha,
   };
 })();
+window.Licencias = Licencias;
