@@ -141,16 +141,16 @@ const Licencias = (() => {
     const ultima = parseInt(localStorage.getItem(LS.ULTIMA) || '0', 10);
 
     if (!tipo || !fin) {
-      return { valida: false, motivo: 'sin_licencia' };
+      return { activa: false, valida: false, estado: 'sin_licencia', motivo: 'sin_licencia' };
     }
     if (ultima && ahora < ultima - 60000) {
-      return { valida: false, motivo: 'reloj_alterado' };
+      return { activa: false, valida: false, estado: 'reloj_alterado', motivo: 'reloj_alterado' };
     }
     if (ahora >= fin) {
-      return { valida: false, motivo: 'expirada' };
+      return { activa: false, valida: false, estado: 'expirada', motivo: 'expirada' };
     }
     localStorage.setItem(LS.ULTIMA, String(ahora));
-    return { valida: true, tipo };
+    return { activa: true, valida: true, estado: 'activa', tipo };
   }
 
   function obtenerInfo() {
