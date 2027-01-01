@@ -2,7 +2,7 @@
 // DEFENSORÃA ESCOLAR PRO - Service Worker (PWA Offline)
 // ============================================================
 
-const CACHE_VERSION = 'dep-v110.6.1';
+const CACHE_VERSION = 'dep-v111.6.1';
 const ARCHIVOS_CACHE = [
   './',
   './index.html',
